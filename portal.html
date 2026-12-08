@@ -936,7 +936,8 @@
     <button class="nav-i" data-tab="assign" data-tip="Giao bài"><span class="ico">📝</span><span class="lbl">Giao bài</span></button>
     <button class="nav-i" data-tab="people" data-tip="Lớp &amp; học sinh"><span class="ico">👩‍🎓</span><span class="lbl">Lớp &amp; học sinh</span></button>
     <button class="nav-i" data-tab="goals" data-tip="Mục tiêu"><span class="ico">🎯</span><span class="lbl">Mục tiêu</span><span class="badge" id="bd-goals"></span></button>
-    <button class="nav-i" data-tab="diemdanh" data-tip="Sổ điểm danh &amp; học phí"><span class="ico">📒</span><span class="lbl">Sổ điểm danh</span></button>
+    <button class="nav-i" data-tab="diemdanh" data-tip="Sổ điểm danh"><span class="ico">📒</span><span class="lbl">Sổ điểm danh</span></button>
+    <button class="nav-i" data-tab="hocphi" data-tip="Học phí"><span class="ico">💰</span><span class="lbl">Học phí</span></button>
     <div class="side-h">KHOÁ HỌC</div>
     <div class="nav-i course" data-course="HSK1" data-tip="HSK1"><span class="ico g">📗</span><span class="lbl">HSK1</span></div>
     <div class="nav-i course" data-course="HSK4" data-tip="HSK4"><span class="ico g">📕</span><span class="lbl">HSK4</span></div>
@@ -1781,7 +1782,7 @@
         <input type="file" id="avatar-file" accept="image/*">
       </label>
       <div>
-        <h1>Sổ điểm danh &amp; học phí</h1>
+        <h1 id="dd-title">Sổ điểm danh</h1>
         <p class="today" id="todayLabel"></p>
       </div>
     </div>
@@ -2335,6 +2336,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   });
 
+  // ---------- Chế độ hiển thị: portal có 2 mục riêng (Sổ điểm danh / Học phí) dùng chung 1 app + 1 kho dữ liệu ----------
+  var MODE_TABS = { diemdanh: ['diemdanh','lichsu'], hocphi: ['thutien','baocao'] };
+  var MODE_TITLE = { diemdanh: 'Sổ điểm danh', hocphi: 'Học phí' };
+  var curMode = 'diemdanh', lastTabOfMode = { diemdanh: 'diemdanh', hocphi: 'thutien' };
+  window.__ddSetMode = function(mode){
+    if(!MODE_TABS[mode]) mode = 'diemdanh';
+    var act = qs('.tab-btn.active');
+    if(act && MODE_TABS[curMode].indexOf(act.dataset.tab) >= 0) lastTabOfMode[curMode] = act.dataset.tab;
+    curMode = mode;
+    window.__ddPendingMode = mode;
+    qsa('.tab-btn').forEach(function(b){ b.style.display = MODE_TABS[mode].indexOf(b.dataset.tab) < 0 ? 'none' : ''; });
+    var ttl = qs('#dd-title'); if(ttl) ttl.textContent = MODE_TITLE[mode];
+    if(qs('#app').hidden) return; // dữ liệu chưa tải xong: áp dụng lại khi sổ sẵn sàng
+    var cur = qs('.tab-btn.active');
+    if(!cur || MODE_TABS[mode].indexOf(cur.dataset.tab) < 0) gotoTab(lastTabOfMode[mode]);
+  };
+
   // ---------- Chọn khoảng giờ (Từ – Đến, có nhãn Sáng/Trưa/Chiều/Tối) ----------
   // Giữ nguyên ô text gốc (ẩn đi) làm nơi lưu "HH:MM - HH:MM", nên dữ liệu cũ và logic lưu không đổi.
   function setupTimeRange(input){
@@ -2827,7 +2845,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       banner.hidden = true;
     }
   }
-  qs('#dd-unpaid-goto').addEventListener('click', function(){ gotoTab('thutien'); });
+  qs('#dd-unpaid-goto').addEventListener('click', function(){ if(typeof window.go === 'function') window.go('hocphi'); else gotoTab('thutien'); });
 
   function refreshDiemDanh(){
     if(!ddDate.value) ddDate.value = todayStr();
@@ -4627,6 +4645,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     refreshDiemDanh();
     refreshSettingsForm();
     renderAvatar();
+    if(window.__ddPendingMode) window.__ddSetMode(window.__ddPendingMode);
     try{ if(window.__ddOnReady) window.__ddOnReady(); }catch(e){}
   });
 
@@ -6786,14 +6805,16 @@ function renderRecords(){
 }
 $('#flt-status').addEventListener('change', renderRows);
 
-const TITLES = {home:'Tổng quan', monitor:'Giám sát học sinh', assign:'Giao bài', people:'Lớp & học sinh', records:'Giám sát học sinh', goals:'Mục tiêu', diemdanh:'Sổ điểm danh & học phí', course:'Khóa học'};
+const TITLES = {home:'Tổng quan', monitor:'Giám sát học sinh', assign:'Giao bài', people:'Lớp & học sinh', records:'Giám sát học sinh', goals:'Mục tiêu', diemdanh:'Sổ điểm danh', hocphi:'Học phí', course:'Khóa học'};
 function go(tab, status){
-  Object.keys(TITLES).forEach(t => $('#tab-'+t).classList.toggle('hidden', t !== tab));
+  // 'hocphi' dùng chung khung (và chung dữ liệu) với 'diemdanh': chỉ khác bộ tab hiển thị bên trong
+  const hostTab = tab === 'hocphi' ? 'diemdanh' : tab;
+  Object.keys(TITLES).filter(t => t !== 'hocphi').forEach(t => $('#tab-'+t).classList.toggle('hidden', t !== hostTab));
   document.querySelectorAll('.nav-i[data-tab]').forEach(n => n.classList.toggle('on', n.dataset.tab === (tab === 'records' ? 'monitor' : tab)));
   document.querySelectorAll('.nav-i[data-course]').forEach(n => n.classList.toggle('on', tab === 'course' && n.dataset.course === state.course));
   $('#pg-title').textContent = TITLES[tab];
   if(tab === 'course' && ['HSK2','HSK3'].includes(state.course)) courseMore(true);
-  if(tab === 'diemdanh') loadDD();
+  if(tab === 'diemdanh' || tab === 'hocphi'){ loadDD(); if(typeof window.__ddSetMode === 'function') window.__ddSetMode(tab); }
   if(status !== undefined){ $('#flt-status').value = status; renderRows(); }
   window.scrollTo(0, 0);
 }
