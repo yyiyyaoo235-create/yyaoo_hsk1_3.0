@@ -768,6 +768,25 @@
   .state-empty{padding:1rem .4rem;color:var(--ink-soft,#5f8591);text-align:center}
   .stat.err b{color:#c0392b}
   .btn.busy{opacity:.65;pointer-events:none}
+
+  /* Lớp & học sinh: nhận xét thay cho học phí */
+  .cls-detail .fs-row{grid-template-columns:minmax(9rem,1fr) minmax(0,2.4fr) auto}
+  .cls-last{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .fs-note{min-width:0}
+  .fs-cmt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:.1rem;width:100%;padding:.4rem .65rem;border-radius:10px;background:var(--lvbg,var(--pink-soft));border-left:3px solid var(--lv,#14808f);color:var(--ink)}
+  .fs-cmt:hover{filter:brightness(.97)}
+  .fs-cmt:focus-visible{outline:2px solid #14808f;outline-offset:1px}
+  .fs-cmt-d{font-size:.72rem;color:var(--muted);font-weight:700}
+  .fs-cmt-t{font-size:.88rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .fs-cmt.empty{background:transparent;border:1px dashed var(--line);color:var(--muted);font-size:.85rem}
+  .cls-li .owe.need{background:#fff4d6;color:#9a6b00}
+  .nt-list{display:flex;flex-direction:column;gap:.6rem;max-height:60vh;overflow:auto}
+  .nt-item{border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+  .nt-item.abs{opacity:.7}
+  .nt-head{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.35rem}
+  .nt-ct{font-size:.82rem}
+  .nt-item textarea{width:100%;box-sizing:border-box}
+  @media(max-width:720px){.cls-detail .fs-row{grid-template-columns:1fr auto}.cls-detail .fs-note{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -7583,6 +7602,8 @@ const FEE = (() => {
       let exp = 0, got = 0;
       dd.students.forEach(s => { const b = bill(dd, s, month); if(b.total <= 0) return; exp += b.total; const p = payOf(s.id, month); if(p) got += paidAmt(p, b); });
       sumExp += exp; sumGot += got;
+      const lastS = (D().sessions || []).filter(s => s.classId === c.id).sort((a, b) => b.date < a.date ? -1 : 1)[0];
+      const need = dd.students.filter(s => !s.leftAt && cmtInfo(c.id, s.id).stale).length;
       const rows = sts.map(s => stRow(dd, s, profById)).join('')
         + orphans.map(m => `<div class="fs-row"><div class="fs-name"><span class="zh">${esc(m.profiles?.full_name || m.student_id)}</span> <span class="chip c-gray">chưa vào sổ</span></div></div>`).join('');
       const kindTxt = act <= 1 ? '1-1' : 'Nhóm ' + act + ' em';
@@ -7610,12 +7631,12 @@ const FEE = (() => {
             </div></details>
           </div>
         </div>
-        <div class="cls-sum"><span>📅 <b>${nSes}</b> buổi</span>${exp - got > 0 ? `<a href="#" class="chip c-pink" onclick="go('diemdanh');return false" title="Mở Sổ điểm danh để thu tiền">Nợ ${vnd(exp - got)} →</a>` : (exp > 0 ? '<span class="chip c-green">Đã thu đủ</span>' : '')}</div>
+        <div class="cls-sum"><span>📅 <b>${nSes}</b> buổi tháng này</span>${lastS ? `<span class="cls-last">Buổi gần nhất ${fmtD(lastS.date)}: ${esc(lastS.content || 'chưa ghi nội dung')}</span>` : '<span class="muted">Chưa có buổi nào</span>'}</div>
         <div class="fs-list">${rows || '<div class="muted" style="padding:.4rem 0">Chưa có học sinh.</div>'}</div>
         <div style="margin-top:.4rem"><button class="btn ghost" type="button" onclick="FEE.openAdd('${c.id}')">＋ Thêm học sinh</button></div>
       </div>`;
       const np = dd.students.filter(x => !x.leftAt && latest(x) === 0).length;
-      return { c, act, exp, got, lv, tag, orph: orphans.length, np, hit: !q || sts.length > 0 || noTone(c.name).includes(noTone(q)), html };
+      return { c, act, exp, got, lv, tag, need, orph: orphans.length, np, hit: !q || sts.length > 0 || noTone(c.name).includes(noTone(q)), html };
     });
     if(renameList.length){
       (async () => { try{ for(const [id, n] of renameList) await YY.updateClass(id, { name: n }); await reloadTeacher(); }catch(e){ console.warn('Tự đổi tên lớp:', e); } })();
@@ -7629,36 +7650,43 @@ const FEE = (() => {
       const sel = vis.find(x => x.c.id === selId) || vis[0]; selId = sel.c.id;
       const groups = {};
       vis.forEach(x => { const k = x.c.course || ''; (groups[k] = groups[k] || []).push(x); });
-      const li = (x) => { const t = x.tag.tone; return `<button type="button" class="cls-li${x.c.id === selId ? ' on' : ''}" style="--c-bg:${t.bg};--c-dot:${t.dot};--c-wash:${t.wash}" onclick="FEE.select('${x.c.id}')">${badge(x.tag)}<span class="cls-li-txt"><span class="cls-li-name">${esc(x.c.name)}</span><span class="cls-li-sub">${x.c.course ? 'Bài ' + (x.c.current_lesson || 0) + ' · ' : ''}${x.act > 1 ? '👥' : '👤'} ${x.act} em${x.exp - x.got > 0 ? '<b class="owe" title="Còn nợ học phí">Nợ</b>' : ''}</span></span></button>`; };
+      const li = (x) => { const t = x.tag.tone; return `<button type="button" class="cls-li${x.c.id === selId ? ' on' : ''}" style="--c-bg:${t.bg};--c-dot:${t.dot};--c-wash:${t.wash}" onclick="FEE.select('${x.c.id}')">${badge(x.tag)}<span class="cls-li-txt"><span class="cls-li-name">${esc(x.c.name)}</span><span class="cls-li-sub">${x.c.course ? 'Bài ' + (x.c.current_lesson || 0) + ' · ' : ''}${x.act > 1 ? '👥' : '👤'} ${x.act} em${x.need ? '<b class="owe need" title="Có em lâu chưa được nhận xét">✍ ' + x.need + '</b>' : ''}</span></span></button>`; };
       const list = ['HSK1', 'HSK2', 'HSK3', 'HSK4', ''].filter(k => groups[k]).map(k => `<div class="cls-grp" style="--lv:${lvOf(k).c};--lvbg:${lvOf(k).bg}">${k || 'Chưa chọn cấp'}</div>` + groups[k].map(li).join('')).join('');
       box.innerHTML = `<div class="cls-split"><nav class="cls-list">${list}</nav><div class="cls-detail">${sel.html}</div></div>`;
     }
     const nOrph = items.reduce((t, x) => t + x.orph, 0), nNp = items.reduce((t, x) => t + x.np, 0);
     let bar = '';
     if(nOrph) bar += `<div class="sync-bar"><span>⚠ <b>${nOrph}</b> em chưa vào sổ điểm danh.</span><button class="btn pri" type="button" onclick="FEE.syncFix(this)">Sửa tự động</button></div>`;
-    if(nNp){ const f = items.find(x => x.np); bar += `<div class="sync-bar soft"><span>🏷 <b>${nNp}</b> em chưa có giá/buổi.</span><button class="btn" type="button" onclick="FEE.select('${f.c.id}')">Xem</button></div>`; }
     if(bar) box.insertAdjacentHTML('afterbegin', bar);
-    const tot = $('#pp-fee-total');
-    if(tot) tot.innerHTML = `Tháng ${month.split('-').reverse().join('/')}: ` + (sumExp - sumGot > 0
-      ? `<b style="color:#c0392b">còn nợ ${vnd(sumExp - sumGot)}</b> · <a href="#" onclick="go('diemdanh');return false">Thu tiền →</a>`
-      : (sumExp > 0 ? '<b style="color:var(--green)">đã thu đủ</b>' : 'chưa phát sinh học phí'));
+    const tot = $('#pp-fee-total'); if(tot) tot.innerHTML = '';
   }
 
+  const fmtD = d => { const p = String(d).slice(0, 10).split('-'); return p[2] + '/' + p[1]; };
+  function cmtList(classId, stId){       // các buổi của em ở lớp này, mới nhất trước
+    return (D().sessions || []).filter(x => x.classId === classId)
+      .map(x => ({ ses: x, a: (x.attendance || []).find(a => a.studentId === stId) })).filter(x => x.a)
+      .sort((a, b) => b.ses.date < a.ses.date ? -1 : 1);
+  }
+  function cmtInfo(classId, stId){
+    const l = cmtList(classId, stId);
+    const last = l.find(x => x.a.comment && String(x.a.comment).trim());
+    const since = last ? l.indexOf(last) : l.length;   // số buổi kể từ lần nhận xét gần nhất
+    return { l, last, since, stale: l.length > 0 && since >= 3 };
+  }
   function stRow(cls, s, profById){
-    const b = bill(cls, s, month), p = payOf(s.id, month), lp = latest(s);
     const a = att30(cls, s);
     const off = !!s.leftAt;
     const acct = s.portalId ? `<span class="chip c-green" title="Tài khoản portal">${esc(s.portalCode || 'có TK')}</span>` : '';
-    const debt = b.total > 0
-      ? (p ? `<span class="chip c-green">Đã thu ${vnd(paidAmt(p, b))}</span>` : `<span class="chip c-pink">Nợ ${vnd(b.total)}</span>`)
-      : '<span class="muted">—</span>';
-    const payBtn = b.total > 0 || p
-      ? (p ? `<button class="btn ghost" onclick="FEE.unpay('${s.id}')" title="Bỏ đánh dấu đã thu">↩ Hoàn tác</button>` : `<button class="btn pri" onclick="FEE.pay('${cls.id}','${s.id}')">Đã thu</button>`) : '';
+    const ci = cmtInfo(cls.id, s.id);
+    const cmt = ci.last
+      ? `<button type="button" class="fs-cmt" onclick="FEE.openNotes('${cls.id}','${s.id}')" title="Xem tất cả nhận xét"><span class="fs-cmt-d">${fmtD(ci.last.ses.date)}${ci.since ? ' · ' + ci.since + ' buổi trước' : ''}</span><span class="fs-cmt-t">${esc(ci.last.a.comment)}</span></button>`
+      : `<button type="button" class="fs-cmt empty" onclick="FEE.openNotes('${cls.id}','${s.id}')">${ci.l.length ? 'Chưa có nhận xét · bấm để viết' : 'Chưa học buổi nào'}</button>`;
     return `<div class="fs-row${off ? ' off' : ''}">
       <div class="fs-name"><span class="zh">${esc(s.name)}</span> ${acct}${off ? ' <span class="chip c-gray">đã nghỉ</span>' : ''}${(!off && lp === 0) ? ' <span class="chip c-yellow" title="Mở Hồ sơ & giá buổi để nhập giá">chưa nhập giá</span>' : ''}
-        <div class="muted" title="30 ngày gần nhất">✓ ${a.yes} · ✗ ${a.no}</div></div>
-      <div class="fs-debt">${debt}</div>
+        <div class="muted" title="30 ngày gần nhất">✓ ${a.yes} · ✗ ${a.no}${(!off && ci.stale) ? ' <span class="chip c-yellow" title="3 buổi gần nhất chưa có nhận xét">cần nhận xét</span>' : ''}</div></div>
+      <div class="fs-note">${cmt}</div>
       <div class="fs-act"><details class="mnu"><summary class="btn" title="Thao tác với em">⋯</summary><div class="mnu-list">
+        <button type="button" onclick="FEE.openNotes('${cls.id}','${s.id}')">💬 Nhận xét các buổi</button>
         <button type="button" onclick="FEE.openProfile('${cls.id}','${s.id}')">👤 Hồ sơ &amp; giá buổi</button>
         ${!s.portalId ? `<button type="button" onclick="FEE.openAccount('${cls.id}','${s.id}')">➕ Tạo tài khoản portal</button>` : ''}
         ${s.portalId ? `<button type="button" onclick="resetPw('${s.portalId}')">🔑 Đặt lại mật khẩu</button><button type="button" onclick="openGift('${s.portalId}')">🎁 Tặng huy hiệu</button>` : ''}
@@ -8026,9 +8054,29 @@ const FEE = (() => {
   }
 
   function select(id){ selId = id; render(); }
+  function openNotes(classId, stId){
+    const { s } = find(classId, stId); if(!s) return;
+    const l = cmtList(classId, stId);
+    const items = l.map((x, k) => `<div class="nt-item${x.a.present ? '' : ' abs'}">
+        <div class="nt-head"><b>${fmtD(x.ses.date)}</b> ${x.a.present ? '<span class="chip c-green">có mặt</span>' : '<span class="chip c-gray">vắng</span>'}<span class="muted nt-ct">${esc(x.ses.content || '')}</span></div>
+        <textarea rows="2" data-k="${k}" placeholder="Nhận xét buổi này…">${esc(x.a.comment || '')}</textarea></div>`).join('');
+    $('#modal-body').innerHTML = `<div class="topbar"><h2 style="margin:0">💬 ${esc(s.name)}</h2><button class="btn" onclick="closeModal()">Đóng</button></div>
+      <p class="muted" style="margin:.2rem 0 .7rem">${l.length} buổi · mới nhất ở trên. Sửa trực tiếp rồi bấm Lưu.</p>
+      <div class="nt-list">${items || '<div class="muted">Em chưa có buổi nào ở lớp này.</div>'}</div>
+      ${l.length ? `<div style="margin-top:.8rem"><button class="btn pri" type="button" onclick="FEE.saveNotes('${classId}','${stId}',this)">Lưu nhận xét</button></div>` : ''}`;
+    $('#modal').classList.remove('hidden');
+  }
+  async function saveNotes(classId, stId, btn){
+    const l = cmtList(classId, stId); let n = 0;
+    document.querySelectorAll('#modal-body .nt-list textarea').forEach(t => { const x = l[+t.dataset.k]; if(!x) return;
+      const v = t.value.trim(); if(v !== (x.a.comment || '').trim()){ x.a.comment = v; n++; } });
+    if(!n){ closeModal(); return; }
+    btn.disabled = true;
+    try{ await DDStore.save('sessions', D().sessions); closeModal(); render(); }catch(e){ btn.disabled = false; }
+  }
   function setMonth(v){ if(/^\d{4}-\d{2}$/.test(v || '')){ month = v; render(); } }
   const getMonth = () => month;
-  return { render, select, applyAutoName, adNext, adBack, syncFix, openAccount, saveAccount, setMonth, getMonth, setPrice, openProfile, saveProfile, pay, unpay, leave, back, remove, openAdd, addExisting, whoChanged, classChanged, acctChanged, submitAdd, _t: { bill, priceOf, latest, setFrom, hist } };
+  return { render, select, openNotes, saveNotes, applyAutoName, adNext, adBack, syncFix, openAccount, saveAccount, setMonth, getMonth, setPrice, openProfile, saveProfile, pay, unpay, leave, back, remove, openAdd, addExisting, whoChanged, classChanged, acctChanged, submitAdd, _t: { bill, priceOf, latest, setFrom, hist } };
 })();
 
 
@@ -8039,6 +8087,7 @@ async function openGrade(id){
   const auto = ans.filter(a => !a.needs_manual);
   const bad = auto.filter(a => !a.is_correct);
   const manual = ans.filter(a => a.needs_manual);
+  const fixes = auto.filter(a => a.fix_text);
   const manualMax = manual.reduce((t,a) => t + (Number(a.max) || 1), 0);
   $('#modal-body').innerHTML = `
     <div class="topbar"><h2 style="margin:0"><span class="zh">${esc(s.profiles?.full_name)}</span> · ${esc(s.assignments?.title)} (lần ${s.attempt})</h2>
@@ -8046,6 +8095,8 @@ async function openGrade(id){
     <div class="muted">Nộp lúc ${fmt(s.submitted_at)} · Làm trong ${s.time_spent_sec ? Math.round(s.time_spent_sec/60) + ' phút' : '—'} · Tự chấm: <b>${s.auto_correct}/${s.auto_total}</b> câu đúng</div>
     ${manual.length ? '<h2 style="margin-top:.8rem">Câu chấm tay</h2>' : ''}
     ${manual.map(a => `<div class="ans manual"><b>${esc(a.q)}</b> ${a.section ? '· ' + esc(a.section) : ''}${a.prompt ? `<div class="muted">${esc(a.prompt)}</div>` : ''}<div class="txt zh">${esc(a.text) || '<i>(bỏ trống)</i>'}</div></div>`).join('')}
+    ${fixes.length ? '<h2 style="margin-top:.8rem">Câu học sinh viết lại (Đúng/Sai)</h2>' : ''}
+    ${fixes.map(a => `<div class="ans manual"><b>${esc(a.q)}</b> ${a.section ? '· ' + esc(a.section) : ''}<div>Chọn: <b class="zh">${esc(a.chosen) || '—'}</b> · Đáp án: <b class="zh">${esc(a.correct)}</b></div><div class="txt zh">${esc(a.fix_text)}</div></div>`).join('')}
     <h2 style="margin-top:.8rem">Câu sai (${bad.length})</h2>
     ${bad.map(a => `<div class="ans bad"><b>${esc(a.q)}</b> ${a.section ? '· ' + esc(a.section) : ''}<div>Chọn: <b class="zh">${esc(a.chosen) || '—'}</b> · Đáp án: <b class="zh">${esc(a.correct)}</b></div></div>`).join('') || '<div class="muted">Không có câu sai 🎉</div>'}
     <div class="row" style="margin-top:.8rem">
