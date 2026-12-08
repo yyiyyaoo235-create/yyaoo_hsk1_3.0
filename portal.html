@@ -938,6 +938,8 @@
     <button class="nav-i" data-tab="goals" data-tip="Mục tiêu"><span class="ico">🎯</span><span class="lbl">Mục tiêu</span><span class="badge" id="bd-goals"></span></button>
     <button class="nav-i" data-tab="diemdanh" data-tip="Sổ điểm danh"><span class="ico">📒</span><span class="lbl">Sổ điểm danh</span></button>
     <button class="nav-i" data-tab="hocphi" data-tip="Học phí"><span class="ico">💰</span><span class="lbl">Học phí</span></button>
+    <button class="nav-i" data-tab="baocao" data-tip="Báo cáo"><span class="ico">📈</span><span class="lbl">Báo cáo</span></button>
+    <button class="nav-i" data-tab="caidat" data-tip="Cài đặt"><span class="ico">⚙️</span><span class="lbl">Cài đặt</span></button>
     <div class="side-h">KHOÁ HỌC</div>
     <div class="nav-i course" data-course="HSK1" data-tip="HSK1"><span class="ico g">📗</span><span class="lbl">HSK1</span></div>
     <div class="nav-i course" data-course="HSK4" data-tip="HSK4"><span class="ico g">📕</span><span class="lbl">HSK4</span></div>
@@ -2340,9 +2342,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   // ---------- Chế độ hiển thị: portal có 2 mục riêng (Sổ điểm danh / Học phí) dùng chung 1 app + 1 kho dữ liệu ----------
-  var MODE_TABS = { diemdanh: ['diemdanh','lichsu'], hocphi: ['thutien','baocao','caidat'] };
-  var MODE_TITLE = { diemdanh: 'Sổ điểm danh', hocphi: 'Học phí' };
-  var curMode = 'diemdanh', lastTabOfMode = { diemdanh: 'diemdanh', hocphi: 'thutien' };
+  var MODE_TABS = { diemdanh: ['diemdanh','lichsu'], hocphi: ['thutien'], baocao: ['baocao'], caidat: ['caidat'] };
+  var MODE_TITLE = { diemdanh: 'Sổ điểm danh', hocphi: 'Học phí', baocao: 'Báo cáo', caidat: 'Cài đặt' };
+  var curMode = 'diemdanh', lastTabOfMode = { diemdanh: 'diemdanh', hocphi: 'thutien', baocao: 'baocao', caidat: 'caidat' };
   window.__ddSetMode = function(mode){
     if(!MODE_TABS[mode]) mode = 'diemdanh';
     var act = qs('.tab-btn.active');
@@ -2350,6 +2352,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     curMode = mode;
     window.__ddPendingMode = mode;
     qsa('.tab-btn').forEach(function(b){ b.style.display = MODE_TABS[mode].indexOf(b.dataset.tab) < 0 ? 'none' : ''; });
+    var tb = qs('#tabbar'); if(tb) tb.style.display = MODE_TABS[mode].length < 2 ? 'none' : '';
     var ttl = qs('#dd-title'); if(ttl) ttl.textContent = MODE_TITLE[mode];
     if(qs('#app').hidden) return; // dữ liệu chưa tải xong: áp dụng lại khi sổ sẵn sàng
     var cur = qs('.tab-btn.active');
@@ -6808,16 +6811,17 @@ function renderRecords(){
 }
 $('#flt-status').addEventListener('change', renderRows);
 
-const TITLES = {home:'Tổng quan', monitor:'Giám sát học sinh', assign:'Giao bài', people:'Lớp & học sinh', records:'Giám sát học sinh', goals:'Mục tiêu', diemdanh:'Sổ điểm danh', hocphi:'Học phí', course:'Khóa học'};
+const TITLES = {home:'Tổng quan', monitor:'Giám sát học sinh', assign:'Giao bài', people:'Lớp & học sinh', records:'Giám sát học sinh', goals:'Mục tiêu', diemdanh:'Sổ điểm danh', hocphi:'Học phí', baocao:'Báo cáo', caidat:'Cài đặt', course:'Khóa học'};
+const DD_MODES = ['diemdanh','hocphi','baocao','caidat']; // dùng chung khung + dữ liệu với Sổ điểm danh
 function go(tab, status){
   // 'hocphi' dùng chung khung (và chung dữ liệu) với 'diemdanh': chỉ khác bộ tab hiển thị bên trong
-  const hostTab = tab === 'hocphi' ? 'diemdanh' : tab;
-  Object.keys(TITLES).filter(t => t !== 'hocphi').forEach(t => $('#tab-'+t).classList.toggle('hidden', t !== hostTab));
+  const hostTab = DD_MODES.includes(tab) ? 'diemdanh' : tab;
+  Object.keys(TITLES).filter(t => !['hocphi','baocao','caidat'].includes(t)).forEach(t => $('#tab-'+t).classList.toggle('hidden', t !== hostTab));
   document.querySelectorAll('.nav-i[data-tab]').forEach(n => n.classList.toggle('on', n.dataset.tab === (tab === 'records' ? 'monitor' : tab)));
   document.querySelectorAll('.nav-i[data-course]').forEach(n => n.classList.toggle('on', tab === 'course' && n.dataset.course === state.course));
   $('#pg-title').textContent = TITLES[tab];
   if(tab === 'course' && ['HSK2','HSK3'].includes(state.course)) courseMore(true);
-  if(tab === 'diemdanh' || tab === 'hocphi'){ loadDD(); if(typeof window.__ddSetMode === 'function') window.__ddSetMode(tab); }
+  if(DD_MODES.includes(tab)){ loadDD(); if(typeof window.__ddSetMode === 'function') window.__ddSetMode(tab); }
   if(status !== undefined){ $('#flt-status').value = status; renderRows(); }
   window.scrollTo(0, 0);
 }
