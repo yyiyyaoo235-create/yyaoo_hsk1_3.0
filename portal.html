@@ -1773,6 +1773,71 @@
 
   [hidden]{display:none !important;}
   .brand h1{display:none;}
+
+  /* ===== Báo cáo: doanh thu theo tháng / theo lớp ===== */
+  .panel-inner > .bc-subnav, .panel-inner > .bc-view{grid-column:1 / -1;}
+  .bc-subnav{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .bc-pill{border:1px solid var(--line); background:#fff; color:var(--ink-soft); border-radius:999px; padding:8px 16px; font-weight:700; font-size:14px;}
+  .bc-pill.active{background:var(--jade); border-color:var(--jade); color:#fff;}
+  .bc-view[hidden]{display:none;}
+  .bc-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px 16px; margin-bottom:14px;}
+  .bc-title{font-family:'Nunito',sans-serif; font-weight:800; font-size:16px; color:var(--ink);}
+  .bc-total{font-family:'Nunito',sans-serif; font-weight:800; font-size:26px; color:var(--jade-dark); margin-top:2px;}
+  .bc-subtxt{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+  .bc-filters{display:flex; flex-wrap:wrap; gap:8px;}
+  .bc-filters select, .bc-filters input{border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 10px; font-size:13.5px; min-width:0;}
+  .bc-filters [hidden]{display:none;}
+  .bc-kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;}
+  .bc-kpi{background:var(--jade-tint); border-radius:12px; padding:10px 12px; min-width:0;}
+  .bc-kpi-l{font-size:12px; color:var(--ink-soft);}
+  .bc-kpi-v{font-family:'Nunito',sans-serif; font-weight:800; font-size:18px; color:var(--jade-dark); margin-top:2px;}
+  .bc-kpi-v.up{color:#2f8f5b;} .bc-kpi-v.down{color:var(--brick);}
+  .bc-kpi-s{font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
+  @media (max-width:640px){ .bc-kpis{grid-template-columns:1fr;} }
+  .bc-bars{display:flex; align-items:flex-end; gap:10px; min-height:210px; padding:0 2px;}
+  .bc-bar{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; border:0; background:none; padding:0;}
+  .bc-bar-val{font-size:11.5px; font-weight:700; color:var(--ink);}
+  .bc-bar-val.zero{color:var(--ink-soft); font-weight:500;}
+  .bc-bar-track{width:100%; background:var(--jade-tint); border-radius:8px 8px 0 0; display:flex; align-items:flex-end; overflow:hidden; transition:filter .15s;}
+  .bc-bar:hover .bc-bar-track{filter:brightness(.96);}
+  .bc-bar-fill{width:100%; background:linear-gradient(180deg,var(--jade),var(--jade-dark));}
+  .bc-bar.sel .bc-bar-track{outline:2px solid var(--gold); outline-offset:2px;}
+  .bc-bar-lbl{font-size:12px; color:var(--ink-soft);}
+  .bc-bar.sel .bc-bar-lbl{color:var(--ink); font-weight:700;}
+  .bc-note{font-size:12px; color:var(--ink-soft); margin:10px 0 0;}
+  .bc-line{width:100%; height:auto; display:block; overflow:visible;}
+  .bc-line text{font-family:inherit; fill:var(--ink-soft); font-size:11px;}
+  .bc-line .bc-lv{fill:var(--ink); font-weight:700;}
+  .bc-line .bc-pt{cursor:pointer;}
+  .bc-legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--ink-soft); margin-top:8px;}
+  .bc-legend i{display:inline-block; width:18px; height:0; border-top:2.5px solid var(--jade); vertical-align:middle; margin-right:6px;}
+  .bc-legend i.dash{border-top:2px dashed #aab9be;}
+  .bc-collect{margin-top:16px; padding-top:14px; border-top:1px solid var(--line);}
+  .bc-collect-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; font-size:13px; color:var(--ink-soft); margin-bottom:6px;}
+  .bc-collect-top b{color:var(--ink);}
+  .bc-prog{height:10px; background:var(--gold-tint); border-radius:999px; overflow:hidden;}
+  .bc-prog span{display:block; height:100%; background:var(--jade); border-radius:999px;}
+  .bc-toggles{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
+  .bc-seg{display:inline-flex; background:var(--jade-tint); border-radius:999px; padding:3px;}
+  .bc-seg button{border:0; background:none; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700; color:var(--ink-soft);}
+  .bc-seg button.on{background:#fff; color:var(--jade-dark); box-shadow:0 1px 3px rgba(20,128,143,.18);}
+  .bc-class-body{display:grid; grid-template-columns:minmax(180px,240px) 1fr; gap:20px 28px; align-items:center;}
+  @media (max-width:640px){ .bc-class-body{grid-template-columns:1fr;} }
+  .bc-donut{position:relative; width:100%; max-width:240px; aspect-ratio:1; margin:0 auto;}
+  .bc-donut svg{width:100%; height:100%; display:block;}
+  .bc-donut-c{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 26%; pointer-events:none;}
+  .bc-donut-c b{font-family:'Nunito',sans-serif; font-size:14px; line-height:1.2; color:var(--ink); word-break:break-word;}
+  .bc-donut-c small{font-size:11px; color:var(--ink-soft); margin-top:2px;}
+  .bc-rows{display:flex; flex-direction:column; gap:12px; min-width:0;}
+  .bc-row-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:13.5px;}
+  .bc-row-name{display:flex; align-items:center; gap:8px; min-width:0; font-weight:700; color:var(--ink);}
+  .bc-row-name em{font-style:normal; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .bc-chip{flex:none; font-size:11px; font-weight:800; padding:1px 7px; border-radius:999px; border:1px solid transparent; color:var(--ink);}
+  .bc-row-amt{font-weight:700; color:var(--ink); white-space:nowrap;}
+  .bc-row-bar{height:9px; border-radius:999px; margin:5px 0 3px; overflow:hidden;}
+  .bc-row-bar span{display:block; height:100%; border-radius:999px;}
+  .bc-row-sub{font-size:11.5px; color:var(--ink-soft);}
+  .bc-empty{padding:28px 8px; text-align:center; color:var(--ink-soft); font-size:14px;}
 </script>
 <script type="text/plain" id="dd-html"><div class="dd-root"><div id="loading"><div style="width:min(560px,90%)"><div class="dd-skel" style="height:1.1rem;width:45%;margin:.7rem 0"></div><div class="dd-skel" style="height:.95rem;width:90%;margin:.7rem 0"></div><div class="dd-skel" style="height:.95rem;width:70%;margin:.7rem 0"></div><div class="dd-skel" style="height:5rem;margin:1rem 0"></div></div></div>
 
@@ -1997,31 +2062,48 @@
 
     <section id="tab-bieudo" class="tab-panel" hidden>
       <div class="panel-inner">
-        <div class="bieudo-row-top">
-          <div class="card">
-            <div class="row-2">
-              <label class="field"><span>Tháng</span><input type="month" id="bd-month"></label>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-title">Thu nhập</div>
-            <div class="row-2">
-              <div class="income-stat income-stat-month">
-                <div class="income-stat-label" id="bd-income-month-label">Thu nhập tháng này</div>
-                <div class="income-stat-amount" id="bd-income-month">0đ</div>
-                <div class="income-stat-sub" id="bd-income-month-sub"></div>
-              </div>
-              <div class="income-stat income-stat-year">
-                <div class="income-stat-label" id="bd-income-year-label">Thu nhập năm nay</div>
-                <div class="income-stat-amount" id="bd-income-year">0đ</div>
-                <div class="income-stat-sub" id="bd-income-year-sub"></div>
-              </div>
-            </div>
-          </div>
+        <div class="bc-subnav" id="bc-subnav" role="tablist">
+          <button type="button" class="bc-pill active" data-sub="month" role="tab">📅 Doanh thu theo tháng</button>
+          <button type="button" class="bc-pill" data-sub="class" role="tab">🏫 Doanh thu theo lớp</button>
         </div>
-        <div class="card" id="income-chart-card">
-          <div class="card-title" id="income-chart-title">Biểu đồ thu nhập theo tháng</div>
-          <div id="income-chart-wrap"></div>
+
+        <div class="card bc-view" id="bc-month">
+          <div class="bc-head">
+            <div>
+              <div class="bc-title" id="bc-m-title">Doanh thu 6 tháng</div>
+              <div class="bc-total" id="bc-m-total">0đ</div>
+            </div>
+            <div class="bc-filters">
+              <select id="bc-m-n" aria-label="Số tháng"><option value="3">3 tháng</option><option value="6" selected>6 tháng</option><option value="12">12 tháng</option></select>
+              <select id="bc-m-type" aria-label="Kiểu biểu đồ"><option value="bar">Biểu đồ cột</option><option value="line">Biểu đồ đường</option></select>
+              <select id="bc-m-year" aria-label="Năm"></select>
+            </div>
+          </div>
+          <div class="bc-kpis" id="bc-m-kpis"></div>
+          <div id="bc-m-chart"></div>
+          <div class="bc-collect" id="bc-m-collect"></div>
+        </div>
+
+        <div class="card bc-view" id="bc-class" hidden>
+          <div class="bc-head">
+            <div>
+              <div class="bc-title">Doanh thu theo lớp</div>
+              <div class="bc-subtxt" id="bc-c-sub"></div>
+            </div>
+            <div class="bc-filters">
+              <select id="bc-c-scope" aria-label="Phạm vi"><option value="month">Theo tháng</option><option value="year">Cả năm</option></select>
+              <input type="month" id="bc-c-month" aria-label="Tháng">
+              <select id="bc-c-year" aria-label="Năm" hidden></select>
+            </div>
+          </div>
+          <div class="bc-toggles">
+            <div class="bc-seg" id="bc-c-mode"><button type="button" data-v="paid" class="on">Thực thu</button><button type="button" data-v="debt">Còn nợ</button></div>
+            <div class="bc-seg" id="bc-c-group"><button type="button" data-v="class" class="on">Theo lớp</button><button type="button" data-v="level">Theo cấp</button></div>
+          </div>
+          <div class="bc-class-body">
+            <div class="bc-donut" id="bc-c-donut"></div>
+            <div class="bc-rows" id="bc-c-rows"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -4163,14 +4245,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   cnMonth.addEventListener('change', renderCongNoList);
 
-  // ---------- Biểu đồ thu nhập ----------
-  var bdMonth = qs('#bd-month');
-  function refreshBieuDo(){
-    if(!bdMonth.value) bdMonth.value = currentMonthStr();
-    renderIncomeStats(bdMonth.value);
-  }
-  bdMonth.addEventListener('change', function(){ renderIncomeStats(bdMonth.value); });
-
   // Thu nhập: tổng theo tháng (đã thu / tổng phát sinh) và tổng lũy kế theo năm
   function computeIncomeForMonth(monthValue){
     var total=0, paid=0;
@@ -4195,72 +4269,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return {total:total, paid:paid};
   }
-  function renderIncomeStats(monthValue){
-    var parts = monthValue.split('-'), year=parts[0];
-    var monthLabel = 'Tháng '+Number(parts[1])+'/'+year;
-    var m = computeIncomeForMonth(monthValue);
-    var y = computeIncomeForYear(year);
-    qs('#bd-income-month-label').textContent = 'Thu nhập '+monthLabel;
-    qs('#bd-income-month').textContent = formatVND(m.paid);
-    qs('#bd-income-month-sub').textContent = m.paid===m.total ? 'Đã thu đủ' : 'Đã thu / '+formatVND(m.total)+' tổng phát sinh';
-    qs('#bd-income-year-label').textContent = 'Thu nhập năm '+year;
-    qs('#bd-income-year').textContent = formatVND(y.paid);
-    qs('#bd-income-year-sub').textContent = y.paid===y.total ? 'Đã thu đủ' : 'Đã thu / '+formatVND(y.total)+' tổng phát sinh';
-    qs('#income-chart-title').textContent = 'Biểu đồ thu nhập theo tháng · Năm '+year;
-    qs('#income-chart-wrap').innerHTML = buildIncomeChartHTML(year, monthValue);
-  }
-
-  function buildIncomeChartHTML(year, selectedMonthValue){
-    var months = [];
-    for(var m=1;m<=12;m++){
-      var mm=(m<10?'0':'')+m;
-      var mv=year+'-'+mm;
-      var r=computeIncomeForMonth(mv);
-      months.push({m:m, mv:mv, total:r.total, paid:r.paid});
-    }
-    // Chỉ hiển thị các tháng đã có phát sinh học phí, tối đa 6 tháng gần nhất tính đến tháng đang xem
-    var selIdx = months.findIndex(function(x){ return x.mv===selectedMonthValue; });
-    if(selIdx<0) selIdx = months.length-1;
-    var visibleMonths = months.slice(0, selIdx+1).filter(function(x){ return x.total>0; });
-    visibleMonths = visibleMonths.slice(-6);
-    if(visibleMonths.length===0){
-      return '<p class="income-chart-hint">Chưa có dữ liệu học phí để vẽ biểu đồ.</p>';
-    }
-    var hint = '<p class="income-chart-hint">Mỗi cột là 1 tháng, mỗi màu là 1 lớp. Phần đậm là tiền đã thu, phần nhạt là còn thiếu.</p>';
-    var perMonth = visibleMonths.map(function(x){ return incomeByClass(x.mv); });
-    var maxTotal = Math.max.apply(null, visibleMonths.map(function(x){ return x.total; })) || 1;
-    var usedClasses = {};
-    var colsHtml = visibleMonths.map(function(x, idx){
-      var pct = x.total>0 ? Math.round((x.paid/x.total)*100) : 0;
-      var isSelected = x.mv===selectedMonthValue;
-      var titleTxt = 'Tháng '+x.m+'/'+year+': đã thu '+formatVND(x.paid)+' / tổng '+formatVND(x.total)+' ('+pct+'%)';
-      var colH = Math.max(8, Math.round(150 * x.total / maxTotal));
-      var segs = perMonth[idx].map(function(seg){
-        usedClasses[seg.cls.id] = seg.cls;
-        var t = classTone(seg.cls.id);
-        var h = (seg.total / x.total * 100).toFixed(2);
-        var p = seg.total>0 ? (seg.paid / seg.total * 100).toFixed(2) : 0;
-        var tip = classAbbr(seg.cls)+' · '+seg.cls.name+': đã thu '+formatVND(seg.paid)+' / '+formatVND(seg.total);
-        return '<div class="inc-seg'+(passFilter(seg.cls.id)?'':' is-dim')+'" style="height:'+h+'%;background:'+t.bg+'" title="'+escapeHtml(tip)+'">'+
-          '<div class="inc-seg-paid" style="height:'+p+'%;background:'+t.dot+'"></div></div>';
-      }).join('');
-      return '<div class="income-chart-col'+(isSelected?' is-current':'')+'" title="'+escapeHtml(titleTxt)+'">'+
-        '<span class="income-chart-pct'+(pct<80?' low':'')+'">'+pct+'%</span>'+
-        '<div class="income-chart-stack" style="height:'+colH+'px;">'+segs+'</div>'+
-        '<span class="income-chart-month">T'+x.m+'</span>'+
-        '<span class="income-chart-amount">'+formatVNDShort(x.total)+'</span>'+
-      '</div>';
-    }).join('');
-    var bars = '<div class="income-chart-bars">'+colsHtml+'</div>';
-    var legend = '<div class="income-chart-legend">'+
-      state.classes.filter(function(c){ return usedClasses[c.id]; }).map(function(c){
-        var t = classTone(c.id);
-        return '<span class="income-chart-legend-item"><span class="income-chart-legend-dot" style="background:'+t.dot+'"></span>'+escapeHtml(classAbbr(c))+' · '+escapeHtml(c.name)+'</span>';
-      }).join('')+
-      '</div>'+
-      '<p class="income-chart-note">Chiều cao cột tỉ lệ với tổng học phí phát sinh trong tháng; số % phía trên là tỉ lệ đã thu.</p>';
-    return hint+bars+legend;
-  }
   // Thu nhập của từng lớp trong một tháng (lớp chưa phát sinh học phí thì bỏ qua)
   function incomeByClass(monthValue){
     var out = [];
@@ -4283,6 +4291,227 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(n>=1000) return Math.round(n/1000)+'k';
     return formatVND(n);
   }
+
+  // ---------- Báo cáo: Doanh thu theo tháng / theo lớp ----------
+  var bcState = { sub:'month', month:'', year:'', n:6, type:'bar', cScope:'month', cMonth:'', cYear:'', cMode:'paid', cGroup:'class' };
+  var BC_PALETTE = ['#8fb9d8','#e8a7a0','#a9cf97','#c9b6e0','#f2d58a','#9fd3c7'];
+  function bcShort(n){
+    n = Number(n)||0;
+    if(n>=1000000) return (Math.round(n/100000)/10).toString().replace('.',',')+'tr';
+    if(n>=1000) return Math.round(n/1000)+'k';
+    return n+'đ';
+  }
+  function bcPad(m){ return (m<10?'0':'')+m; }
+  function bcAddMonths(mv, d){
+    var p = mv.split('-'), y = +p[0], m = (+p[1]-1)+d;
+    y += Math.floor(m/12); m = ((m%12)+12)%12;
+    return y+'-'+bcPad(m+1);
+  }
+  function bcEndMonth(year){
+    var cur = currentMonthStr();
+    return String(year)===cur.slice(0,4) ? cur : year+'-12';
+  }
+  function bcLabel(mv, year){
+    var t = 'T'+(+mv.slice(5));
+    return mv.slice(0,4)===String(year) ? t : t+'/'+mv.slice(2,4);
+  }
+  function bcFillYears(){
+    var cy = +currentMonthStr().slice(0,4), ys = [];
+    for(var y=cy-3;y<=cy;y++) ys.push(y);
+    [bcState.year, bcState.cYear].forEach(function(v){ if(v && ys.indexOf(+v)<0) ys.push(+v); });
+    ys.sort();
+    var opts = ys.map(function(y){ return '<option value="'+y+'">Năm '+y+'</option>'; }).join('');
+    var a = qs('#bc-m-year'), b = qs('#bc-c-year');
+    a.innerHTML = opts; a.value = bcState.year;
+    b.innerHTML = opts; b.value = bcState.cYear;
+  }
+  function bcSetSub(sub){
+    bcState.sub = sub;
+    qsa('#bc-subnav .bc-pill').forEach(function(b){ b.classList.toggle('active', b.dataset.sub===sub); });
+    qs('#bc-month').hidden = sub!=='month';
+    qs('#bc-class').hidden = sub!=='class';
+    if(sub==='month') renderBcMonth(); else renderBcClass();
+  }
+  function refreshBieuDo(){
+    var cur = currentMonthStr();
+    if(!bcState.month){ bcState.month = cur; bcState.cMonth = cur; bcState.year = cur.slice(0,4); bcState.cYear = cur.slice(0,4); }
+    bcFillYears();
+    qs('#bc-c-month').value = bcState.cMonth;
+    bcSetSub(bcState.sub);
+  }
+
+  function renderBcMonth(){
+    var year = bcState.year, end = bcEndMonth(year), n = bcState.n, sel = bcState.month;
+    var list = [], sumPaid = 0, active = 0, best = null;
+    for(var i=n-1;i>=0;i--){
+      var mv = bcAddMonths(end, -i), r = computeIncomeForMonth(mv);
+      var it = {mv:mv, total:r.total, paid:r.paid};
+      list.push(it);
+      sumPaid += it.paid;
+      if(it.total>0) active++;
+      if(it.paid>0 && (!best || it.paid>best.paid)) best = it;
+    }
+    qs('#bc-m-title').textContent = 'Doanh thu '+n+' tháng';
+    qs('#bc-m-total').textContent = formatVND(sumPaid);
+
+    var cur = computeIncomeForMonth(sel), prev = computeIncomeForMonth(bcAddMonths(sel,-1));
+    var cmp = '<div class="bc-kpi-v">—</div><div class="bc-kpi-s">Tháng trước chưa có khoản thu</div>';
+    if(prev.paid>0){
+      var pct = Math.round((cur.paid-prev.paid)/prev.paid*100);
+      cmp = '<div class="bc-kpi-v '+(pct>=0?'up':'down')+'">'+(pct>=0?'▲ ':'▼ ')+Math.abs(pct)+'%</div>'+
+        '<div class="bc-kpi-s">'+bcLabel(sel,year)+': '+bcShort(cur.paid)+' · '+bcLabel(bcAddMonths(sel,-1),year)+': '+bcShort(prev.paid)+'</div>';
+    }
+    qs('#bc-m-kpis').innerHTML =
+      '<div class="bc-kpi"><div class="bc-kpi-l">Tháng cao nhất</div><div class="bc-kpi-v">'+(best?bcLabel(best.mv,year)+' · '+bcShort(best.paid):'—')+'</div></div>'+
+      '<div class="bc-kpi"><div class="bc-kpi-l">Trung bình mỗi tháng</div><div class="bc-kpi-v">'+(active?bcShort(Math.round(sumPaid/active)):'—')+'</div><div class="bc-kpi-s">Tính trên '+active+' tháng có phát sinh</div></div>'+
+      '<div class="bc-kpi"><div class="bc-kpi-l">So với tháng trước ('+bcLabel(sel,year)+')</div>'+cmp+'</div>';
+
+    var chart;
+    if(bcState.type==='line') chart = bcLineHTML(list, year, sel);
+    else{
+      var maxV = Math.max.apply(null, list.map(function(x){ return x.total; })) || 1;
+      chart = '<div class="bc-bars">'+list.map(function(x){
+        var h = x.total>0 ? Math.max(8, Math.round(150*x.total/maxV)) : 4;
+        var pc = x.total>0 ? (x.paid/x.total*100).toFixed(1) : 0;
+        var tip = bcLabel(x.mv,year)+': đã thu '+formatVND(x.paid)+' / phải thu '+formatVND(x.total);
+        return '<button type="button" class="bc-bar'+(x.mv===sel?' sel':'')+'" data-mv="'+x.mv+'" title="'+escapeHtml(tip)+'">'+
+          '<span class="bc-bar-val'+(x.paid?'':' zero')+'">'+bcShort(x.paid)+'</span>'+
+          '<span class="bc-bar-track" style="height:'+h+'px"><span class="bc-bar-fill" style="height:'+pc+'%"></span></span>'+
+          '<span class="bc-bar-lbl">'+bcLabel(x.mv,year)+'</span></button>';
+      }).join('')+'</div>'+
+      '<p class="bc-note">Cột nhạt là tiền phải thu, phần đậm là đã thu. Bấm vào một cột để xem doanh thu theo lớp của tháng đó.</p>';
+    }
+    qs('#bc-m-chart').innerHTML = chart;
+
+    var pcSel = cur.total>0 ? Math.round(cur.paid/cur.total*100) : 0;
+    qs('#bc-m-collect').innerHTML =
+      '<div class="bc-collect-top"><span><b>'+bcLabel(sel,year)+'/'+sel.slice(0,4)+'</b>: đã thu <b>'+formatVND(cur.paid)+'</b> / phải thu '+formatVND(cur.total)+'</span>'+
+      '<span>'+(cur.total>cur.paid ? 'Còn nợ <b>'+formatVND(cur.total-cur.paid)+'</b>' : (cur.total>0?'Đã thu đủ':'Chưa có học phí'))+' · '+pcSel+'%</span></div>'+
+      '<div class="bc-prog"><span style="width:'+pcSel+'%"></span></div>';
+  }
+
+  function bcLineHTML(list, year, sel){
+    var W=600, H=210, pl=14, pr=14, pt=26, pb=28, n=list.length;
+    var prevVals = list.map(function(x){ return computeIncomeForMonth(bcAddMonths(x.mv,-12)).paid; });
+    var maxV = Math.max.apply(null, list.map(function(x){ return x.paid; }).concat(prevVals)) || 1;
+    function X(i){ return n===1 ? W/2 : pl + i*(W-pl-pr)/(n-1); }
+    function Y(v){ return pt + (H-pt-pb)*(1 - v/maxV); }
+    var cur = list.map(function(x,i){ return X(i).toFixed(1)+','+Y(x.paid).toFixed(1); }).join(' ');
+    var old = prevVals.map(function(v,i){ return X(i).toFixed(1)+','+Y(v).toFixed(1); }).join(' ');
+    var g = '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="#cde7ec"/>';
+    g += '<polyline points="'+old+'" fill="none" stroke="#aab9be" stroke-width="2" stroke-dasharray="5 4"/>';
+    g += '<polyline points="'+cur+'" fill="none" stroke="var(--jade)" stroke-width="2.5" stroke-linejoin="round"/>';
+    list.forEach(function(x,i){
+      var cx=X(i).toFixed(1), cy=Y(x.paid).toFixed(1), on = x.mv===sel;
+      var tip = bcLabel(x.mv,year)+': đã thu '+formatVND(x.paid);
+      g += '<g class="bc-pt" data-mv="'+x.mv+'"><title>'+escapeHtml(tip)+'</title>'+
+        '<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="transparent"/>'+
+        '<circle cx="'+cx+'" cy="'+cy+'" r="'+(on?6:4)+'" fill="'+(on?'var(--gold)':'#fff')+'" stroke="var(--jade)" stroke-width="2.5"/></g>';
+      g += '<text class="bc-lv" x="'+cx+'" y="'+(Y(x.paid)-10).toFixed(1)+'" text-anchor="middle">'+bcShort(x.paid)+'</text>';
+      g += '<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+bcLabel(x.mv,year)+'</text>';
+    });
+    return '<svg class="bc-line" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ đường doanh thu theo tháng">'+g+'</svg>'+
+      '<div class="bc-legend"><span><i></i>Đã thu năm nay</span><span><i class="dash"></i>Cùng kỳ năm trước</span></div>'+
+      '<p class="bc-note">Bấm vào một điểm để xem doanh thu theo lớp của tháng đó.</p>';
+  }
+
+  // Số học sinh có học phí / đã đóng của một lớp trong một tháng
+  function bcCount(cls, mv){
+    var n=0, np=0;
+    cls.students.forEach(function(st){
+      var bill = calcBill(st.id, mv);
+      if(bill && bill.rows.length>0){ n++; if(findPayment(st.id, mv)) np++; }
+    });
+    return {n:n, np:np};
+  }
+  function bcClassItems(){
+    var months = [];
+    if(bcState.cScope==='year'){ for(var m=1;m<=12;m++) months.push(bcState.cYear+'-'+bcPad(m)); }
+    else months.push(bcState.cMonth);
+    var map = {}, order = [];
+    months.forEach(function(mv){
+      incomeByClass(mv).forEach(function(seg){
+        var id = seg.cls.id;
+        if(!map[id]){ map[id] = {cls:seg.cls, total:0, paid:0, n:0, np:0}; order.push(id); }
+        map[id].total += seg.total; map[id].paid += seg.paid;
+        if(bcState.cScope==='month'){ var c = bcCount(seg.cls, mv); map[id].n = c.n; map[id].np = c.np; }
+      });
+    });
+    var items = order.map(function(id){
+      var o = map[id], t = classTone(id);
+      return {key:id, label:o.cls.name, abbr:classAbbr(o.cls), bg:t.bg, dot:t.dot, total:o.total, paid:o.paid, n:o.n, np:o.np, cls:o.cls};
+    });
+    if(bcState.cGroup==='level'){
+      var g = {}, keys = [];
+      items.forEach(function(it){
+        var k = programOf(it.cls) || 'Khác';
+        if(!g[k]){ g[k] = {key:k, label:k, abbr:'', total:0, paid:0, n:0, np:0}; keys.push(k); }
+        g[k].total += it.total; g[k].paid += it.paid; g[k].n += it.n; g[k].np += it.np;
+      });
+      keys.sort();
+      items = keys.map(function(k,i){
+        var c = BC_PALETTE[i % BC_PALETTE.length];
+        g[k].dot = c; g[k].bg = c+'44';
+        return g[k];
+      });
+    }
+    return items;
+  }
+  function renderBcClass(){
+    var scopeYear = bcState.cScope==='year', debt = bcState.cMode==='debt';
+    qs('#bc-c-scope').value = bcState.cScope;
+    qs('#bc-c-month').hidden = scopeYear;
+    qs('#bc-c-year').hidden = !scopeYear;
+    qsa('#bc-c-mode button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===bcState.cMode); });
+    qsa('#bc-c-group button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===bcState.cGroup); });
+    var period = scopeYear ? 'Năm '+bcState.cYear : 'Tháng '+(+bcState.cMonth.slice(5))+'/'+bcState.cMonth.slice(0,4);
+    qs('#bc-c-sub').textContent = (debt?'Theo tiền còn nợ':'Theo tiền thực thu')+' · '+period;
+
+    var items = bcClassItems().map(function(it){ it.v = debt ? it.total-it.paid : it.paid; return it; })
+      .filter(function(it){ return it.v>0; })
+      .sort(function(a,b){ return b.v-a.v; });
+    var sum = items.reduce(function(t,it){ return t+it.v; }, 0);
+    if(!items.length){
+      qs('#bc-c-donut').innerHTML = '';
+      qs('#bc-c-rows').innerHTML = '<div class="bc-empty">'+(debt?'Không có khoản nợ nào trong kỳ này 🎉':'Chưa có doanh thu trong kỳ này.')+'</div>';
+      return;
+    }
+    var off = 0, segs = items.map(function(it){
+      var len = it.v/sum*100, vis = Math.max(len-(items.length>1?0.8:0), 0.1);
+      var c = '<circle r="15.9155" cx="21" cy="21" fill="none" stroke="'+it.dot+'" stroke-width="6" stroke-dasharray="'+vis.toFixed(2)+' '+(100-vis).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 21 21)"><title>'+escapeHtml(it.label+': '+formatVND(it.v))+'</title></circle>';
+      off += len; return c;
+    }).join('');
+    qs('#bc-c-donut').innerHTML = '<svg viewBox="0 0 42 42" role="img" aria-label="Biểu đồ tròn doanh thu theo lớp"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#eef6f8" stroke-width="6"/>'+segs+'</svg>'+
+      '<div class="bc-donut-c"><b>'+formatVND(sum)+'</b><small>'+(debt?'Tổng còn nợ':'Tổng thực thu')+'</small></div>';
+    var maxV = items[0].v;
+    qs('#bc-c-rows').innerHTML = items.map(function(it){
+      var pc = Math.round(it.v/sum*100), w = Math.max(3, Math.round(it.v/maxV*100));
+      var sub = pc+'% tổng';
+      if(!scopeYear && it.n>0) sub += debt ? ' · '+(it.n-it.np)+'/'+it.n+' học sinh chưa đóng' : ' · '+it.np+'/'+it.n+' học sinh đã đóng';
+      var chip = it.abbr ? '<span class="bc-chip" style="background:'+it.bg+';border-color:'+it.dot+'">'+escapeHtml(it.abbr)+'</span>' : '';
+      return '<div class="bc-row"><div class="bc-row-top"><span class="bc-row-name">'+chip+'<em>'+escapeHtml(it.label)+'</em></span><span class="bc-row-amt">'+formatVND(it.v)+'</span></div>'+
+        '<div class="bc-row-bar" style="background:'+it.bg+'"><span style="width:'+w+'%;background:'+it.dot+'"></span></div>'+
+        '<div class="bc-row-sub">'+sub+'</div></div>';
+    }).join('');
+  }
+
+  qsa('#bc-subnav .bc-pill').forEach(function(b){ b.addEventListener('click', function(){ bcSetSub(b.dataset.sub); }); });
+  qs('#bc-m-n').addEventListener('change', function(){ bcState.n = +this.value; renderBcMonth(); });
+  qs('#bc-m-type').addEventListener('change', function(){ bcState.type = this.value; renderBcMonth(); });
+  qs('#bc-m-year').addEventListener('change', function(){ bcState.year = this.value; bcState.month = bcEndMonth(this.value); renderBcMonth(); });
+  qs('#bc-m-chart').addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-mv]') : null;
+    if(!el) return;
+    bcState.month = el.dataset.mv; bcState.cMonth = el.dataset.mv; bcState.cScope = 'month';
+    qs('#bc-c-month').value = bcState.cMonth;
+    bcSetSub('class');
+  });
+  qs('#bc-c-scope').addEventListener('change', function(){ bcState.cScope = this.value; renderBcClass(); });
+  qs('#bc-c-month').addEventListener('change', function(){ if(this.value){ bcState.cMonth = this.value; renderBcClass(); } });
+  qs('#bc-c-year').addEventListener('change', function(){ bcState.cYear = this.value; renderBcClass(); });
+  qsa('#bc-c-mode button').forEach(function(b){ b.addEventListener('click', function(){ bcState.cMode = b.dataset.v; renderBcClass(); }); });
+  qsa('#bc-c-group button').forEach(function(b){ b.addEventListener('click', function(){ bcState.cGroup = b.dataset.v; renderBcClass(); }); });
+
 
   function paymentRowHtml(bill, monthValue){
     var paid = findPayment(bill.student.id, monthValue);
