@@ -1793,7 +1793,8 @@
     <button class="tab-btn active" data-tab="diemdanh">Điểm danh</button>
     <button class="tab-btn" data-tab="lichsu">Lịch sử</button>
     <button class="tab-btn" data-tab="thutien">Thu tiền &amp; công nợ</button>
-    <button class="tab-btn" data-tab="baocao">Báo cáo &amp; cài đặt</button>
+    <button class="tab-btn" data-tab="baocao">Báo cáo</button>
+    <button class="tab-btn" data-tab="caidat">Cài đặt</button>
   </nav>
   <div class="cls-bar" id="cls-bar" hidden></div>
 
@@ -2316,7 +2317,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var panels = {
     diemdanh: [qs('#tab-diemdanh')], lichsu: [qs('#tab-lichsu')],
     thutien: [qs('#tab-congno'), qs('#tab-hocphi')],
-    baocao: [qs('#tab-bieudo'), qs('#tab-caidat')]
+    baocao: [qs('#tab-bieudo')],
+    caidat: [qs('#tab-caidat')]
   };
   var allPanels = ['#tab-diemdanh','#tab-lichsu','#tab-lophocsinh','#tab-hocphi','#tab-congno','#tab-bieudo','#tab-caidat'].map(function(x){ return qs(x); });
   function gotoTab(name){
@@ -2331,13 +2333,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       allPanels.forEach(function(p){ p.hidden = show.indexOf(p) < 0; });
       if(btn.dataset.tab==='lichsu') refreshHistory();
       if(btn.dataset.tab==='thutien'){ refreshCongNo(); refreshHocPhiOptions(); }
-      if(btn.dataset.tab==='baocao'){ refreshBieuDo(); refreshSettingsForm(); }
+      if(btn.dataset.tab==='baocao') refreshBieuDo();
+      if(btn.dataset.tab==='caidat') refreshSettingsForm();
       if(btn.dataset.tab==='diemdanh') refreshDiemDanh();
     });
   });
 
   // ---------- Chế độ hiển thị: portal có 2 mục riêng (Sổ điểm danh / Học phí) dùng chung 1 app + 1 kho dữ liệu ----------
-  var MODE_TABS = { diemdanh: ['diemdanh','lichsu'], hocphi: ['thutien','baocao'] };
+  var MODE_TABS = { diemdanh: ['diemdanh','lichsu'], hocphi: ['thutien','baocao','caidat'] };
   var MODE_TITLE = { diemdanh: 'Sổ điểm danh', hocphi: 'Học phí' };
   var curMode = 'diemdanh', lastTabOfMode = { diemdanh: 'diemdanh', hocphi: 'thutien' };
   window.__ddSetMode = function(mode){
