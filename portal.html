@@ -8257,31 +8257,57 @@ const FEE = (() => {
   /* ---- Sửa tự động: đưa em có trong lớp portal nhưng thiếu trong sổ vào sổ (giá 0, nhập sau ở Hồ sơ) ---- */
   async function syncFix(btn){
     btn.disabled = true; btn.textContent = 'Đang sửa…';
+    const added = [], had = [], left = [], failed = [];
     try{
-      const ledgerAll = []; (D().classes || []).forEach(c => c.students.forEach(x => ledgerAll.push(x)));
+      const [stu, enr] = await Promise.all([
+        YY.sb.from('ledger_students').select('id,name,profile_id,left_at'),
+        YY.sb.from('ledger_enrollments').select('class_id,ledger_student_id')
+      ]);
+      if(stu.error) throw stu.error;
+      if(enr.error) throw enr.error;
+      const byProfile = new Map();
+      (stu.data || []).forEach(s => { if(s.profile_id) byProfile.set(s.profile_id, s); });
+      const enrolled = new Set((enr.data || []).map(e => e.class_id + '|' + e.ledger_student_id));
       for(const c of state.classes){
-        const dd = (D().classes || []).find(x => x.id === c.id);
-        const have = new Set(((dd && dd.students) || []).map(x => x.portalId).filter(Boolean));
         for(const m of (c.class_members || [])){
-          if(have.has(m.student_id)) continue;
-          const old = ledgerAll.find(x => x.portalId === m.student_id);
-          if(old && old.leftAt) continue;
-          let stId;
-          if(old){ stId = old.id; }
-          else{
-            stId = genId();
-            const p = (state.students || []).find(x => x.id === m.student_id);
-            const ins = await YY.sb.from('ledger_students').insert({ id: stId, name: (p && p.full_name) || (m.profiles && m.profiles.full_name) || 'Học sinh', profile_id: m.student_id, joined_at: todayStr(), active: true });
-            if(ins.error) throw ins.error;
-            ledgerAll.push({ id: stId, portalId: m.student_id });
-          }
-          const en = await YY.sb.from('ledger_enrollments').upsert({ class_id: c.id, ledger_student_id: stId, price: 0, price_history: [{ from: BASE, price: 0 }] }, { onConflict: 'class_id,ledger_student_id' });
-          if(en.error) throw en.error;
+          const p = (state.students || []).find(x => x.id === m.student_id);
+          const name = (p && p.full_name) || (m.profiles && m.profiles.full_name) || m.student_id;
+          const label = name + ' (' + c.name + ')';
+          try{
+            let st = byProfile.get(m.student_id);
+            if(!st){
+              const id = genId();
+              const ins = await YY.sb.from('ledger_students').insert({ id, name, profile_id: m.student_id, joined_at: todayStr(), active: true });
+              if(ins.error) throw ins.error;
+              st = { id, name, profile_id: m.student_id, left_at: null };
+              byProfile.set(m.student_id, st);
+            }
+            if(enrolled.has(c.id + '|' + st.id)){
+              if(st.left_at) left.push(label); else had.push(label);
+              continue;
+            }
+            const en = await YY.sb.from('ledger_enrollments').upsert(
+              { class_id: c.id, ledger_student_id: st.id, price: 0, price_history: [{ from: BASE, price: 0 }] },
+              { onConflict: 'class_id,ledger_student_id' });
+            if(en.error) throw en.error;
+            enrolled.add(c.id + '|' + st.id);
+            added.push(label);
+          }catch(e){ failed.push(label + ': ' + ((e && e.message) || e)); }
         }
       }
       await refresh();
-    }catch(e){ fail(e); btn.disabled = false; btn.textContent = 'Sửa tự động'; }
+      const lines = [];
+      lines.push('Đã thêm vào sổ: ' + added.length + (added.length ? '\n  - ' + added.join('\n  - ') : ''));
+      if(had.length) lines.push('Đã có sẵn trong sổ (không cần làm gì): ' + had.length);
+      if(left.length) lines.push('Bỏ qua vì trong sổ đang ghi "đã nghỉ": ' + left.length + '\n  - ' + left.join('\n  - ') + '\n  → Muốn cho học lại thì bật "Hiện cả em đã nghỉ" rồi bấm Học lại.');
+      if(failed.length) lines.push('LỖI: ' + failed.length + '\n  - ' + failed.join('\n  - '));
+      alert(lines.join('\n\n'));
+    }catch(e){
+      fail(e);
+    }
+    btn.disabled = false; btn.textContent = 'Sửa tự động';
   }
+
   /* ---- Tạo tài khoản portal cho em đã có trong sổ ---- */
   function openAccount(classId, stId){
     const { s } = find(classId, stId); if(!s) return;
