@@ -1145,6 +1145,11 @@
       <div><label>Tên hiển thị</label><input id="cr-f-title" placeholder="Từ vựng &amp; bài khóa" required></div>
       <div><label>Đường dẫn (file hoặc link)</label><input id="cr-f-url" placeholder="hsk1/bai7.html hoặc https://…" required></div>
     </div>
+    <div style="margin-top:.4rem">
+      <label class="btn" style="cursor:pointer">📎 Chọn file từ máy
+        <input type="file" id="cr-f-file" accept=".pdf,.doc,.docx,.pptx,.mp3,.mp4,image/*" hidden></label>
+      <span class="muted" id="cr-f-up"></span>
+    </div>
     <label class="checks" id="cr-keep-w" style="margin-top:.7rem"><span style="display:flex;align-items:center;gap:.4rem;font-weight:600"><input type="checkbox" id="cr-f-keep" style="width:auto"> Giữ hộp thoại để thêm tiếp tài liệu khác</span></label>
     <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.9rem">
       <button class="btn" type="button" id="cr-m-cancel">Hủy</button>
@@ -7361,6 +7366,20 @@ $('#cr-add').addEventListener('click', () => crOpenForm(null));
 $('#cr-m-cancel').addEventListener('click', crClose);
 $('#cr-modal').addEventListener('mousedown', (e) => { if(e.target.id === 'cr-modal') crClose(); });
 document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && !$('#cr-modal').classList.contains('hidden')) crClose(); });
+$('#cr-f-file').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  if(f.size > 45 * 1024 * 1024){ alert('File quá lớn (tối đa ~45MB).'); return; }
+  const st = $('#cr-f-up'); st.textContent = 'Đang tải lên…';
+  const safe = f.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w.\-]+/g,'_');
+  const path = state.course + '/' + Date.now() + '-' + safe;
+  try {
+    const up = await YY.sb.storage.from('materials').upload(path, f, { contentType: f.type || 'application/octet-stream' });
+    if(up.error) throw up.error;
+    $('#cr-f-url').value = YY.sb.storage.from('materials').getPublicUrl(path).data.publicUrl;
+    if(!$('#cr-f-title').value) $('#cr-f-title').value = f.name.replace(/\.[^.]+$/, '');
+    st.textContent = '✓ Đã tải lên';
+  } catch(err){ st.textContent = ''; alert('Chưa tải lên được: ' + (err.message || err)); }
+});
 $('#cr-form').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const lesson = +$('#cr-f-lesson').value, type = $('#cr-f-type').value;
