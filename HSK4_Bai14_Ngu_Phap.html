@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<title>HSK4 · Bài 14 — 保护地球母亲 · Ngữ pháp</title>
+<style>
+:root{
+  --bg-app: #FFF8F6;
+  --bg-app-2: #FCEDEB;
+  --ink: #402530;
+  --ink-soft: #8C6B72;
+  --card-bg: #FFFFFF;
+  --card-line: #F3DEE0;
+  --shadow: rgba(178, 58, 72, 0.10);
+  --shadow-strong: rgba(178, 58, 72, 0.18);
+
+  --c-cover-1:#FFEADD; --c-cover-2:#FFCBDA;
+  --c-cover-title:#E8385F;
+  --c-cover-subtitle:#E8734A;
+
+  --c-grammar:#2E7D9E;     --c-grammar-bg:#DCF0F7;    --c-grammar-line:#A9D9ED;
+  --c-example:#C6486B;     --c-example-bg:#FBE3EC;    --c-example-line:#F0B8CE;
+  --c-practice:#4E8C6E;    --c-practice-bg:#E4F1E9;   --c-practice-line:#A9D3BB;
+  --c-highlight:#0E8F82;   --c-highlight-bg:#DCF2EF;  --c-highlight-line:#8CD3C9;
+  --c-summary:#7A3D64;     --c-summary-bg:#F1E4EC;    --c-summary-line:#D9B8CE;
+  --c-expand:#C6672A;      --c-expand-bg:#FBE8D6;     --c-expand-line:#EFC090;
+
+  --font-zh: "KaiTi","Kaiti SC","STKaiti","AR PL KaitiM GB","Kaiti",serif;
+  --font-latin: "Times New Roman", "Tinos", "Liberation Serif", Times, serif;
+
+  --sidebar-w: 236px;
+  --sidebar-w-collapsed: 60px;
+}
+
+*{ box-sizing:border-box; }
+html{ font-size:22px; }
+body{
+  margin:0; font-family:var(--font-latin); background:var(--bg-app); color:var(--ink);
+  -webkit-font-smoothing:antialiased; height:100vh; overflow:hidden;
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,dt{ font-family:var(--font-latin); }
+.zh, .zh *{ font-family:var(--font-zh); }
+.num-latin{ font-family:var(--font-latin) !important; }
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
+  background:var(--card-bg); border-right:1px solid var(--card-line); overflow-y:auto; z-index:100;
+  transition:width .28s ease;
+}
+body.sidebar-collapsed .sidebar{ width:var(--sidebar-w-collapsed); }
+.sidebar-head{ padding:16px 14px 12px; border-bottom:1px solid var(--card-line); text-align:center; }
+.brand{ font-weight:700; font-size:0.78rem; color:var(--ink); white-space:nowrap; overflow:hidden; }
+.sub{ font-size:0.62rem; color:var(--ink-soft); margin-top:4px; white-space:nowrap; overflow:hidden; }
+body.sidebar-collapsed .sub, body.sidebar-collapsed .brand{ opacity:0; }
+
+.nav-group summary, .nav-single > button{
+  display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:8px 14px;
+  background:none; border:none; cursor:pointer; font-size:0.52rem; font-weight:700; color:var(--ink); list-style:none;
+  min-width:0;
+}
+.nav-group summary .label, .nav-single > button .label{
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto;
+}
+.nav-group summary::-webkit-details-marker{ display:none; }
+.nav-group summary .chev{ margin-left:auto; font-size:0.75rem; color:var(--ink-soft); transition:transform .2s; }
+.nav-group[open] summary .chev{ transform:rotate(90deg); }
+.nav-group{ border-bottom:1px solid var(--card-line); }
+.nav-single{ border-bottom:1px solid var(--card-line); }
+.nav-single > button{ font-weight:700; }
+.nav-item{
+  display:block; width:100%; text-align:left; background:none; border:none; cursor:pointer;
+  padding:5px 14px 5px 34px; font-size:0.5rem; color:var(--ink-soft);
+  border-left:3px solid transparent; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.nav-item:hover, .nav-single>button:hover{ background:var(--bg-app-2); }
+.nav-item.active, .nav-single > button.active{
+  background:var(--c-summary-bg); color:var(--c-summary); font-weight:700; border-left-color:var(--c-summary);
+}
+body.sidebar-collapsed .nav-group summary, body.sidebar-collapsed .nav-single>button{
+  justify-content:center; padding:11px 0;
+}
+body.sidebar-collapsed .nav-group summary .label,
+body.sidebar-collapsed .nav-group summary .chev,
+body.sidebar-collapsed .nav-single > button .label,
+body.sidebar-collapsed .nav-item{ display:none; }
+.sidebar-backdrop{ display:none; }
+
+/* ===== CONTENT COL ===== */
+.content-col{
+  margin-left:var(--sidebar-w); height:100vh; display:flex; flex-direction:column;
+  transition:margin-left .28s ease; overflow:hidden;
+}
+body.sidebar-collapsed .content-col{ margin-left:var(--sidebar-w-collapsed); }
+.main{ padding:16px 44px 6px; flex:1 1 auto; min-height:0; max-width:none; width:100%; display:flex; flex-direction:column; overflow:hidden; }
+.sidebar-toggle{ background:none; border:1px solid var(--card-line); border-radius:10px; width:38px; height:38px; font-size:1.1rem; cursor:pointer; color:var(--ink); flex:0 0 auto; }
+.top-toolbar{ display:flex; gap:10px; margin-bottom:8px; flex:0 0 auto; }
+.fullscreen-toggle{ background:none; border:1px solid var(--card-line); border-radius:10px; width:38px; height:38px; font-size:1.1rem; cursor:pointer; color:var(--ink); flex:0 0 auto; }
+.fullscreen-toggle:hover, .sidebar-toggle:hover{ background:var(--bg-app-2); }
+.site-footer{
+  background:var(--bg-app); color:var(--ink-soft); display:flex; align-items:center; justify-content:center;
+  font-size:0.5rem; padding:5px 0; flex:0 0 auto; text-align:center;
+}
+
+#slidesContainer{ position:relative; flex:1 1 auto; min-height:0; overflow:hidden; }
+.slide{ display:none; }
+.slide.active{ display:flex; align-items:center; justify-content:center; position:absolute; inset:0; animation:fadeIn .35s ease; }
+.slide.cover-slide.active{ align-items:stretch; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+.slide-card{
+  background:none; border:none; border-radius:0; box-shadow:none; padding:4px 6px;
+  width:100%; max-width:1520px; transform-origin:center center; will-change:transform;
+}
+
+.eyebrow{ display:flex; width:max-content; align-items:center; gap:8px; font-size:0.95rem; font-weight:700; letter-spacing:.02em; padding:6px 16px; border-radius:999px; margin:0 auto 8px; }
+.eyebrow.grammar{ color:var(--c-grammar); background:var(--c-grammar-bg); border:1px solid var(--c-grammar-line); }
+.eyebrow.practice{ color:var(--c-practice); background:var(--c-practice-bg); border:1px solid var(--c-practice-line); }
+.eyebrow.review{ color:var(--c-highlight); background:var(--c-highlight-bg); border:1px solid var(--c-highlight-line); }
+.eyebrow.summary{ color:var(--c-summary); background:var(--c-summary-bg); border:1px solid var(--c-summary-line); }
+.eyebrow.expand{ color:var(--c-expand); background:var(--c-expand-bg); border:1px solid var(--c-expand-line); }
+
+.slide h2{ font-size:2.6rem; margin:0 0 4px; color:var(--ink); text-align:center; }
+.slide .subtitle{ font-size:1.4rem; color:var(--ink-soft); margin:0 0 12px; text-align:center; line-height:1.35; }
+
+/* ===== COVER ===== */
+.cover-slide .slide-card{
+  background:none;
+  color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
+  text-align:center; border-radius:0; padding:60px 80px; height:100%;
+}
+.cover-badge{ background:rgba(43,36,64,0.08); border:1px solid rgba(43,36,64,0.14); border-radius:999px; padding:6px 16px; font-size:0.85rem; font-weight:700; margin:0; }
+.cover-slide h1.zh{ font-size:4.2rem; margin:0; line-height:1.1; color:var(--c-cover-title); text-shadow:0 1px 2px rgba(64,37,48,0.10); }
+.cover-slide .cover-vi{ font-size:2rem; margin:0; letter-spacing:.01em; font-weight:700; color:var(--c-cover-subtitle); text-shadow:0 1px 2px rgba(64,37,48,0.08); }
+.cover-slide .cover-points{
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:8px; max-width:640px;
+}
+.cover-point-chip{
+  background:rgba(255,255,255,0.65); border:1.5px solid rgba(43,36,64,0.16); border-radius:999px;
+  padding:7px 16px; font-size:0.95rem; font-weight:700; color:var(--ink);
+}
+@media (max-width:600px){
+  .cover-slide h1.zh{ font-size:2.6rem; }
+  .cover-slide .cover-vi{ font-size:1.3rem; }
+  .cover-slide .slide-card{ padding:36px 20px; }
+}
+
+/* ===== GRAMMAR EXPLANATION BLOCK ===== */
+.gpoint-num{
+  display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
+  background:var(--c-grammar); color:#fff; font-weight:700; font-size:1.05rem; margin-right:8px; flex:0 0 auto;
+}
+.gpoint-head{ display:flex; align-items:center; justify-content:center; gap:2px; margin-bottom:10px; }
+.gpoint-head h2{ margin:0; }
+.explain-box{
+  background:none; border:none; border-radius:0;
+  padding:0; margin-bottom:14px;
+}
+.explain-box .theory-list{ list-style:none; margin:0; padding:0; }
+.explain-box .theory-list li{
+  font-size:1.4rem; margin:0 0 9px; color:var(--ink); line-height:1.45; padding-left:24px; position:relative;
+}
+.explain-box .theory-list li:last-child{ margin-bottom:0; }
+.explain-box .theory-list li:before{ content:"–"; position:absolute; left:0; color:var(--c-grammar); font-weight:700; }
+
+.pattern-box{ background:none; border:none; border-radius:0; padding:0; margin-bottom:18px; }
+.pattern-box-title{ font-weight:700; font-size:1.05rem; color:var(--c-grammar); margin:0 0 10px; display:flex; align-items:center; gap:6px; text-transform:uppercase; letter-spacing:.02em; }
+.pattern-box .pattern-line{ display:block; font-size:1.5rem; font-weight:700; color:var(--c-grammar); line-height:1.6; padding-left:22px; position:relative; margin-bottom:8px; }
+.pattern-box .pattern-line:last-child{ margin-bottom:0; }
+.pattern-box .pattern-line:before{ content:"–"; position:absolute; left:0; color:var(--c-grammar); font-weight:700; }
+.explain-box .theory-list b{ color:var(--c-grammar); }
+.explain-box .theory-list .gp-kp{ color:var(--ink); }
+
+.example-list{ list-style:none; margin:0; padding:0; counter-reset:ex; }
+.example-list li{
+  counter-increment:ex; position:relative; padding:6px 0 6px 46px; margin-bottom:12px;
+  border-radius:0; background:none; font-size:1.55rem; line-height:1.5;
+}
+.example-list li:before{
+  content:counter(ex); position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:28px; height:28px; border-radius:50%; background:var(--c-grammar); color:#fff;
+  font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; font-family:var(--font-latin);
+}
+.example-list .zh{ font-size:1.85rem; }
+.example-list .hl{ color:var(--c-grammar); font-weight:700; }
+/* Ví dụ hội thoại A/B trong slide lý thuyết: mỗi lượt 1 dòng, nhãn A：/B： thẳng cột */
+.example-list .ex-turn{ display:grid; grid-template-columns:2.2em 1fr; column-gap:2px; align-items:baseline; }
+.example-list .ex-turn + .ex-turn{ margin-top:calc(6px * var(--fit-scale, 1)); }
+.example-list .ex-spk{ white-space:nowrap; }
+
+.section-label{
+  font-weight:700; color:var(--c-grammar); font-size:1.2rem; margin:16px 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.section-label:before{ content:"●"; font-size:0.6rem; }
+
+.slide.slide-scroll.active{ overflow-y:auto; align-items:flex-start; }
+.slide.slide-scroll .slide-card{ padding-bottom:26px; }
+
+.usage-block + .usage-block{ margin-top:0; }
+.usage-sep{ height:1px; background:var(--card-line); margin:26px 0; }
+.usage-chip{
+  display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:1.15rem;
+  padding:6px 18px; border-radius:999px; margin-bottom:14px;
+}
+.usage-chip.usage-1{ color:var(--c-grammar); background:var(--c-grammar-bg); border:1.5px solid var(--c-grammar-line); }
+.usage-chip.usage-2{ color:var(--c-example); background:var(--c-example-bg); border:1.5px solid var(--c-example-line); }
+.usage-chip.usage-3{ color:var(--c-expand); background:var(--c-expand-bg); border:1.5px solid var(--c-expand-line); }
+.hl-1{ color:var(--c-grammar); font-weight:700; }
+.hl-2{ color:var(--c-example); font-weight:700; }
+.hl-3{ color:var(--c-expand); font-weight:700; }
+.explain-box .theory-list .sub-line{ display:block; margin:4px 0 0 18px; font-size:1.25rem; }
+
+/* ===== Giảm cỡ chữ riêng cho slide 原来 (Điểm ngữ pháp 2) — chỉ slide này, các slide khác không đổi ===== */
+#slide-1 h2, #slide-4 h2, #slide-12 h2{ font-size:2.05rem; }
+#slide-1 .eyebrow, #slide-4 .eyebrow, #slide-12 .eyebrow{ font-size:0.85rem; }
+#slide-1 .subtitle, #slide-4 .subtitle, #slide-12 .subtitle{ font-size:1.15rem; }
+#slide-1 .gpoint-num, #slide-4 .gpoint-num, #slide-12 .gpoint-num{ font-size:0.95rem; }
+#slide-1 .usage-chip, #slide-4 .usage-chip, #slide-12 .usage-chip{ font-size:1rem; padding:5px 15px; }
+#slide-1 .structure-badge, #slide-4 .structure-badge, #slide-12 .structure-badge{ font-size:0.78rem; padding:5px 16px; }
+#slide-1 .structure-line, #slide-4 .structure-line, #slide-12 .structure-line{ font-size:1.3rem; }
+#slide-1 .gp-box-title, #slide-4 .gp-box-title, #slide-12 .gp-box-title{ font-size:1.25rem; }
+#slide-1 .explain-box .theory-list li, #slide-4 .explain-box .theory-list li, #slide-12 .explain-box .theory-list li{ font-size:1.12rem; }
+#slide-1 .explain-box .theory-list .sub-line, #slide-4 .explain-box .theory-list .sub-line, #slide-12 .explain-box .theory-list .sub-line{ font-size:1rem; }
+#slide-1 .example-list li, #slide-4 .example-list li, #slide-12 .example-list li{ font-size:1.25rem; }
+#slide-1 .example-list .zh, #slide-4 .example-list .zh, #slide-12 .example-list .zh{ font-size:1.45rem; }
+
+/* ===== GRAMMAR POINT SUB-BOXES (Giải thích / Ví dụ / Luyện tập) ===== */
+.gp-box{ border-radius:0; padding:0; margin-bottom:20px; border:none; background:none; }
+.gp-box-title{ font-weight:700; font-size:1.45rem; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+.gp-box.gp-explain{ background:none; border-color:transparent; }
+.gp-box.gp-explain .gp-box-title{ color:var(--c-grammar); }
+.gp-box.gp-explain .explain-box{ background:none; margin-bottom:14px; }
+.gp-box.gp-explain .example-list{ margin-top:0; }
+.gp-box.gp-example{ background:none; border-color:transparent; }
+.gp-box.gp-example .gp-box-title{ color:var(--c-example); }
+.gp-box.gp-example .example-list li{ background:none; }
+.gp-box .sub-label{ font-weight:700; font-size:1.05rem; color:var(--ink); margin:0 0 8px; }
+.gp-box + .gp-box{ margin-top:0; }
+
+/* ===== Bố cục 2 cột cho slide điểm ngữ pháp (lý thuyết trái / ví dụ phải) ===== */
+/* Không ép height cố định — để .slide-card tự cao theo nội dung như mọi slide khác,
+   cơ chế fitSlide() có sẵn trong file sẽ tự động scale vừa khít màn hình. */
+.gpoint-card-split{
+  align-self:flex-start; margin-top:34px; transform-origin:top center;
+  --fit-scale:1; /* JS (fitGpointSplit) hạ giá trị này khi nội dung quá cao, để chữ/khoảng cách co lại
+                    thay vì thu nhỏ cả khối theo transform:scale — nhờ vậy slide luôn tràn đủ chiều rộng
+                    màn hình mà không cần cuộn. */
+}
+.gpoint-card-split h2{ font-size:calc(1.95rem * var(--fit-scale)); }
+.gpoint-title-row{ display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; margin-bottom:10px; }
+.gpoint-title-row .eyebrow{ margin:0; }
+.gpoint-title-row .gpoint-head{ margin-bottom:0; }
+.gpoint-card-split .gpoint-title-row{ gap:calc(14px * var(--fit-scale)); margin-bottom:calc(8px * var(--fit-scale)); }
+.gpoint-card-split .subtitle{ margin-bottom:calc(16px * var(--fit-scale)); font-style:italic; font-size:calc(1.05rem * var(--fit-scale)); }
+.gpoint-columns{
+  display:grid; grid-template-columns:1fr auto 1fr; column-gap:32px;
+  align-items:stretch; margin-top:10px;
+}
+.gpoint-card-split .gpoint-columns{ column-gap:calc(26px * var(--fit-scale)); margin-top:calc(8px * var(--fit-scale)); }
+.gpoint-col{ display:flex; flex-direction:column; justify-content:center; min-width:0; }
+.gpoint-col .gp-box:last-child{ margin-bottom:0; }
+.gpoint-divider{ width:1px; align-self:stretch; background:var(--card-line); }
+.gpoint-card-split .structure-box{
+  margin:calc(24px * var(--fit-scale)) 0 calc(36px * var(--fit-scale));
+  border:1.5px solid var(--c-example-line); border-radius:16px;
+  background:var(--c-example-bg);
+  padding:calc(18px * var(--fit-scale)) calc(16px * var(--fit-scale)) calc(12px * var(--fit-scale));
+}
+.gpoint-card-split .structure-line{ white-space:normal; text-wrap:balance; line-height:1.5; font-size:calc(1.6rem * var(--fit-scale)); }
+.gpoint-card-split .structure-badge{ font-size:0.72rem; padding:4px 14px; top:-13px; }
+#slide-10 .structure-line{ white-space:normal; line-height:1.4; }
+.gpoint-card-split .gp-box{ margin-bottom:calc(38px * var(--fit-scale)); }
+.gpoint-card-split .gp-box-title{ margin-bottom:calc(18px * var(--fit-scale)); font-size:calc(1.6rem * var(--fit-scale)); }
+.gpoint-card-split .explain-box .theory-list li{ margin-bottom:calc(24px * var(--fit-scale)); line-height:1.65; font-size:calc(1.6rem * var(--fit-scale)); }
+.gpoint-card-split .example-list li{ margin-bottom:calc(26px * var(--fit-scale)); line-height:1.65; font-size:calc(1.75rem * var(--fit-scale)); }
+.gpoint-card-split .example-list .zh{ font-size:calc(2.1rem * var(--fit-scale)); }
+@media (max-width:900px){
+  .gpoint-columns{ grid-template-columns:1fr; row-gap:14px; }
+  .gpoint-divider{ display:none; }
+}
+
+/* Icon "lưu ý mở rộng" cạnh nhãn gp-box-title + Modal popup */
+.gp-info-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; border-radius:50%; margin-left:6px;
+  background:var(--c-grammar-bg); color:var(--c-grammar); border:1.5px solid var(--c-grammar-line);
+  font-size:1.05rem; font-weight:700; cursor:pointer;
+  vertical-align:middle; line-height:1; padding:0; -webkit-tap-highlight-color:rgba(46,125,158,0.25);
+  touch-action:manipulation; position:relative; z-index:5;
+}
+.gp-info-btn:hover, .gp-info-btn:active{ background:var(--c-grammar); color:#fff; }
+.gp-modal-overlay{
+  display:none; position:fixed; inset:0; background:rgba(64,37,48,0.45);
+  align-items:center; justify-content:center; z-index:999;
+}
+.gp-modal-overlay.open{ display:flex; }
+.gp-modal-box{
+  position:relative; background:var(--card-bg); border-radius:20px;
+  padding:32px 36px; max-width:640px; width:88%; box-shadow:0 20px 50px rgba(64,37,48,0.28);
+}
+.gp-modal-close{
+  position:absolute; top:14px; right:16px; width:32px; height:32px; border-radius:50%;
+  border:none; background:var(--bg-app-2); color:var(--ink-soft); font-size:1rem; cursor:pointer;
+}
+.gp-modal-close:hover{ background:var(--c-example-bg); color:var(--c-example); }
+.gp-modal-title{ font-weight:700; font-size:1.35rem; color:var(--c-grammar); margin:0 0 16px; }
+.gp-modal-list{ list-style:none; margin:0; padding:0; }
+.gp-modal-list li{ font-size:1.15rem; line-height:1.6; margin-bottom:20px; padding-left:22px; position:relative; color:var(--ink); }
+.gp-modal-list li:last-child{ margin-bottom:0; }
+.gp-modal-list li:before{ content:"–"; position:absolute; left:0; color:var(--c-grammar); font-weight:700; }
+.gp-modal-list b{ color:var(--c-grammar); }
+.gp-kp{ font-weight:800; font-style:italic; }
+
+/* --- Khung theo bậc luyện tập: cơ học (cam) / bán giao tiếp (xanh lá, = gp-practice) / giao tiếp tự do (tím) ---
+   Kỹ thuật: ghi đè cục bộ 3 biến --c-practice/-bg/-line bên trong từng khung, mọi rule dùng
+   var(--c-practice...) bên dưới (practice-item, blank-line, hint-word, answer-box, reveal-btn...)
+   sẽ tự động đổi màu theo, không cần lặp lại CSS. */
+.gp-box.tier-mechanical{
+  --c-practice: var(--c-expand); --c-practice-bg: var(--c-expand-bg); --c-practice-line: var(--c-expand-line);
+  background:var(--c-practice-bg); border:1.5px solid var(--c-practice-line); border-radius:18px;
+  padding:18px 24px; margin-bottom:24px;
+}
+.gp-box.tier-mechanical .gp-box-title{ color:var(--c-practice); }
+.gp-box.tier-mechanical .practice-item{ background:none; margin-bottom:30px; }
+.gp-box.tier-mechanical .practice-item:last-child{ margin-bottom:0; }
+.gp-box.tier-mechanical .practice-item .q-zh{ line-height:1.75; }
+
+.gp-box.gp-practice{
+  background:var(--c-practice-bg); border:1.5px solid var(--c-practice-line); border-radius:18px;
+  padding:18px 24px; margin-bottom:24px;
+}
+.gp-box.gp-practice .gp-box-title{ color:var(--c-practice); }
+.gp-box.gp-practice .practice-item{ background:none; }
+
+/* Slide luyện tập: giữ 2 khung xếp dọc nhưng thu gọn khoảng cách để vừa 1 màn hình mà không phải co nhỏ cả slide */
+.slide-card.practice-cols .gp-box{ padding:12px 24px; margin-bottom:12px; }
+.slide-card.practice-cols .gp-box-title{ margin-bottom:6px; }
+.slide-card.practice-cols .gp-box.tier-mechanical .practice-item{ margin-bottom:10px; }
+.slide-card.practice-cols .gp-box.tier-mechanical .practice-item:last-child{ margin-bottom:0; }
+.slide-card.practice-cols .practice-item .q-zh{ font-size:1.4rem; line-height:1.5; margin-bottom:2px; }
+.slide-card.practice-cols .gp-box.gp-practice .practice-item{ margin-bottom:8px; }
+/* Đồng nhất cỡ chữ toàn bộ slide luyện tập: câu đơn, hội thoại A/B, gợi ý (từ) và đáp án cùng 1 cỡ */
+.slide-card.practice-cols .practice-item .q-zh,
+.slide-card.practice-cols .dialog-turn.numbered,
+.slide-card.practice-cols .dialog-turn.numbered .zh,
+.slide-card.practice-cols .hint-word,
+.slide-card.practice-cols .answer-box{ font-size:1.45rem; line-height:1.5; }
+
+/* ===== PRACTICE BLOCK ===== */
+.practice-item{
+  border:none; border-radius:0; padding:0; margin-bottom:16px; background:none;
+}
+.practice-item .q-zh{ font-size:1.55rem; margin:0 0 6px; line-height:1.5; }
+.practice-item .q-vi{ font-size:1.3rem; color:var(--ink-soft); margin:0 0 8px; }
+.blank-line{
+  display:inline-block; min-width:220px; border-bottom:2px solid var(--c-practice); margin:0 4px;
+}
+.blank-line.show-answer{
+  border-bottom-color:transparent; color:var(--c-practice); font-weight:700;
+  min-width:0; padding:0 2px;
+}
+.dialog-turn{ display:grid; grid-template-columns:2.6em 1.6em 1fr; column-gap:2px; align-items:baseline; font-size:1.55rem; line-height:1.5; margin:0 0 4px; }
+.dialog-turn .speaker{ font-weight:700; }
+.dialog-turn.numbered{ grid-template-columns:2.3em 1.4em 1.1em 1fr; font-size:1.55rem; line-height:1.5; margin:0 0 4px; }
+.hint-word{ font-weight:700; color:var(--c-practice); }
+.answer-box{
+  display:none; margin-top:6px; padding:0; background:none; border:none;
+  border-radius:0; font-size:1.45rem; color:var(--c-practice); font-weight:700;
+}
+.answer-box.show{ display:block; }
+.reveal-btn, .reveal-all-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:28px; height:28px; padding:0; margin-left:8px; vertical-align:middle;
+  border-radius:50%; border:1.5px solid var(--c-practice-line);
+  background:var(--card-bg); color:var(--c-practice); font-size:0.95rem;
+  line-height:1; cursor:pointer; flex:0 0 auto;
+}
+.reveal-btn:hover, .reveal-all-btn:hover{ background:var(--c-practice); color:#fff; }
+.reveal-all-btn{ background:var(--c-practice); color:#fff; border-color:var(--c-practice); }
+.reveal-all-btn:hover{ opacity:0.88; }
+
+/* ===== SUMMARY TABLE (bài tập tổng hợp) ===== */
+.sumtable{ width:100%; border-collapse:collapse; font-size:1.35rem; margin-top:28px; border:1px solid var(--c-summary-line); }
+.sumtable th{ background:var(--c-summary-bg); color:var(--c-summary); padding:14px 12px; border:1px solid var(--c-summary-line); text-align:center; white-space:nowrap; }
+.sumtable td{ padding:22px 14px; border:1px solid var(--card-line); text-align:left; vertical-align:middle; }
+.sumtable td.opt{ text-align:center; width:70px; font-weight:700; }
+.sumtable .zh{ font-size:1.7rem; }
+.sumtable .ans-cell{ color:var(--c-summary); font-weight:700; }
+.sumtable .ans-cell.hidden-ans{ visibility:hidden; }
+.sumtable .sum-explain-row{ display:none; }
+.sumtable .sum-explain-row.show{ display:table-row; }
+.sumtable .sum-explain{ background:none; font-size:1.1rem; color:var(--ink-soft); padding:6px 12px 24px; border:1px solid var(--card-line); border-top:none; }
+
+/* -- Tô pastel từng câu trong bảng bài tập (5 câu, 5 màu xoay vòng) -- */
+.sumtable tr.row-p1 td{ background:var(--c-grammar-bg); border-color:var(--c-grammar-line); }
+.sumtable tr.row-p2 td{ background:var(--c-example-bg); border-color:var(--c-example-line); }
+.sumtable tr.row-p3 td{ background:var(--c-practice-bg); border-color:var(--c-practice-line); }
+.sumtable tr.row-p4 td{ background:var(--c-highlight-bg); border-color:var(--c-highlight-line); }
+.sumtable tr.row-p5 td{ background:var(--c-expand-bg); border-color:var(--c-expand-line); }
+.sumtable tr.row-p1 .ans-cell{ color:var(--c-grammar); }
+.sumtable tr.row-p2 .ans-cell{ color:var(--c-example); }
+.sumtable tr.row-p3 .ans-cell{ color:var(--c-practice); }
+.sumtable tr.row-p4 .ans-cell{ color:var(--c-highlight); }
+.sumtable tr.row-p5 .ans-cell{ color:var(--c-expand); }
+.sumtable tr.row-p1.sum-explain-row .sum-explain{ background:var(--c-grammar-bg); border-color:var(--c-grammar-line); border-top:none; }
+.sumtable tr.row-p2.sum-explain-row .sum-explain{ background:var(--c-example-bg); border-color:var(--c-example-line); border-top:none; }
+.sumtable tr.row-p3.sum-explain-row .sum-explain{ background:var(--c-practice-bg); border-color:var(--c-practice-line); border-top:none; }
+.sumtable tr.row-p4.sum-explain-row .sum-explain{ background:var(--c-highlight-bg); border-color:var(--c-highlight-line); border-top:none; }
+.sumtable tr.row-p5.sum-explain-row .sum-explain{ background:var(--c-expand-bg); border-color:var(--c-expand-line); border-top:none; }
+
+/* ===== 3 thẻ so sánh (即使 / 尽管 / 不管) + hàng thứ 6 của bảng bài tập + khung mẹo ===== */
+.diff-cards.three{ grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+.diff-card.w3{ background:var(--c-expand-bg); border-color:var(--c-expand-line); }
+.diff-card.w3 .diff-word{ color:var(--c-expand); }
+.diff-card.w3 .cell-ex{ border-color:var(--c-expand-line); }
+.diff-card.w3 .cell-ex-list{ border-color:var(--c-expand-line); }
+.diff-card .mark-ok{ color:#2E7D5B; font-weight:800; }
+.diff-card .mark-no{ color:#C0392B; font-weight:800; }
+.sumtable tr.row-p6 td{ background:var(--c-summary-bg); border-color:var(--c-summary-line); }
+.sumtable tr.row-p6 .ans-cell{ color:var(--c-summary); }
+.sumtable tr.row-p6.sum-explain-row .sum-explain{ background:var(--c-summary-bg); border-color:var(--c-summary-line); border-top:none; }
+.tip-box{ background:var(--c-highlight-bg); border:1.5px solid var(--c-highlight-line); border-radius:18px; padding:14px 18px 16px; margin-top:6px; }
+.tip-box .box-title{ color:var(--c-highlight); margin-bottom:10px; }
+.tip-step{ display:none; align-items:flex-start; gap:6px; font-size:1.2rem; line-height:1.45; margin:0 0 10px; }
+.tip-step.show{ display:flex; }
+.tip-step .pt-num{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--c-highlight); color:#fff; font-weight:800; font-size:0.9rem; flex:0 0 auto; margin-top:3px; }
+.tip-mnemonic{ font-size:1.15rem; color:var(--ink-soft); margin:4px 0 0; }
+.tip-next-btn{ font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer; padding:5px 16px; border-radius:999px; border:1.5px solid var(--c-highlight); background:#fff; color:var(--c-highlight); margin:0 0 12px; }
+.tip-next-btn:hover{ background:var(--c-highlight); color:#fff; }
+@media (max-width:700px){ .diff-cards.three{ grid-template-columns:1fr; } }
+
+
+/* ===== COMPARE BOXES (比一比) — dạng thẻ pastel, không dùng bảng dày đặc ===== */
+.compare-box{ border-radius:0; padding:0; margin-bottom:22px; }
+.compare-box .box-title{ font-size:1.5rem; font-weight:800; margin:0 0 14px; display:flex; align-items:center; gap:8px; }
+.compare-box.same .box-title{ color:var(--c-practice); }
+.compare-box.diff .box-title{ color:var(--c-grammar); }
+
+/* -- Điểm giống nhau: mỗi ý là 1 thẻ pastel, xếp 2 cột -- */
+.compare-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
+.compare-grid.single{ grid-template-columns:1fr; }
+.compare-point{
+  background:var(--c-practice-bg); border:1.5px solid var(--c-practice-line); border-radius:18px;
+  padding:14px 18px 16px; display:flex; flex-direction:column;
+}
+.compare-point .pt-num{
+  display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%;
+  background:var(--c-practice); color:#fff; font-weight:800; font-size:0.9rem; margin-right:6px; flex:0 0 auto;
+}
+.compare-point .desc{ font-size:1.22rem; margin:0 0 10px; line-height:1.42; }
+.compare-point .desc b{ color:var(--c-practice); }
+.compare-point .ex-big{
+  font-size:1.42rem; line-height:1.5; margin:auto 0 0; padding-top:10px;
+  border-top:1.5px dashed var(--c-practice-line);
+}
+
+/* -- Điểm khác nhau: 2 thẻ 原来/本来 đặt cạnh nhau thay cho bảng -- */
+.diff-feature{ font-size:1.1rem; font-weight:700; color:var(--ink-soft); margin:0 0 10px; text-align:center; }
+.diff-cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.diff-card{ border-radius:18px; padding:14px 18px 16px; border:1.5px solid; }
+.diff-card.w1{ background:var(--c-grammar-bg); border-color:var(--c-grammar-line); }
+.diff-card.w2{ background:var(--c-example-bg); border-color:var(--c-example-line); }
+.diff-card .diff-word{ font-size:1.85rem; font-weight:800; text-align:center; margin:0 0 8px; }
+.diff-card.w1 .diff-word{ color:var(--c-grammar); }
+.diff-card.w2 .diff-word{ color:var(--c-example); }
+.diff-card .rule-line{ font-weight:700; color:var(--ink); font-size:1.15rem; line-height:1.4; text-align:center; margin-bottom:10px; }
+.diff-card .rule-list{ text-align:left; font-weight:400; color:var(--ink); font-size:1.15rem; line-height:1.4; margin:0 0 10px; padding-left:1.2em; }
+.diff-card .rule-list li{ margin-bottom:4px; }
+.diff-card .rule-list li:last-child{ margin-bottom:0; }
+.diff-card .cell-ex{ font-size:1.42rem; line-height:1.5; padding-top:10px; border-top:1.5px dashed; }
+.diff-card.w1 .cell-ex{ border-color:var(--c-grammar-line); }
+.diff-card.w2 .cell-ex{ border-color:var(--c-example-line); }
+.diff-card .cell-ex-list{ font-size:1.42rem; line-height:1.5; padding-top:10px; padding-left:1.2em; margin:0; border-top:1.5px dashed; list-style-type:"- "; }
+.diff-card.w1 .cell-ex-list{ border-color:var(--c-grammar-line); }
+.diff-card.w2 .cell-ex-list{ border-color:var(--c-example-line); }
+.diff-card .cell-ex-list li{ margin-bottom:6px; }
+.diff-card .cell-ex-list li:last-child{ margin-bottom:0; }
+
+@media (max-width:700px){ .compare-grid, .diff-cards{ grid-template-columns:1fr; } }
+
+/* ===== RADIAL WORD DIAGRAM (同字词) ===== */
+.radial-wrap{ position:relative; width:100%; max-width:680px; aspect-ratio:1/1; margin:10px auto 4px; }
+.radial-lines{ position:absolute; inset:0; width:100%; height:100%; }
+.radial-lines line{ stroke:var(--c-expand-line); stroke-width:0.6; stroke-dasharray:2 2; }
+.radial-center{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:124px; height:124px; border-radius:50%; background:var(--c-expand); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:3.2rem; font-weight:700;
+  box-shadow:0 10px 24px rgba(198,103,42,0.35); z-index:2;
+}
+.radial-node{
+  position:absolute; transform:translate(-50%,-50%); width:180px; text-align:center;
+  background:#fff; border:1.5px solid var(--c-expand-line); border-radius:18px; padding:12px 14px;
+  box-shadow:0 6px 16px rgba(198,103,42,0.14); z-index:2; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.radial-node:hover{ transform:translate(-50%,-50%) scale(1.06); box-shadow:0 12px 26px rgba(198,103,42,0.28); border-color:var(--c-expand); }
+.radial-node .w{ font-size:1.7rem; color:var(--c-expand); font-weight:700; }
+.radial-node .py{ font-size:1rem; color:var(--ink-soft); font-style:italic; margin:4px 0; }
+.radial-node .vi{ font-size:1rem; color:var(--ink); }
+
+.radial-fallback{ display:none; flex-direction:column; gap:10px; margin:14px 0 26px; }
+.radial-fallback .row{
+  display:flex; align-items:center; gap:12px; background:#fff; border:1.5px solid var(--c-expand-line);
+  border-radius:14px; padding:10px 14px; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease;
+}
+.radial-fallback .row:hover{ border-color:var(--c-expand); box-shadow:0 6px 16px rgba(198,103,42,0.14); }
+.radial-fallback .badge{
+  width:48px; height:48px; border-radius:50%; background:var(--c-expand); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:700; flex:0 0 auto;
+}
+.radial-fallback .w{ font-size:1.35rem; color:var(--c-expand); font-weight:700; }
+.radial-fallback .py{ font-size:0.95rem; color:var(--ink-soft); font-style:italic; }
+.radial-fallback .vi{ font-size:1rem; color:var(--ink); margin-left:auto; text-align:right; }
+@media (max-width:640px){
+  .radial-wrap{ display:none; }
+  .radial-fallback{ display:flex; }
+}
+.hl{ color:#B23A1E; font-weight:800; background:#FFE066; padding:1px 5px; border-radius:5px; box-shadow:0 1px 0 rgba(178,58,30,0.15); }
+#slide-14 .example-list .hl{ color:#B23A1E; font-weight:800; background:#FFE066; padding:1px 5px; border-radius:5px; box-shadow:0 1px 0 rgba(178,58,30,0.15); }
+
+/* ===== WORD EXAMPLE POPUP (bấm vào khung từ trong sơ đồ 同字词) ===== */
+.word-modal-overlay{
+  display:none; position:fixed; inset:0; background:rgba(64,37,48,0.55);
+  align-items:center; justify-content:center; z-index:999;
+}
+.word-modal-overlay.open{ display:flex; }
+.word-modal-box{
+  position:relative; background:var(--card-bg); border-radius:24px;
+  padding:48px 56px; max-width:900px; width:90%; box-shadow:0 24px 60px rgba(64,37,48,0.32);
+}
+.word-modal-close{
+  position:absolute; top:16px; right:18px; width:36px; height:36px; border-radius:50%;
+  border:none; background:var(--bg-app-2); color:var(--ink-soft); font-size:1.15rem; cursor:pointer;
+}
+.word-modal-close:hover{ background:var(--c-expand-bg); color:var(--c-expand); }
+.word-modal-word{ font-size:3rem; font-weight:700; color:var(--c-expand); margin:0 0 26px; text-align:center; }
+.word-modal-example{ font-size:1.85rem; line-height:1.9; color:var(--ink); text-align:left; }
+.word-modal-example .dialog-turn{ display:grid; grid-template-columns:2.2em 1fr; column-gap:6px; align-items:baseline; }
+.word-modal-example .dialog-turn + .dialog-turn{ margin-top:14px; }
+.word-modal-example .dialog-turn .speaker{ font-weight:700; color:var(--c-expand); }
+
+/* ===== PRACTICE GRID — slide luyện tập nhiều câu ngắn dạng khung màu, 2 cột ===== */
+.slide.practice-grid-slide.active{ align-items:flex-start; }
+.slide.practice-grid-slide .slide-card{
+  max-width:none; width:100%; padding:10px 8px 12px; --fit-scale:1; --gap-extra:0px;
+}
+.practice-grid{
+  display:grid; grid-template-columns:1fr 1fr; column-gap:32px;
+  row-gap:calc(16px * var(--fit-scale) + var(--gap-extra));
+}
+.practice-grid .practice-item{
+  margin-bottom:0; background:var(--c-expand-bg); border:1.5px solid var(--c-expand-line);
+  border-radius:14px; padding:calc(18px * var(--fit-scale)) calc(26px * var(--fit-scale));
+}
+.practice-grid .practice-item:last-child{ grid-column:1 / -1; }
+.practice-grid .practice-item .q-zh{ font-size:calc(1.3rem * var(--fit-scale)); line-height:1.55; margin:0; }
+.practice-grid .practice-item .q-vi{ font-size:calc(1.15rem * var(--fit-scale)); }
+.practice-grid .pg-dialog{
+  display:grid; grid-template-columns:2.4em 1fr; column-gap:2px; align-items:baseline;
+}
+.practice-grid .pg-dialog + .pg-dialog{ margin-top:calc(6px * var(--fit-scale)); }
+.practice-grid .pg-dialog .speaker{
+  white-space:nowrap; font-size:calc(1.3rem * var(--fit-scale)); line-height:1.55; font-weight:700;
+}
+.practice-grid .blank-line{
+  display:inline-block; min-width:calc(90px * var(--fit-scale)); border-bottom:2px solid var(--c-expand); margin:0 4px;
+}
+.practice-grid .blank-line.show-answer{
+  border-bottom-color:transparent; color:var(--c-expand); font-weight:700;
+  min-width:0; padding:0 4px;
+}
+.practice-grid .reveal-btn{
+  display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
+  width:30px; height:30px; background:var(--c-expand-bg); border:1px solid var(--c-expand-line);
+  color:var(--c-expand); border-radius:50%; padding:0; font-size:0.9rem; cursor:pointer;
+  opacity:0.5; margin-left:6px; transition:opacity .15s ease, background .15s ease, color .15s ease;
+}
+.practice-grid .reveal-btn:hover{ opacity:1; background:var(--c-expand); color:#fff; }
+
+/* ===== GRAMMAR USAGE TABLE (bảng nhiều cách dùng) ===== */
+.gp-table-wrap{ overflow-x:auto; margin-bottom:4px; }
+.gp-table{ width:100%; border-collapse:collapse; font-size:1.15rem; table-layout:fixed; }
+.gp-table col.label-col-w{ width:96px; }
+.gp-table th{ background:none; color:var(--c-grammar); padding:8px 12px; border:none; border-bottom:2px solid var(--c-grammar-line); text-align:center; font-size:1.2rem; }
+.gp-table th.label-col{ background:none; border:none; }
+.gp-table td{ padding:12px 14px; border:none; border-bottom:1px solid var(--card-line); vertical-align:top; line-height:1.6; background:none; }
+.gp-table td.label{ background:none; font-weight:700; color:var(--ink); text-align:center; vertical-align:middle; padding-left:6px; padding-right:6px; font-size:1.05rem; line-height:1.35; }
+.gp-table .zh{ font-size:1.2rem; }
+.gp-table .ex-line{ display:block; margin-top:6px; }
+.gp-table .ex-line:first-child{ margin-top:0; }
+.gp-table .ex-cell{ font-size:1.5rem; line-height:1.85; }
+.gp-table .ex-cell .ex-line{ margin-top:10px; padding-top:10px; border-top:1px dashed var(--c-grammar-line); }
+.gp-table .ex-cell .ex-line:first-child{ margin-top:0; padding-top:0; border-top:none; }
+.gp-table .hl-1{ color:var(--c-grammar); font-weight:700; }
+.gp-table .hl-2{ color:var(--c-example); font-weight:700; }
+.gp-table .hl-3{ color:var(--c-expand); font-weight:700; }
+@media (max-width:700px){ .gp-table{ font-size:0.92rem; } .gp-table td, .gp-table th{ padding:8px 8px; } .gp-table col.label-col-w{ width:68px; } .gp-table .ex-cell{ font-size:1.12rem; } }
+@media (max-width:700px){
+  .sumtable{ font-size:0.9rem; }
+  .sumtable td, .sumtable th{ padding:9px 8px; }
+  .sumtable .zh{ font-size:1.05rem; }
+  .compare-point .ex-big, .diff-card .cell-ex, .diff-card .cell-ex-list{ font-size:1.1rem; }
+}
+
+/* ===== EXPAND (同字词) ===== */
+.fill-item{
+  border:none; border-radius:0; padding:0; margin-bottom:18px; background:none;
+}
+.fill-item .q-zh{ font-size:1.35rem; margin:0; line-height:1.65; }
+.fill-blank{ display:inline-block; min-width:90px; border-bottom:2px solid var(--c-expand); margin:0 4px; }
+.fill-ans{
+  display:none; margin-top:8px; font-size:1.2rem; font-weight:700; color:var(--c-expand);
+}
+.fill-ans.show{ display:block; }
+.fill-reveal-btn{
+  background:var(--card-bg); border:1.5px solid var(--c-expand-line); color:var(--c-expand);
+  border-radius:999px; padding:6px 16px; font-weight:700; font-size:0.85rem; cursor:pointer; margin-top:8px;
+}
+.fill-reveal-btn:hover{ background:var(--c-expand); color:#fff; }
+
+/* ===== STRUCTURE CALLOUT (khung "CẤU TRÚC" nổi bật, theo mẫu ảnh) ===== */
+.structure-box{
+  position:relative; background:var(--c-example-bg); border:1.5px solid var(--c-example-line); border-radius:18px;
+  padding:28px 24px 20px; margin:20px 0; text-align:center;
+}
+.structure-badge{
+  position:absolute; top:-15px; left:50%; transform:translateX(-50%);
+  background:var(--c-example); color:#fff; border-radius:999px; padding:6px 20px;
+  font-weight:700; font-size:0.85rem; letter-spacing:.04em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  box-shadow:0 4px 10px var(--shadow-strong);
+}
+.structure-line{ font-size:1.65rem; line-height:1.7; color:var(--ink); }
+.structure-line + .structure-line{ margin-top:6px; }
+.structure-chip{
+  display:inline-block; background:var(--c-example-bg); color:var(--c-example);
+  border-radius:9px; padding:3px 14px; font-weight:700; margin:0 2px;
+}
+@media (max-width:600px){
+  .structure-box{ padding:28px 18px 20px; }
+  .structure-line{ font-size:1.1rem; }
+}
+
+.slide-footer-nav{ display:flex; justify-content:space-between; margin-top:26px; }
+.footer-btn{
+  background:var(--card-bg); border:1.5px solid var(--card-line); color:var(--ink); border-radius:999px;
+  padding:9px 20px; font-weight:700; font-size:0.9rem; cursor:pointer;
+}
+.footer-btn:hover{ background:var(--bg-app-2); }
+.footer-btn:disabled{ opacity:0.35; cursor:default; }
+
+@media (max-width:900px){
+  .sidebar{ width:var(--sidebar-w) !important; transform:translateX(-100%); transition:transform .28s ease; z-index:200; box-shadow:14px 0 34px rgba(0,0,0,0.22); }
+  body.sidebar-collapsed .sidebar{ transform:translateX(0); }
+  body.sidebar-collapsed .nav-group summary, body.sidebar-collapsed .nav-single > button{ padding:11px 14px !important; justify-content:flex-start !important; }
+  body.sidebar-collapsed .nav-group summary .label, body.sidebar-collapsed .nav-group summary .chev,
+  body.sidebar-collapsed .nav-single > button .label, body.sidebar-collapsed .nav-item{ display:block !important; }
+  .content-col, body.sidebar-collapsed .content-col{ margin-left:0 !important; }
+  .sidebar-backdrop{ display:none; }
+  body.sidebar-collapsed .sidebar-backdrop{ display:block; position:fixed; inset:0; background:rgba(20,14,4,0.45); z-index:150; }
+  .slide-card{ padding:24px 18px; }
+}
+/* ===== XUẤT TÀI LIỆU LÝ THUYẾT PDF ===== */
+.export-pdf-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  margin-top:24px; padding:13px 24px; border:0; border-radius:999px;
+  background:#7A3D64; color:#fff; font:700 1rem var(--font-latin); cursor:pointer;
+  box-shadow:0 5px 16px rgba(122,61,100,.22); transition:transform .18s, background .18s;
+}
+.export-pdf-btn:hover{ background:#63304f; transform:translateY(-1px); }
+.export-pdf-hint{ margin:8px 0 0; color:var(--ink-soft); font-size:.68rem; }
+
+.cover-point-compare{ background:rgba(255,236,224,0.85); border-color:rgba(214,120,80,0.35); font-size:0.85rem; }
+.cover-slide .cover-points-extra{ margin-top:0; }
+.print-watermark{ display:none; }
+@page{ size:A4 portrait; margin:0; }
+@media print{
+  html{ font-size:12px !important; }
+  html, body{ width:auto !important; height:auto !important; min-height:0 !important; overflow:visible !important; background:#fff !important; }
+  body{ margin:0 !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  .sidebar, .sidebar-backdrop, .top-toolbar, .site-footer, .export-pdf-btn, .export-pdf-hint,
+  .slide-footer-nav, .gp-modal-overlay, .word-modal-overlay{ display:none !important; }
+  .content-col, body.sidebar-collapsed .content-col{ display:block !important; width:auto !important; height:auto !important; margin:0 !important; overflow:visible !important; }
+  .main{ display:block !important; width:auto !important; max-width:none !important; height:auto !important; min-height:0 !important; padding:0 !important; margin:0 !important; overflow:visible !important; }
+  #slidesContainer{ display:block !important; position:static !important; width:auto !important; height:auto !important; overflow:visible !important; }
+  .slide, .slide.active, .slide.slide-scroll.active, .slide.cover-slide.active{
+    box-sizing:border-box !important; padding:12mm !important;
+    display:block !important; position:relative !important; inset:auto !important; width:auto !important;
+    height:auto !important; min-height:0 !important; max-height:none !important; overflow:visible !important;
+    page-break-after:auto !important; break-after:auto !important; animation:none !important;
+    align-items:stretch !important; justify-content:flex-start !important; background:#fff !important;
+    padding:8mm 12mm !important; border-bottom:1px dashed #b9b9b9 !important;
+  }
+  /* Chỉ trang bìa bắt đầu trang mới; các ngữ pháp ngắn có thể dùng chung một trang A4. */
+  body.print-theory #slide-0{ page-break-after:always !important; break-after:page !important; border-bottom:0 !important; }
+  .slide h2, .slide .eyebrow, .section-label, .pattern-box, .explain-box,
+  .gpoint-card-split .gpoint-columns, .example-list li, .word-print-card{
+    break-inside:avoid !important; page-break-inside:avoid !important;
+  }
+  .slide h2, .slide .eyebrow{ break-after:avoid !important; page-break-after:avoid !important; }
+  .slide-card{ border-bottom:0 !important; }
+  body.print-theory .slide:not(#slide-0){ margin-bottom:0 !important; }
+  body.print-theory .slide:not(#slide-0) .slide-card{ padding-bottom:5mm !important; }
+  .slide-card, .cover-slide .slide-card{
+    display:block !important; width:100% !important; max-width:none !important; height:auto !important;
+    min-height:0 !important; max-height:none !important; padding:0 !important; margin:0 !important;
+    transform:none !important; overflow:visible !important; box-shadow:none !important; border-radius:0 !important;
+    break-inside:auto !important; page-break-inside:auto !important;
+  }
+  .cover-slide .slide-card{ min-height:250mm !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:18px !important; text-align:center !important; }
+  .cover-slide h1.zh{ font-size:38pt !important; }
+  .cover-slide .cover-vi{ font-size:22pt !important; }
+  .cover-badge{ font-size:11pt !important; }
+  .cover-point-chip{ font-size:14pt !important; }
+  .cover-point-compare{ font-size:12pt !important; }
+  .cover-slide .cover-points{ gap:7px !important; }
+  .slide h2{ font-size:21pt !important; }
+  .slide .subtitle{ font-size:11pt !important; }
+  .eyebrow{ font-size:9pt !important; margin-bottom:7px !important; }
+  .explain-box .theory-list li{ font-size:11pt !important; line-height:1.4 !important; margin-bottom:5px !important; }
+  .pattern-box .pattern-line{ font-size:12pt !important; line-height:1.4 !important; margin-bottom:4px !important; }
+  .example-list li{ font-size:11pt !important; line-height:1.4 !important; margin-bottom:5px !important; padding-top:3px !important; padding-bottom:3px !important; }
+  .example-list .zh{ font-size:14pt !important; }
+  .section-label{ font-size:12pt !important; margin:10px 0 6px !important; }
+  .usage-chip{ font-size:10pt !important; margin-bottom:7px !important; }
+  .usage-sep{ margin:12px 0 !important; }
+  .gpoint-card-split .gpoint-columns{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:10mm !important; }
+  .gpoint-card-split .gpoint-col{ min-width:0 !important; }
+  .gpoint-card-split .example-list .zh{ font-size:13pt !important; }
+  /* Sửa bố cục in: không tách tiêu đề khỏi nội dung, không cắt đôi khối */
+  .gp-box-title, .usage-chip, .diff-feature, .box-title, .gpoint-head{ break-after:avoid !important; page-break-after:avoid !important; }
+  .compare-point, .diff-cards, .structure-box, .example-list{ break-inside:avoid !important; page-break-inside:avoid !important; }
+  .diff-feature{ margin-top:16pt !important; margin-bottom:6pt !important; }
+  .explain-box .theory-list .sub-line, .gpoint-card-split .explain-box .theory-list .sub-line,
+  #slide-1 .explain-box .theory-list .sub-line, #slide-4 .explain-box .theory-list .sub-line{ font-size:11pt !important; line-height:1.4 !important; }
+  .cover-slide h1.zh{ text-shadow:none !important; }
+  .radial-wrap{ break-inside:avoid !important; page-break-inside:avoid !important; }
+  #slidesContainer{ padding:10mm 0 !important; box-decoration-break:clone !important; -webkit-box-decoration-break:clone !important; }
+  .print-watermark{ display:block !important; position:fixed; right:10mm; bottom:4mm; font:400 8pt var(--font-latin); color:#b8a9b2; letter-spacing:.03em; z-index:9999; }
+  .usage-block{ break-inside:avoid !important; page-break-inside:avoid !important; }
+  /* Slide dài (nhiều usage-block, 比一比, 同字词) bắt đầu trang mới; slide điểm ngữ pháp ngắn (1 cách dùng) gộp chung trang, không bị cắt đôi.
+     Ví dụ Bài 9: dài = 3, 7, 8, 12, 14, 15, 17; ngắn = 1, 5, 10. Sửa danh sách theo số slide của bài. */
+  body.print-theory #slide-1, body.print-theory #slide-4, body.print-theory #slide-10{ break-before:page !important; page-break-before:always !important; }
+  body.print-theory #slide-6, body.print-theory #slide-8{ break-inside:avoid !important; page-break-inside:avoid !important; }
+  .slide *{ animation:none !important; }
+  body.print-theory #slide-2, body.print-theory #slide-5, body.print-theory #slide-7, body.print-theory #slide-9, body.print-theory #slide-11{ display:none !important; }
+  body.print-theory .slide{ color:#222 !important; }
+}
+
+#slide-6 .gpoint-columns, #slide-8 .gpoint-columns{ grid-template-columns:2fr auto 3fr; }
+/* Nghĩa tiếng Việt trong slide so sánh: font Latin, xuống dòng riêng */
+.ex-note{ font-family:var(--font-latin); }
+.ex-note .zh{ font-family:var(--font-zh); }
+.compare-point .ex-note, .diff-card .ex-note{ display:block; font-family:var(--font-latin) !important; font-style:italic; font-size:0.8em; letter-spacing:normal; }
+#slide-3 .diff-frame{ border:2px solid var(--c-grammar-line); border-radius:16px; padding:12px; margin-top:18px; break-inside:avoid; }
+#slide-3 .diff-frame .diff-feature{ margin:0 0 10px; }
+#slide-3 .diff-cards{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:stretch; margin:0; }
+</style>
+</head>
+<body class="on-cover">
+<div class="print-watermark" aria-hidden="true">hathai_0387657439</div>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="brand">HSK<span class="num-latin">4</span> · Bài <span class="num-latin">14</span></div>
+    <div class="sub"><span class="zh">保护地球母亲</span> · Ngữ pháp</div>
+  </div>
+
+  <div class="nav-single">
+    <button class="active" data-slide="0" onclick="goTo(0)"><span class="emoji">🎬</span><span class="label zh">封面</span></button>
+  </div>
+
+  <div class="nav-single">
+    <button data-slide="1" onclick="goTo(1)"><span class="emoji">1️⃣</span><span class="label zh">够</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="2" onclick="goTo(2)"><span class="emoji">💪</span><span class="label zh">够 · 练习</span></button>
+  </div>
+  <div class="nav-single">
+<button data-slide="3" onclick="goTo(3)"><span class="emoji">⚖️</span><span class="label zh">比一比 · 够—满</span></button>
+</div>
+<div class="nav-single">
+    <button data-slide="4" onclick="goTo(4)"><span class="emoji">2️⃣</span><span class="label zh">以</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="5" onclick="goTo(5)"><span class="emoji">💪</span><span class="label zh">以 · 练习</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="6" onclick="goTo(6)"><span class="emoji">3️⃣</span><span class="label zh">既然</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="7" onclick="goTo(7)"><span class="emoji">💪</span><span class="label zh">既然 · 练习</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="8" onclick="goTo(8)"><span class="emoji">4️⃣</span><span class="label zh">于是</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="9" onclick="goTo(9)"><span class="emoji">💪</span><span class="label zh">于是 · 练习</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="10" onclick="goTo(10)"><span class="emoji">⚖️</span><span class="label zh">比一比 · 于是—因此</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="11" onclick="goTo(11)"><span class="emoji">📝</span><span class="label">Bài tập · <span class="zh">于是/因此</span></span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="12" onclick="goTo(12)"><span class="emoji">5️⃣</span><span class="label zh">什么的</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="13" onclick="goTo(13)"><span class="emoji">💪</span><span class="label zh">什么的 · 练习</span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="14" onclick="goTo(14)"><span class="emoji">🔤</span><span class="label"><span class="zh">同字词 · 度</span></span></button>
+  </div>
+  <div class="nav-single">
+    <button data-slide="15" onclick="goTo(15)"><span class="emoji">📝</span><span class="label"><span class="zh">做一做 · 速度/温度/态度</span></span></button>
+  </div>
+</div>
+
+<div class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+<div class="content-col" id="contentCol">
+  <div class="main">
+    <div class="top-toolbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      <button class="fullscreen-toggle" id="fsBtn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+    </div>
+
+    <div id="slidesContainer">
+
+      <!-- SLIDE 0: COVER -->
+      <div class="slide cover-slide active" id="slide-0">
+        <div class="slide-card">
+          <div class="cover-badge">HSK<span class="num-latin">4</span> · Bài <span class="num-latin">14</span> · Ngữ pháp trọng tâm</div>
+          <h1 class="zh">保护地球母亲</h1>
+          <div class="cover-vi"><span class="num-latin">5</span> điểm ngữ pháp cần nắm</div>
+          <div class="cover-points">
+            <span class="cover-point-chip zh">够</span>
+            <span class="cover-point-chip zh">以</span>
+            <span class="cover-point-chip zh">既然</span>
+            <span class="cover-point-chip zh">于是</span>
+            <span class="cover-point-chip zh">什么的</span>
+          </div>
+          <div class="cover-points cover-points-extra">
+            <span class="cover-point-chip cover-point-compare zh">于是 — 因此</span>
+            <span class="cover-point-chip cover-point-compare zh">同字词 · 度</span>
+          </div>
+          <button class="export-pdf-btn" type="button" onclick="exportTheoryPDF()" title="Xuất tài liệu lý thuyết ra PDF">
+            <span aria-hidden="true">📄</span> Xuất tài liệu PDF
+          </button>
+          <p class="export-pdf-hint">Chỉ xuất phần lý thuyết · Khổ A4 dọc</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 1: 够 - LY THUYET -->
+      <div class="slide slide-scroll" id="slide-1">
+        <div class="slide-card">
+          <div class="gpoint-title-row">
+            <span class="eyebrow grammar">📘 <span class="zh">语法点 <span class="num-latin">1</span></span> · Điểm ngữ pháp <span class="num-latin">1</span></span>
+            <div class="gpoint-head"><span class="gpoint-num"><span class="num-latin">1</span></span><h2 class="zh">够</h2></div>
+          </div>
+          <p class="subtitle">Đủ (về số lượng) / Đủ mức, đạt đến một tiêu chuẩn nhất định</p>
+
+          <div class="usage-block">
+            <div class="usage-chip usage-1">① <span class="zh">够</span> — Động từ</div>
+            <div class="gpoint-columns">
+              <div class="gpoint-col">
+                <div class="structure-box">
+                  <span class="structure-badge">📐 Cấu trúc</span>
+                  <div class="structure-line">Động từ + <span class="structure-chip zh">够</span> (+ số lượng)</div>
+                </div>
+                <div class="gp-box gp-explain">
+                  <div class="gp-box-title">📘 Giải thích</div>
+                  <div class="explain-box">
+                    <ul class="theory-list">
+                      <li><b>Nghĩa:</b> <span class="gp-kp">Đủ về số lượng</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="gpoint-divider"></div>
+              <div class="gpoint-col">
+                <div class="gp-box gp-example">
+                  <div class="gp-box-title">✏️ Ví dụ</div>
+                  <ul class="example-list">
+                    <li class="zh">客人来了，中国人一定要把家里最好吃的东西拿出来请客人吃，并且让客人吃<span class="hl-1">够</span>、吃饱。</li>
+                    <li class="zh">医生提醒我们，睡觉时间太长并不好，有时甚至会引起头疼，一般睡<span class="hl-1">够</span>八小时就可以了。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="usage-sep"></div>
+
+          <div class="usage-block">
+            <div class="usage-chip usage-2">② <span class="zh">够</span> — Phó từ</div>
+            <div class="gpoint-columns">
+              <div class="gpoint-col">
+                <div class="structure-box">
+                  <span class="structure-badge">📐 Cấu trúc</span>
+                  <div class="structure-line"><span class="structure-chip zh">够</span> + Tính từ + <span class="zh">的</span></div>
+                </div>
+                <div class="gp-box gp-explain">
+                  <div class="gp-box-title">📘 Giải thích</div>
+                  <div class="explain-box">
+                    <ul class="theory-list">
+                      <li><b>Nghĩa:</b> <span class="gp-kp">Mức độ đã đạt đến một tiêu chuẩn nhất định</span></li>
+                      <li><b>Lưu ý:</b> Dùng trong câu khẳng định, <span class="gp-kp">sau tính từ thường có <span class="zh">的</span></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="gpoint-divider"></div>
+              <div class="gpoint-col">
+                <div class="gp-box gp-example">
+                  <div class="gp-box-title">✏️ Ví dụ</div>
+                  <ul class="example-list">
+                    <li class="zh">不用拿这些，宾馆都会免费提供的。再说，箱子已经<span class="hl-2">够</span>重<span class="hl-2">的</span>了！</li>
+                    <li class="zh">有的人害怕失败，无法接受失败。这不仅是因为他们不<span class="hl-2">够</span>勇敢，还因为他们对自己要求太高。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: 够 - LUYEN TAP -->
+      <div class="slide" id="slide-2">
+        <div class="slide-card practice-cols">
+          <div class="gp-box gp-practice">
+            <div class="gp-box-title">💪 Luyện bán giao tiếp <span class="zh" style="font-size:0.9rem;font-weight:400;">· 半机械性练习</span></div>
+
+            <div class="practice-item">
+              <div class="dialog-turn numbered"><span class="num-latin">（1）</span><span class="speaker">A</span><span class="speaker">：</span><span class="zh">一共两百三十九块七。您付现金还是刷卡？</span></div>
+              <div class="dialog-turn numbered"><span class="num-latin"></span><span class="speaker">B</span><span class="speaker">：</span><span class="zh"><span class="blank-line zh" style="min-width:300px;" data-answer="我带的现金不够"></span>，还是刷卡吧。<span class="hint-word zh">（够）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></span></div>
+            </div>
+            <div class="practice-item">
+              <div class="dialog-turn numbered"><span class="num-latin">（2）</span><span class="speaker">A</span><span class="speaker">：</span><span class="zh">你来得<span class="blank-line zh" style="min-width:240px;" data-answer="够准时的"></span>，正好<span class="num-latin">8</span>点。<span class="hint-word zh">（够……的）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></span></div>
+              <div class="dialog-turn numbered"><span class="num-latin"></span><span class="speaker">B</span><span class="speaker">：</span><span class="zh">那就好，我还以为迟到了。</span></div>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（3）</span>这些菜<span class="blank-line zh" data-answer="够四个人吃了"></span>，咱们俩肯定吃不了。<span class="hint-word zh">（够）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- SLIDE 3: 比一比 够 — 满 -->
+      <div class="slide slide-scroll" id="slide-3">
+<div class="slide-card">
+<span class="eyebrow review">⚖️ <span class="zh">比一比</span> · So sánh</span>
+<h2 class="zh">够 — 满</h2>
+<div class="compare-box same">
+<p class="box-title">✅ Điểm giống nhau: nói về tuổi, thời gian, số tiền</p>
+<div class="compare-grid single"><div class="compare-point">
+<p class="desc"><span class="pt-num">1</span>Đều diễn tả <b>đạt đến một mốc</b> (tuổi, thời gian, số tiền).</p>
+<p class="zh ex-big">他工作<span class="hl">够／满</span>一年了。<span class="ex-note">Anh ấy làm việc đủ một năm rồi.</span></p>
+<p class="zh ex-big">他<span class="hl">够／满</span>十八岁了。<span class="ex-note">Cậu ấy đủ (tròn) 18 tuổi rồi.</span></p>
+</div><div class="compare-point">
+<p class="desc"><span class="pt-num">2</span>Phủ định ở mốc: <b><span class="zh">不够 / 不满</span></b> đều là "chưa đủ, chưa tròn".</p>
+<p class="zh ex-big">他还<span class="hl">不够／不满</span>十八岁。<span class="ex-note">Cậu ấy chưa đủ (chưa tròn) 18 tuổi.</span></p>
+<p class="zh ex-big"><span class="hl">满</span>200元减20元。<span class="ex-note">Mua đủ 200 tệ giảm 20 tệ.</span></p>
+</div></div>
+</div>
+<div class="compare-box diff">
+<p class="box-title">🔀 Điểm khác nhau</p>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(1)</span> Đủ so với nhu cầu</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✓ Được</b></p>
+<ul class="cell-ex-list zh"><li>我的钱<span class="hl">够</span>了。<span class="ex-note">Tiền của tôi đủ rồi.</span></li><li>这些饭<span class="hl">够</span>吃。<span class="ex-note">Chỗ cơm này đủ ăn.</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✗ Không</b></p>
+<ul class="cell-ex-list zh"><li>✗ 我的钱满了。<span class="ex-note">Câu sai, phải dùng <span class="zh">够</span>.</span></li></ul>
+</div>
+</div>
+</div>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(2)</span> Đầy chỗ chứa, kín chỗ</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✗ Không</b></p>
+<ul class="cell-ex-list zh"><li>✗ 教室里坐够了人。<span class="ex-note">Không dùng <span class="zh">够</span> để nói "kín chỗ", phải dùng <span class="zh">满</span>.</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✓ Được</b></p>
+<ul class="cell-ex-list zh"><li>杯子<span class="hl">满</span>了。<span class="ex-note">Cốc đầy rồi.</span></li><li>教室里坐<span class="hl">满</span>了人。<span class="ex-note">Trong lớp ngồi kín người.</span></li></ul>
+</div>
+</div>
+</div>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(3)</span> Đứng trước tính từ</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✓ Được</b></p>
+<ul class="cell-ex-list zh"><li>这个房间<span class="hl">够</span>大的。<span class="ex-note">Phòng này khá rộng.</span></li><li>箱子已经<span class="hl">够</span>重的了！<span class="ex-note">Cái vali đã đủ nặng rồi!</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✗ Không</b></p>
+<ul class="cell-ex-list zh"><li>✗ 这个房间满大的。<span class="ex-note">Câu sai, phải dùng <span class="zh">够</span>.</span></li></ul>
+</div>
+</div>
+</div>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(4)</span> Phủ định tính chất</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✓ Được</b></p>
+<ul class="cell-ex-list zh"><li>他不<span class="hl">够</span>勇敢。<span class="ex-note">Anh ấy chưa đủ dũng cảm.</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✗ Không</b></p>
+<ul class="cell-ex-list zh"><li>✗ 他不满勇敢。<span class="ex-note">Câu sai, phải dùng <span class="zh">不够</span>.</span></li></ul>
+</div>
+</div>
+</div>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(5)</span> Nghĩa chán, ngán</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✓ Có nghĩa này</b></p>
+<ul class="cell-ex-list zh"><li>这个菜我吃<span class="hl">够</span>了。<span class="ex-note">Món này tôi ăn ngán rồi.</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✗ Không có nghĩa này</b></p>
+<ul class="cell-ex-list zh"><li>✗ 这个菜我吃满了。<span class="ex-note">Câu sai, phải dùng <span class="zh">吃够了</span>.</span></li></ul>
+</div>
+</div>
+</div>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(6)</span> Nghĩa "khắp, toàn"</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✗ Không có nghĩa này</b></p>
+<ul class="cell-ex-list zh"><li>✗ 他够脸笑容。<span class="ex-note">Câu sai, phải dùng <span class="zh">满</span>.</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✓ Được</b></p>
+<ul class="cell-ex-list zh"><li>他<span class="hl">满</span>脸笑容。<span class="ex-note">Anh ấy cười tươi cả mặt.</span></li><li>他<span class="hl">满</span>头大汗。<span class="ex-note">Anh ấy mồ hôi đầm đìa.</span></li></ul>
+</div>
+</div>
+</div>
+<div class="diff-frame">
+<p class="diff-feature"><span class="num-latin">(7)</span> Nghĩa "bất mãn"</p>
+<div class="diff-cards">
+<div class="diff-card w1">
+<p class="diff-word zh">够</p>
+<p class="rule-line"><b>✗ Không có nghĩa này</b></p>
+<ul class="cell-ex-list zh"><li>✗ 他对工资很不够。<span class="ex-note">Không dùng để nói "không hài lòng".</span></li></ul>
+</div>
+<div class="diff-card w2">
+<p class="diff-word zh">满</p>
+<p class="rule-line"><b>✓ Được (<span class="zh">不满</span>)</b></p>
+<ul class="cell-ex-list zh"><li>他对工资很不<span class="hl">满</span>。<span class="ex-note">Anh ấy rất không hài lòng về lương.</span></li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+      <!-- SLIDE 4: 以 - LY THUYET -->
+      <div class="slide slide-scroll" id="slide-4">
+        <div class="slide-card">
+          <div class="gpoint-title-row">
+            <span class="eyebrow grammar">📘 <span class="zh">语法点 <span class="num-latin">2</span></span> · Điểm ngữ pháp <span class="num-latin">2</span></span>
+            <div class="gpoint-head"><span class="gpoint-num"><span class="num-latin">2</span></span><h2 class="zh">以</h2></div>
+          </div>
+          <p class="subtitle">Dựa vào, bằng, lấy / Xem… như… / Để, nhằm</p>
+
+          <div class="usage-block">
+            <div class="usage-chip usage-1">① <span class="zh">以</span> — Giới từ</div>
+            <div class="gpoint-columns">
+              <div class="gpoint-col">
+                <div class="structure-box">
+                  <span class="structure-badge">📐 Cấu trúc</span>
+                  <div class="structure-line"><span class="structure-chip zh">以</span> …… + Động từ</div>
+                </div>
+                <div class="gp-box gp-explain">
+                  <div class="gp-box-title">📘 Giải thích</div>
+                  <div class="explain-box">
+                    <ul class="theory-list">
+                      <li><b>Nghĩa:</b> <span class="gp-kp">Dựa vào, bằng, lấy</span> (≈ <span class="zh">用、拿</span>)</li>
+                      <li><b>Lưu ý:</b> Thường dùng trong cấu trúc <span class="gp-kp"><span class="zh">以</span> …… + động từ</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="gpoint-divider"></div>
+              <div class="gpoint-col">
+                <div class="gp-box gp-example">
+                  <div class="gp-box-title">✏️ Ví dụ</div>
+                  <ul class="example-list">
+                    <li class="zh">经理您放心，我一定<span class="hl-1">以</span>最快的速度完成。</li>
+                    <li class="zh">事情做到“差不多”就觉得满意的人往往不会成功，只有<span class="hl-1">以</span>严格的标准来要求自己才会让自己变得更优秀。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="usage-sep"></div>
+
+          <div class="usage-block">
+            <div class="usage-chip usage-2">② <span class="zh">以……为……</span> — Cấu trúc</div>
+            <div class="gpoint-columns">
+              <div class="gpoint-col">
+                <div class="structure-box">
+                  <span class="structure-badge">📐 Cấu trúc</span>
+                  <div class="structure-line"><span class="structure-chip zh">以</span> + A + <span class="structure-chip zh">为</span> + B</div>
+                </div>
+                <div class="gp-box gp-explain">
+                  <div class="gp-box-title">📘 Giải thích</div>
+                  <div class="explain-box">
+                    <ul class="theory-list">
+                      <li><b>Nghĩa:</b> <span class="gp-kp">Xem A như B, xem A là B</span> (≈ <span class="zh">把……作为……、认为……是……</span>)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="gpoint-divider"></div>
+              <div class="gpoint-col">
+                <div class="gp-box gp-example">
+                  <div class="gp-box-title">✏️ Ví dụ</div>
+                  <ul class="example-list">
+                    <li class="zh">我们应该<span class="hl-2">以</span>那些敢说真话的人<span class="hl-2">为</span>镜子，这样才能及时发现自己的缺点。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="usage-sep"></div>
+
+          <div class="usage-block">
+            <div class="usage-chip usage-3">③ <span class="zh">以</span> — Liên từ</div>
+            <div class="gpoint-columns">
+              <div class="gpoint-col">
+                <div class="structure-box">
+                  <span class="structure-badge">📐 Cấu trúc</span>
+                  <div class="structure-line">Vế 1，<span class="structure-chip zh">以</span> + mục đích</div>
+                </div>
+                <div class="gp-box gp-explain">
+                  <div class="gp-box-title">📘 Giải thích</div>
+                  <div class="explain-box">
+                    <ul class="theory-list">
+                      <li><b>Nghĩa:</b> <span class="gp-kp">Chỉ mục đích — để, nhằm</span> (≈ <span class="zh">用来、为的是</span>)</li>
+                      <li><b>Lưu ý:</b> Đứng <span class="gp-kp">đầu vế câu sau</span>; <span class="gp-kp">chủ ngữ hai vế phải giống nhau</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="gpoint-divider"></div>
+              <div class="gpoint-col">
+                <div class="gp-box gp-example">
+                  <div class="gp-box-title">✏️ Ví dụ</div>
+                  <ul class="example-list">
+                    <li class="zh">如果是十分重要的朋友，中国人往往会请他们去饭店或餐厅吃饭，<span class="hl-3">以</span>表示对客人的尊重和礼貌。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: 以 - LUYEN TAP -->
+      <div class="slide" id="slide-5">
+        <div class="slide-card practice-cols">
+          <div class="gp-box gp-practice">
+            <div class="gp-box-title">💪 Luyện bán giao tiếp <span class="zh" style="font-size:0.9rem;font-weight:400;">· 半机械性练习</span></div>
+
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（1）</span><span class="blank-line zh" data-answer="以我现在的水平"></span>，解决这个问题还有点儿困难。<span class="hint-word zh">（以）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（2）</span>汉语普通话<span class="blank-line zh" data-answer="以北京话为标准"></span>。<span class="hint-word zh">（以……为……）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（3）</span>我觉得应该降低公园门票价格，<span class="blank-line zh" data-answer="以让更多的人去公园玩儿"></span>。<span class="hint-word zh">（以）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- SLIDE 6: 既然 - LY THUYET -->
+      <div class="slide" id="slide-6">
+        <div class="slide-card gpoint-card-split">
+          <div class="gpoint-title-row">
+            <span class="eyebrow grammar">📘 <span class="zh">语法点 <span class="num-latin">3</span></span> · Điểm ngữ pháp <span class="num-latin">3</span></span>
+            <div class="gpoint-head"><span class="gpoint-num"><span class="num-latin">3</span></span><h2 class="zh">既然</h2></div>
+          </div>
+          <p class="subtitle">Liên từ — đã… thì…, vì sự thật đã là như vậy</p>
+
+          <div class="gpoint-columns">
+            <div class="gpoint-col">
+              <div class="structure-box">
+                <span class="structure-badge">📐 Cấu trúc</span>
+                <div class="structure-line"><span class="structure-chip zh">既然</span> + Vế 1，<span class="zh">就／也／还</span> + Vế 2</div>
+              </div>
+
+              <div class="gp-box gp-explain">
+                <div class="gp-box-title">📘 Giải thích</div>
+                <div class="explain-box">
+                  <ul class="theory-list">
+                    <li><b>Nghĩa:</b> <span class="gp-kp">Vì sự thật đã là như vậy</span> — nêu tình huống đã có, từ đó rút ra kết luận</li>
+                    <li><b>Lưu ý:</b> <span class="zh">既然</span> đứng <span class="gp-kp">đầu vế trước</span>; vế sau thường có <span class="gp-kp"><span class="zh">就、也、还</span></span> đi kèm</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="gpoint-divider"></div>
+            <div class="gpoint-col">
+              <div class="gp-box gp-example">
+                <div class="gp-box-title">✏️ Ví dụ</div>
+                <ul class="example-list">
+                  <li class="zh">
+                    <div class="ex-turn"><span class="ex-spk">A：</span><span class="ex-txt">你<span class="hl">既然</span>不愿意打球，为什么还要打？</span></div>
+                    <div class="ex-turn"><span class="ex-spk">B：</span><span class="ex-txt">我是不得不打啊，因为这些天我又胖了好几斤。</span></div>
+                  </li>
+                  <li class="zh">
+                    <div class="ex-turn"><span class="ex-spk">A：</span><span class="ex-txt">真抱歉，明天我得出差，不能参加明天的会议了。</span></div>
+                    <div class="ex-turn"><span class="ex-spk">B：</span><span class="ex-txt"><span class="hl">既然</span>这样，就只好安排在下周了。</span></div>
+                  </li>
+                  <li class="zh"><span class="hl">既然</span>明天晚上公司会关灯停电，那么我们肯定不用加班了。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 7: 既然 - LUYEN TAP -->
+      <div class="slide" id="slide-7">
+        <div class="slide-card practice-cols">
+          <div class="gp-box gp-practice">
+            <div class="gp-box-title">💪 Luyện bán giao tiếp <span class="zh" style="font-size:0.9rem;font-weight:400;">· 半机械性练习</span></div>
+
+            <div class="practice-item">
+              <div class="dialog-turn numbered"><span class="num-latin">（1）</span><span class="speaker">A</span><span class="speaker">：</span><span class="zh">这里的景色确实很不错。阳光好，空气新鲜，来这儿散步真舒服。</span></div>
+              <div class="dialog-turn numbered"><span class="num-latin"></span><span class="speaker">B</span><span class="speaker">：</span><span class="zh"><span class="blank-line zh" style="min-width:300px;" data-answer="既然你这么喜欢这里"></span>，以后我们可以常来。<span class="hint-word zh">（既然）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></span></div>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（2）</span>我刚才看了一下，一共二十个人，有十五个人同意这个计划，<span class="blank-line zh" data-answer="既然大多数人都同意"></span>，那我们就通过这个计划了。<span class="hint-word zh">（既然）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（3）</span>有些事情过去了就是过去了，再也不能回头。<span class="blank-line zh" data-answer="既然过去的事已经不能改变"></span>，那么就把那些过去的事情放在心里，当成一种回忆，然后勇敢地抬起头向前看，走好以后的路。<span class="hint-word zh">（既然）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- SLIDE 8: 于是 - LY THUYET -->
+      <div class="slide" id="slide-8">
+        <div class="slide-card gpoint-card-split">
+          <div class="gpoint-title-row">
+            <span class="eyebrow grammar">📘 <span class="zh">语法点 <span class="num-latin">4</span></span> · Điểm ngữ pháp <span class="num-latin">4</span></span>
+            <div class="gpoint-head"><span class="gpoint-num"><span class="num-latin">4</span></span><h2 class="zh">于是</h2></div>
+          </div>
+          <p class="subtitle">Liên từ — thế là, vì vậy (việc sau nối tiếp việc trước)</p>
+
+          <div class="gpoint-columns">
+            <div class="gpoint-col">
+              <div class="structure-box">
+                <span class="structure-badge">📐 Cấu trúc</span>
+                <div class="structure-line">Vế 1，<span class="structure-chip zh">于是</span> + Vế 2</div>
+              </div>
+
+              <div class="gp-box gp-explain">
+                <div class="gp-box-title">📘 Giải thích</div>
+                <div class="explain-box">
+                  <ul class="theory-list">
+                    <li><b>Nghĩa:</b> <span class="gp-kp">Việc ở vế sau xảy ra ngay sau việc ở vế trước</span> — thường có quan hệ tiếp nối</li>
+                    <li><b>Lưu ý:</b> Dùng ở <span class="gp-kp">vế câu sau</span>, đứng trước nội dung nối tiếp</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="gpoint-divider"></div>
+            <div class="gpoint-col">
+              <div class="gp-box gp-example">
+                <div class="gp-box-title">✏️ Ví dụ</div>
+                <ul class="example-list">
+                  <li class="zh">听爷爷奶奶说，我妹妹出生那天，正好下了一场大雪，<span class="hl">于是</span>我爸妈就给她取名叫夏雪。</li>
+                  <li class="zh">他是一位著名的记者，五年里，他去了亚洲许多国家，尝遍了各地的美食。回国后，他用一年的时间整理材料，<span class="hl">于是</span>就有了这本关于亚洲美食的书。</li>
+                  <li class="zh">……可是，它的大量使用也带来了严重的环境污染问题。<span class="hl">于是</span>，一些国家规定，超市、商场不能为顾客提供免费塑料袋，并且鼓励大家购买可以多次使用的购物袋。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 9: 于是 - LUYEN TAP -->
+      <div class="slide" id="slide-9">
+        <div class="slide-card practice-cols">
+          <div class="gp-box gp-practice">
+            <div class="gp-box-title">💪 Luyện bán giao tiếp <span class="zh" style="font-size:0.9rem;font-weight:400;">· 半机械性练习</span></div>
+
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（1）</span>我约了朋友在商场门口见面，我早到了一会儿，<span class="blank-line zh" style="min-width:300px;" data-answer="于是我在门口的商店里逛了逛"></span>。<span class="hint-word zh">（于是）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（2）</span>最近几年，笔记本电脑的价格大大降低，<span class="blank-line zh" style="min-width:300px;" data-answer="于是越来越多的人买了笔记本电脑"></span>。<span class="hint-word zh">（于是）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（3）</span>学习一种语言不是简单的事情，许多人在开始学的时候觉得很困难，<span class="blank-line zh" style="min-width:300px;" data-answer="于是有的人很快就放弃了"></span>。<span class="hint-word zh">（于是）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- SLIDE 10: 比一比 于是 — 因此 -->
+      <div class="slide slide-scroll" id="slide-10">
+        <div class="slide-card">
+          <span class="eyebrow review">⚖️ <span class="zh">比一比</span> · So sánh</span>
+          <h2 class="zh">于是 — 因此</h2>
+
+          <div class="compare-box same">
+            <p class="box-title">✅ Điểm giống nhau</p>
+            <div class="compare-grid single">
+              <div class="compare-point">
+                <p class="desc"><span class="pt-num">1</span>Cả hai đều là <b>liên từ</b>, dùng trong cấu trúc <span class="zh">“A，于是／因此 B”</span> để diễn tả A dẫn đến B.</p>
+                <p class="zh ex-big">小时候，他经常生病，<span class="hl">于是／因此</span>每天都去跑步锻炼身体。<span class="ex-note">Hồi nhỏ cậu ấy hay ốm, thế nên ngày nào cũng đi chạy bộ rèn luyện sức khoẻ.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-box diff">
+            <p class="box-title">🔀 Điểm khác nhau</p>
+            <p class="diff-feature">Khi A dẫn đến B, mỗi từ nhấn mạnh một điều</p>
+            <div class="diff-cards">
+              <div class="diff-card w1">
+                <p class="diff-word zh">于是</p>
+                <p class="rule-line">Nhấn mạnh <b>A xảy ra trước, B xảy ra sau</b></p>
+                <ul class="cell-ex-list zh">
+                  <li>大家都同意寒假去旅行，<span class="hl">于是</span>，我们开始讨论去哪里旅行的问题。<span class="ex-note">Mọi người đều đồng ý đi du lịch kỳ nghỉ đông, thế là chúng tôi bắt đầu bàn xem đi đâu.</span></li>
+                </ul>
+              </div>
+              <div class="diff-card w2">
+                <p class="diff-word zh">因此</p>
+                <p class="rule-line">Nhấn mạnh <b>A là nguyên nhân, B là kết quả</b></p>
+                <ul class="cell-ex-list zh">
+                  <li>他三岁跟父亲母亲一起来到这儿，就再也没离开过这里。<span class="hl">因此</span>，他对这个地方感情很深。<span class="ex-note">Cậu ấy ba tuổi đã theo bố mẹ đến đây và chưa từng rời đi. Vì vậy, cậu ấy rất gắn bó với nơi này.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 11: BAI TAP TONG HOP 于是 / 因此 -->
+      <div class="slide" id="slide-11">
+        <div class="slide-card">
+          <span class="eyebrow summary" style="margin-bottom:20px;">📝 <span class="zh">做一做</span> · Bài tập tổng hợp</span>
+          <h2 style="font-size:1.6rem;margin-bottom:16px;">Chọn từ thích hợp để điền vào chỗ trống <button class="reveal-all-btn" onclick="toggleSumTable(this)" aria-label="Xem đáp án">👁️</button></h2>
+
+          <table class="sumtable">
+            <tr><th>Câu</th><th class="zh">于是</th><th class="zh">因此</th></tr>
+            <tr class="row-p1">
+              <td class="zh"><span class="num-latin">（1）</span>有些年轻人申请了信用卡，但在购物时却没有考虑自己的经济能力，最后不能按时还银行的钱，<span class="blank-line" style="min-width:80px;"></span>出现严重的信用问题。</td>
+              <td class="opt ans-cell hidden-ans">✓</td><td class="opt ans-cell hidden-ans">✓</td>
+            </tr>
+            <tr class="sum-explain-row row-p1"><td class="sum-explain" colspan="3">Vế trước vừa là việc xảy ra trước, vừa là nguyên nhân của vế sau → cả <span class="zh">于是</span> và <span class="zh">因此</span> đều phù hợp.</td></tr>
+            <tr class="row-p2">
+              <td class="zh"><span class="num-latin">（2）</span>习惯是不容易改变的，<span class="blank-line" style="min-width:80px;"></span>，在孩子小的时候，父母要帮他们养成好的生活、学习习惯。</td>
+              <td class="opt ans-cell hidden-ans">✕</td><td class="opt ans-cell hidden-ans">✓</td>
+            </tr>
+            <tr class="sum-explain-row row-p2"><td class="sum-explain" colspan="3">Vế trước là <b>nguyên nhân</b>, vế sau là kết luận rút ra (không phải việc nối tiếp theo thời gian) → chỉ <span class="zh">因此</span> phù hợp.</td></tr>
+            <tr class="row-p3">
+              <td class="zh"><span class="num-latin">（3）</span>不少人刚开始运动时，会感觉十分无聊，<span class="blank-line" style="min-width:80px;"></span>很快就放弃了。</td>
+              <td class="opt ans-cell hidden-ans">✓</td><td class="opt ans-cell hidden-ans">✓</td>
+            </tr>
+            <tr class="sum-explain-row row-p3"><td class="sum-explain" colspan="3">Cảm thấy chán xảy ra trước rồi bỏ cuộc, đồng thời chán cũng là nguyên nhân bỏ cuộc → cả hai từ đều phù hợp.</td></tr>
+            <tr class="row-p4">
+              <td class="zh"><span class="num-latin">（4）</span>那是1994年的冬天，那场雪下得特别大。大家都很激动，<span class="blank-line" style="min-width:80px;"></span>都跑到外面去玩儿雪了。</td>
+              <td class="opt ans-cell hidden-ans">✓</td><td class="opt ans-cell hidden-ans">✕</td>
+            </tr>
+            <tr class="sum-explain-row row-p4"><td class="sum-explain" colspan="3">Nhấn mạnh <b>trình tự</b>: mọi người phấn khích rồi chạy ra ngoài chơi tuyết → chỉ <span class="zh">于是</span> phù hợp.</td></tr>
+            <tr class="row-p5">
+              <td class="zh"><span class="num-latin">（5）</span>生活往往不会按照我们的计划来进行。<span class="blank-line" style="min-width:80px;"></span>，光有计划还不行，还需要我们能及时地对原来的计划做出改变。</td>
+              <td class="opt ans-cell hidden-ans">✕</td><td class="opt ans-cell hidden-ans">✓</td>
+            </tr>
+            <tr class="sum-explain-row row-p5"><td class="sum-explain" colspan="3">Vế trước là <b>nguyên nhân</b>, vế sau là kết luận → chỉ <span class="zh">因此</span> phù hợp.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- SLIDE 12: 什么的 - LY THUYET -->
+      <div class="slide slide-scroll" id="slide-12">
+        <div class="slide-card">
+          <div class="gpoint-title-row">
+            <span class="eyebrow grammar">📘 <span class="zh">语法点 <span class="num-latin">5</span></span> · Điểm ngữ pháp <span class="num-latin">5</span></span>
+            <div class="gpoint-head"><span class="gpoint-num"><span class="num-latin">5</span></span><h2 class="zh">什么的</h2></div>
+          </div>
+          <p class="subtitle">Trợ từ — Vân vân, v.v. (dùng sau những thứ được liệt kê, chỉ còn có những trường hợp tương tự khác)</p>
+
+          <div class="usage-block">
+            <div class="usage-chip usage-1">① Cách dùng — Trợ từ khẩu ngữ</div>
+            <div class="gpoint-columns">
+              <div class="gpoint-col">
+                <div class="structure-box">
+                  <span class="structure-badge">📐 Cấu trúc</span>
+                  <div class="structure-line">Danh từ / cụm từ liệt kê + <span class="structure-chip zh">什么的</span></div>
+                </div>
+                <div class="gp-box gp-explain">
+                  <div class="gp-box-title">📘 Giải thích</div>
+                  <div class="explain-box">
+                    <ul class="theory-list">
+                      <li><b>Nghĩa:</b> <span class="gp-kp">Vân vân, và những thứ tương tự khác</span></li>
+                      <li><b>Đặt ở:</b> <span class="gp-kp">Cuối danh sách các sự vật được liệt kê</span></li>
+                      <li><b>Phong cách:</b> <span class="gp-kp">Khẩu ngữ — thường dùng khi nói</span></li>
+                      <li><b>Lưu ý:</b> Trước <span class="zh">什么的</span> thường có <span class="gp-kp">dấu ngăn cách <span class="zh">、</span> hoặc <span class="zh">和</span></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="gpoint-divider"></div>
+              <div class="gpoint-col">
+                <div class="gp-box gp-example">
+                  <div class="gp-box-title">✏️ Ví dụ</div>
+                  <ul class="example-list">
+                    <li class="zh"><span class="num-latin">（1）</span>既然你不喜欢新闻专业，那就考虑考虑其他专业吧，中文、国际关系<span class="hl-1">什么的</span>，我和你爸都不反对。
+                    </li>
+                    <li class="zh"><span class="num-latin">（2）</span>A：我们去趟超市吧，明天出去玩儿得买点儿饼干和面包。
+                    </li>
+                    <li class="zh"><span style="margin-left:1.6em;">B：好，还有矿泉水、果汁<span class="hl-1">什么的</span>。</span>
+                    </li>
+                    <li class="zh"><span class="num-latin">（3）</span>实际上，我们只需注意一下身边的小事就可以。例如，夏天把空调的温度开得高一些，出门时记得关空调和电脑，这样可以节约用电；少开车，多骑车或者乘坐地铁和公共汽车，这样能降低空气污染；还有养成把垃圾丢进垃圾桶的习惯<span class="hl-1">什么的</span>。
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 13: 什么的 - LUYEN TAP -->
+      <div class="slide" id="slide-13">
+        <div class="slide-card practice-cols">
+          <div class="gp-box gp-practice">
+            <div class="gp-box-title">💪 Luyện bán giao tiếp <span class="zh" style="font-size:0.9rem;font-weight:400;">· 半机械性练习</span></div>
+            <p style="font-size:0.75rem;color:var(--ink-soft);margin-bottom:12px;"><span class="zh">完成句子</span> — Hoàn thành các câu sau (dùng <span class="zh">什么的</span>)</p>
+
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（1）</span>我们有很多共同的爱好，经常一起<span class="blank-line zh" style="min-width:360px;" data-answer="打篮球、看电影什么的"></span>。<span class="hint-word zh">（什么的）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（2）</span>很多东西是用钱买不到的，比如<span class="blank-line zh" style="min-width:360px;" data-answer="健康、时间、友情什么的"></span>。<span class="hint-word zh">（什么的）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+            <div class="practice-item">
+              <p class="q-zh zh"><span class="num-latin">（3）</span>现在手机的作用越来越大，人们可以用它来<span class="blank-line zh" style="min-width:400px;" data-answer="购物、导航、视频通话什么的"></span>。<span class="hint-word zh">（什么的）</span> <button class="reveal-btn" onclick="revealBlankInline(this)" aria-label="Xem đáp án">👁️</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 14: 同字词 度 -->
+      <div class="slide slide-scroll" id="slide-14">
+        <div class="slide-card">
+          <span class="eyebrow expand">🔤 <span class="zh">扩展 · 同字词</span> · Những từ có chữ giống nhau</span>
+          <div class="gpoint-head" style="margin:10px 0 6px;"><h2 class="zh" style="font-size:2.2rem;">度</h2></div>
+
+          <!-- Sơ đồ tỏa (radial) -->
+          <div class="radial-wrap">
+            <svg class="radial-lines" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+              <line x1="250" y1="250" x2="250" y2="80"/>
+              <line x1="250" y1="250" x2="420" y2="340"/>
+              <line x1="250" y1="250" x2="80" y2="340"/>
+            </svg>
+            <div class="radial-center zh" onclick="openWordModal('modal-du')">度</div>
+            <!-- Node 1: 速度 -->
+            <div class="radial-node" style="left:50%;top:16%;" onclick="openWordModal('modal-sudu')">
+              <div class="w zh">速度</div>
+              <div class="py">sùdù</div>
+              <div class="vi">Tốc độ</div>
+            </div>
+            <!-- Node 2: 温度 -->
+            <div class="radial-node" style="left:84%;top:68%;" onclick="openWordModal('modal-wendu')">
+              <div class="w zh">温度</div>
+              <div class="py">wēndù</div>
+              <div class="vi">Nhiệt độ</div>
+            </div>
+            <!-- Node 3: 态度 -->
+            <div class="radial-node" style="left:16%;top:68%;" onclick="openWordModal('modal-taidu')">
+              <div class="w zh">态度</div>
+              <div class="py">tàidu</div>
+              <div class="vi">Thái độ</div>
+            </div>
+          </div>
+
+          <!-- Fallback danh sách (hiện khi màn hình nhỏ) -->
+          <div class="radial-fallback">
+            <div class="row" onclick="openWordModal('modal-sudu')">
+              <div class="badge zh">速</div>
+              <div class="w zh">速度</div>
+              <div class="py">sùdù</div>
+              <div class="vi">Tốc độ</div>
+            </div>
+            <div class="row" onclick="openWordModal('modal-wendu')">
+              <div class="badge zh">温</div>
+              <div class="w zh">温度</div>
+              <div class="py">wēndù</div>
+              <div class="vi">Nhiệt độ</div>
+            </div>
+            <div class="row" onclick="openWordModal('modal-taidu')">
+              <div class="badge zh">态</div>
+              <div class="w zh">态度</div>
+              <div class="py">tàidu</div>
+              <div class="vi">Thái độ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Templates popup cho 同字词 -->
+      <template id="modal-du">
+        <div class="word-modal-word zh">度</div>
+        <ul class="word-modal-example">
+          <li><span class="zh">速度、温度、态度</span></li>
+          <li style="font-size:0.85rem;color:var(--ink-soft);margin-top:4px;">Hậu tố <span class="zh">度</span> chỉ mức độ hoặc đơn vị đo lường của sự vật</li>
+        </ul>
+      </template>
+      <template id="modal-sudu">
+        <div class="word-modal-word zh">速度</div>
+        <ul class="word-modal-example">
+          <li class="zh"><span class="num-latin">（1）</span>现在火车的<span style="color:var(--c-expand);font-weight:700;">速度</span>非常快，有时乘坐火车甚至比乘坐飞机更节约时间，因为一般来说，去火车站比去机场的距离要近得多。
+            <div class="ex-note">Tốc độ tàu hỏa hiện nay rất nhanh, đôi khi đi tàu còn tiết kiệm thời gian hơn đi máy bay, vì thường thì khoảng cách đến ga tàu gần hơn nhiều so với sân bay.</div>
+          </li>
+        </ul>
+      </template>
+      <template id="modal-wendu">
+        <div class="word-modal-word zh">温度</div>
+        <ul class="word-modal-example">
+          <li class="zh"><span class="num-latin">（2）</span>很多人习惯在早上锻炼身体，但室外锻炼并不是越早越好，尤其是冬天，日出前<span style="color:var(--c-expand);font-weight:700;">温度</span>较低，并不适合运动。
+            <div class="ex-note">Nhiều người có thói quen tập thể dục vào buổi sáng, nhưng tập ngoài trời không phải càng sớm càng tốt, nhất là mùa đông, nhiệt độ trước khi mặt trời mọc khá thấp, không phù hợp để vận động.</div>
+          </li>
+        </ul>
+      </template>
+      <template id="modal-taidu">
+        <div class="word-modal-word zh">态度</div>
+        <ul class="word-modal-example">
+          <li class="zh"><span class="num-latin">（3）</span>人们都希望生活会向着好的方向变化，当我们开始改变自己的<span style="color:var(--c-expand);font-weight:700;">态度</span>时，这种变化就开始发生了。
+            <div class="ex-note">Mọi người đều mong cuộc sống thay đổi theo hướng tốt đẹp hơn; khi chúng ta bắt đầu thay đổi thái độ của mình, sự thay đổi đó sẽ bắt đầu xảy ra.</div>
+          </li>
+        </ul>
+      </template>
+
+      <!-- SLIDE 15: 同字词 度 - LUYEN TAP (practice-grid, xem SKILL.md mục "Slide luyện tập practice-grid") -->
+      <div class="slide practice-grid-slide" id="slide-15">
+        <div class="slide-card">
+          <div class="section-label"><span class="zh">做一做</span> · Thực hành</div>
+          <p class="q-vi" style="margin-top:-4px;margin-bottom:14px;"><span class="zh">选词填空</span> · Điền từ thích hợp vào chỗ trống <span class="zh" style="font-weight:700;">(速度 · 温度 · 态度)</span> <button class="reveal-btn" onclick="revealAllBlanks(this)" aria-label="Xem tất cả đáp án">👁️</button></p>
+          <div class="practice-grid">
+          <div class="practice-item">
+            <p class="q-zh zh">这个月底，我和丈夫准备开车去长白山，那边<span class="blank-line" data-answer="温度"></span>比较低，所以要提前准备几件厚一些的衣服。 <button class="reveal-btn" onclick="revealBlank(this)" aria-label="Xem đáp án">👁️</button></p>
+          </div>
+          <div class="practice-item">
+            <div class="pg-dialog"><span class="speaker zh">A：</span><span class="q-zh zh">小张，你有什么意见？</span></div>
+            <div class="pg-dialog"><span class="speaker zh">B：</span><span class="q-zh zh">按照现在的<span class="blank-line" data-answer="速度"></span>，想要在规定时间内完成计划，好像有点儿困难。 <button class="reveal-btn" onclick="revealBlank(this)" aria-label="Xem đáp án">👁️</button></span></div>
+          </div>
+          <div class="practice-item">
+            <p class="q-zh zh">幽默是一种积极的生活<span class="blank-line" data-answer="态度"></span>，不但可以减轻你工作上的压力，还可以拉近人与人之间的距离。 <button class="reveal-btn" onclick="revealBlank(this)" aria-label="Xem đáp án">👁️</button></p>
+          </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="site-footer">HSK<span class="num-latin">4</span>_Bài<span class="num-latin">14</span>_Ngữ pháp_hathai_<span class="num-latin">0387657439</span></div>
+
+  <!-- Modal popup dùng chung cho các nút "lưu ý mở rộng" (ⓘ) ở mọi điểm ngữ pháp -->
+  <div class="gp-modal-overlay" id="gpModalOverlay" onclick="closeGpModal()">
+    <div class="gp-modal-box" onclick="event.stopPropagation()">
+      <button class="gp-modal-close" onclick="closeGpModal()">✕</button>
+      <div id="gpModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal popup ví dụ cho sơ đồ "同字词" — bấm vào khung từ để xem -->
+  <div class="word-modal-overlay" id="wordModalOverlay" onclick="closeWordModal()">
+    <div class="word-modal-box" onclick="event.stopPropagation()">
+      <button class="word-modal-close" onclick="closeWordModal()">✕</button>
+      <div id="wordModalContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){ document.body.classList.toggle('sidebar-collapsed'); setTimeout(fitSlide, 300); }
+
+/* Modal popup "lưu ý mở rộng" — dùng chung cho mọi điểm ngữ pháp */
+function openGpModal(templateId){
+  var tpl = document.getElementById(templateId);
+  if(!tpl) return;
+  document.getElementById('gpModalContent').innerHTML = tpl.innerHTML;
+  document.getElementById('gpModalOverlay').classList.add('open');
+}
+function closeGpModal(){
+  document.getElementById('gpModalOverlay').classList.remove('open');
+}
+
+/* Modal popup ví dụ từ vựng — dùng cho sơ đồ "同字词" */
+function openWordModal(templateId){
+  var tpl = document.getElementById(templateId);
+  if(!tpl) return;
+  document.getElementById('wordModalContent').innerHTML = tpl.innerHTML;
+  document.getElementById('wordModalOverlay').classList.add('open');
+}
+function closeWordModal(){
+  document.getElementById('wordModalOverlay').classList.remove('open');
+}
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeGpModal(); closeWordModal(); } });
+
+function exportTheoryPDF(){
+  document.body.classList.add('print-theory');
+  var cleanup = function(){ document.body.classList.remove('print-theory'); window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  // Một số trình duyệt không phát afterprint ngay; vẫn giữ trang học bình thường sau khi đóng hộp thoại.
+  window.setTimeout(function(){ window.print(); }, 80);
+}
+window.addEventListener('afterprint', function(){ document.body.classList.remove('print-theory'); });
+
+var totalSlides = 16;
+var current = 0;
+
+function fitSlide(){
+  var slideEl = document.getElementById('slide-'+current);
+  if(!slideEl) return;
+  var card = slideEl.querySelector('.slide-card');
+  if(!card) return;
+  if(slideEl.classList.contains('practice-grid-slide')){ fitPracticeGrid(slideEl, card); return; }
+  if(slideEl.classList.contains('slide-scroll')){ card.style.transform = 'none'; return; }
+  if(card.classList.contains('gpoint-card-split')){ fitGpointSplit(slideEl, card); return; }
+  card.style.transform = 'none';
+  var contW = slideEl.clientWidth;
+  var contH = slideEl.clientHeight;
+  var cardW = card.offsetWidth;
+  var cardH = card.offsetHeight;
+  if(!contW || !contH || !cardW || !cardH) return;
+  var scale = Math.min(contW/cardW, contH/cardH);
+  if(scale > 1.15) scale = 1.15;
+  card.style.transform = 'scale(' + scale.toFixed(4) + ')';
+}
+
+/* Slide "gpoint-card-split" (2 cột: lý thuyết trái / ví dụ phải): KHÔNG dùng transform:scale
+   (vì sẽ thu nhỏ luôn cả chiều rộng, gây khoảng trắng 2 bên khi nội dung hơi cao).
+   Thay vào đó, giữ nguyên chiều rộng 100% và chỉ co nhỏ cỡ chữ + khoảng cách dòng
+   (biến --fit-scale) đến khi vừa đúng chiều cao màn hình — không bao giờ cuộn, không bao giờ hẹp bề ngang. */
+function fitGpointSplit(slideEl, card){
+  card.style.transform = 'none';
+  card.style.setProperty('--fit-scale', 1);
+  var contH = slideEl.clientHeight;
+  if(!contH) return;
+  var topOffset = card.offsetTop;
+  var availH = (topOffset > 0 && topOffset < contH) ? (contH - topOffset) : contH;
+  if(!availH) return;
+  // Mục tiêu: chữ to nhất có thể mà vẫn vừa 1 màn hình (chừa 40px cho chân trang).
+  // Chiều cao không tỉ lệ tuyến tính với cỡ chữ (chữ to -> xuống dòng nhiều hơn) nên dò lặp nhiều lần, cả tăng lẫn giảm.
+  var target = availH - 40, s = 1, MIN = 0.5, MAX = 1.7;
+  for(var i = 0; i < 10; i++){
+    card.style.setProperty('--fit-scale', s.toFixed(4));
+    var h = card.scrollHeight;
+    if(!h) break;
+    var ratio = target / h;
+    if(ratio <= 1.0 && ratio >= 0.96) break;
+    var ns = s * ratio;
+    if(ns < MIN) ns = MIN;
+    if(ns > MAX) ns = MAX;
+    if(Math.abs(ns - s) < 0.003) break;
+    s = ns;
+  }
+  // Bảo đảm cuối cùng không tràn
+  card.style.setProperty('--fit-scale', s.toFixed(4));
+  var guard = 0;
+  while(card.scrollHeight > availH - 20 && s > MIN && guard < 12){
+    s = Math.max(MIN, s * 0.96);
+    card.style.setProperty('--fit-scale', s.toFixed(4));
+    guard++;
+  }
+  // Tinh chỉnh tăng dần: nếu còn dư chỗ thì phóng thêm từng bước nhỏ cho đến khi sát giới hạn
+  var up = 0;
+  while(s < MAX && up < 20){
+    var t = Math.min(MAX, s * 1.02);
+    card.style.setProperty('--fit-scale', t.toFixed(4));
+    if(card.scrollHeight > availH - 40){ card.style.setProperty('--fit-scale', s.toFixed(4)); break; }
+    s = t; up++;
+  }
+}
+
+/* Slide "practice-grid-slide": giữ full chiều rộng, chỉ tự co giãn cỡ chữ/khoảng cách
+   (biến --fit-scale, --gap-extra) để lấp đầy đúng 1 màn hình, không cuộn. */
+function fitPracticeGrid(slideEl, card){
+  card.style.transform = 'none';
+  card.style.setProperty('--fit-scale', 1);
+  card.style.setProperty('--gap-extra', '0px');
+  var availH = slideEl.clientHeight;
+  var neededH = card.scrollHeight;
+  if(!availH || !neededH) return;
+  var s = availH / neededH;
+  if(s < 0.5) s = 0.5;
+  if(s > 1.25) s = 1.25;
+  card.style.setProperty('--fit-scale', s.toFixed(4));
+  var neededH2 = card.scrollHeight;
+  if(neededH2 > availH){
+    var s2 = s * (availH / neededH2);
+    if(s2 < 0.5) s2 = 0.5;
+    card.style.setProperty('--fit-scale', s2.toFixed(4));
+    neededH2 = card.scrollHeight;
+  }
+  var leftover = availH - neededH2;
+  if(leftover > 4){
+    var extra = leftover / 2;
+    card.style.setProperty('--gap-extra', extra.toFixed(1) + 'px');
+  }
+}
+
+/* Đáp án của .practice-grid hiện thay vào đúng vị trí dấu gạch ngang trong câu */
+function toggleBlankAnswer(btn, selector){
+  var item = btn.closest('.practice-item');
+  var blank = item ? item.querySelector(selector) : null;
+  if(!blank) return;
+  var showing = blank.classList.contains('show-answer');
+  if(showing){
+    blank.textContent = '';
+    blank.classList.remove('show-answer');
+    btn.textContent = '👁️';
+  } else {
+    blank.textContent = blank.getAttribute('data-answer') || '';
+    blank.classList.add('show-answer');
+    btn.textContent = '🙈';
+  }
+  fitSlide();
+}
+function revealBlank(btn){ toggleBlankAnswer(btn, '.blank-line'); }
+function revealAllBlanks(btn){
+  var card = btn.closest('.slide-card');
+  var grid = card ? card.querySelector('.practice-grid') : null;
+  if(!grid) return;
+  var blanks = grid.querySelectorAll('.blank-line[data-answer]');
+  var anyHidden = Array.prototype.some.call(blanks, function(b){ return !b.classList.contains('show-answer'); });
+  blanks.forEach(function(b){
+    if(anyHidden){ b.textContent = b.getAttribute('data-answer') || ''; b.classList.add('show-answer'); }
+    else { b.textContent = ''; b.classList.remove('show-answer'); }
+  });
+  grid.querySelectorAll('.reveal-btn').forEach(function(rb){ rb.textContent = anyHidden ? '🙈' : '👁️'; });
+  btn.textContent = anyHidden ? '🙈' : '👁️';
+  fitSlide();
+}
+
+function showSlide(n){
+  if(n<0) n=0; if(n>totalSlides-1) n=totalSlides-1;
+  document.getElementById('slide-'+current).classList.remove('active');
+  var navCurrent = document.querySelector('.nav-item.active, .nav-single > button.active');
+  if(navCurrent) navCurrent.classList.remove('active');
+  current = n;
+  var slideEl = document.getElementById('slide-'+current);
+  slideEl.classList.add('active');
+  document.body.classList.toggle('on-cover', current === 0);
+  var navNext = document.querySelector('[data-slide="'+current+'"]');
+  if(navNext) navNext.classList.add('active');
+  requestAnimationFrame(fitSlide);
+}
+function goTo(n){
+  if(n === current){ toggleSidebar(); return; }
+  showSlide(n);
+  if(window.innerWidth <= 900) document.body.classList.remove('sidebar-collapsed');
+}
+
+document.querySelectorAll('.nav-group').forEach(function(group){
+  group.addEventListener('toggle', function(){
+    if(group.open){
+      document.querySelectorAll('.nav-group').forEach(function(other){
+        if(other !== group) other.open = false;
+      });
+    }
+  });
+});
+
+document.addEventListener('keydown', function(e){
+  /* Đang mở popup (同字词 hoặc 💡) thì phím mũi tên không chuyển slide; Esc vẫn đóng popup */
+  if(document.querySelector('.word-modal-overlay.open, .gp-modal-overlay.open')) return;
+  if(e.key==='ArrowRight'){ showSlide(current+1); } else if(e.key==='ArrowLeft'){ showSlide(current-1); }
+});
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen().catch(function(){});
+  } else {
+    document.exitFullscreen();
+  }
+}
+document.addEventListener('fullscreenchange', function(){
+  var btn = document.getElementById('fsBtn');
+  if(btn) btn.textContent = document.fullscreenElement ? '⤢' : '⛶';
+  setTimeout(fitSlide, 150);
+});
+
+var fitResizeTimer;
+window.addEventListener('resize', function(){
+  clearTimeout(fitResizeTimer);
+  fitResizeTimer = setTimeout(fitSlide, 100);
+});
+window.addEventListener('load', fitSlide);
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitSlide); }
+requestAnimationFrame(fitSlide);
+
+
+/* ===== REVEAL ANSWER — điền thẳng vào chỗ trống (blank-line) ===== */
+function revealBlankInline(btn){ toggleBlankAnswer(btn, '.blank-line[data-answer]'); }
+
+/* ===== REVEAL ANSWER ===== */
+function revealOne(btn){
+  var item = btn.closest('.practice-item');
+  var box = item ? item.querySelector('.answer-box') : btn.nextElementSibling;
+  if(!box) return;
+  box.classList.toggle('show');
+  btn.textContent = box.classList.contains('show') ? '🙈' : '👁️';
+  fitSlide();
+}
+function toggleSumTable(btn){
+  var card = btn.closest('.slide-card');
+  var cells = card.querySelectorAll('.sumtable .ans-cell');
+  var rows = card.querySelectorAll('.sumtable .sum-explain-row');
+  var hiding = !cells[0].classList.contains('hidden-ans');
+  cells.forEach(function(c){ c.classList.toggle('hidden-ans', hiding); });
+  rows.forEach(function(r){ r.classList.toggle('show', !hiding); });
+  btn.textContent = hiding ? '👁️' : '🙈';
+  fitSlide();
+}
+function nextTipStep(btn){
+  var box = btn.closest('.tip-box');
+  var hidden = box.querySelectorAll('.tip-step:not(.show)');
+  if(hidden.length){ hidden[0].classList.add('show'); }
+  else { box.querySelectorAll('.tip-step').forEach(function(st){ st.classList.remove('show'); }); }
+  var left = box.querySelectorAll('.tip-step:not(.show)').length;
+  btn.textContent = left ? '👁️ Hiện bước tiếp' : '🙈 Ẩn lại';
+  fitSlide();
+}
+
+
+  /* Khai báo ngôn ngữ cho chữ Hán: giúp trình duyệt chọn đúng font Trung Quốc giản thể (nhất là trên điện thoại) */
+  document.querySelectorAll('.zh').forEach(function(el){ el.setAttribute('lang','zh-CN'); });
+</script>
+</body>
+</html>
