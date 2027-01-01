@@ -802,13 +802,6 @@
   .lb-row{display:flex;align-items:center;gap:.8rem;padding:.55rem .7rem;border-top:1px solid #e3eef1;font-size:1.05rem}
   .lb-row b{width:2.2rem;text-align:center} .lb-row span{flex:1} .lb-row em{font-style:normal;font-weight:800;color:#0e7490}
   .lb-row.me{background:#fef3c7;border-radius:10px}
-  .pad{position:fixed;inset:0;z-index:10000;background:#e8eef1;display:flex;flex-direction:column}
-  .pad-bar{display:flex;flex-wrap:wrap;gap:.4rem;padding:.5rem;background:#fff;justify-content:center}
-  .pad-pages{flex:1;overflow:auto;padding:.6rem;text-align:center}
-  .pad-page{position:relative;max-width:900px;margin:0 auto .8rem;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-  .pad-page canvas{display:block;width:100%;background:#fff}
-  .pad-page canvas.pad-ink{position:absolute;inset:0;height:100%;background:transparent;touch-action:none;cursor:crosshair}
-  .pad.scrolling .pad-ink{touch-action:auto;pointer-events:none}
   #st-course h2{font-size:1.35rem}
   #st-course .cs-view{display:flex;gap:.6rem;margin:.9rem 0}
   #st-course .cs-view .btn{flex:1;font-size:1.08rem;padding:.8rem}
@@ -5546,85 +5539,33 @@ function pracList(){
 async function loadBoard(sel){
   const box = $(sel); box.innerHTML = '<div class="card muted">Đang tải…</div>';
   try{
-    const { data, error } = await YY.sb.rpc('leaderboard');
+    const { data, error } = await YY.sb.rpc('leaderboard_tests');
     if(error) throw error;
     let rows = data || [];
     if(sel === '#st-board' && new URLSearchParams(location.search).has('xemthu')) rows = rows.filter(r => (state.myClasses || []).some(c => c.course === r.course));
     const medal = ['🥇','🥈','🥉'];
-    box.innerHTML = '<p class="muted">Xếp theo số ngày có luyện tập trong 30 ngày gần nhất.</p>' + ([...new Set(rows.map(r => r.course))].map(c => {
+    box.innerHTML = '<p class="muted">Xếp theo tổng điểm bài kiểm tra (mỗi bài lấy lần làm cao nhất, tối đa 100 điểm).</p>' + ([...new Set(rows.map(r => r.course))].map(c => {
       let rank = 0, last = null;
       return `<div class="card" style="margin-bottom:.9rem"><h2>${esc(c)}</h2>` + rows.filter(r => r.course === c).map((r, i) => {
-        if(r.days !== last){ rank = i + 1; last = r.days; }
-        return `<div class="lb-row${r.is_me ? ' me' : ''}"><b>${r.days && medal[rank - 1] || rank}</b><span>${esc(r.full_name)}${r.is_me ? ' (em)' : ''}</span><em>${r.days} ngày</em></div>`;
+        const key = r.points + '|' + r.avg_percent;
+        if(key !== last){ rank = i + 1; last = key; }
+        return `<div class="lb-row${r.is_me ? ' me' : ''}"><b>${medal[rank - 1] || rank}</b><span>${esc(r.full_name)}${r.is_me ? ' (em)' : ''}</span><em>${+r.points} điểm · ${r.tests} bài · TB ${+r.avg_percent}%</em></div>`;
       }).join('') + '</div>';
-    }).join('') || '<div class="card muted">Chưa có dữ liệu.</div>');
+    }).join('') || '<div class="card muted">Chưa có bài kiểm tra nào được chấm.</div>');
   }catch(e){
     console.warn('Xếp hạng:', e);
-    box.innerHTML = '<div class="card muted">Bảng xếp hạng chưa sẵn sàng.</div>';
+    box.innerHTML = '<div class="card muted">Bảng xếp hạng chưa sẵn sàng (cần chạy xep-hang-kiem-tra.sql trên Supabase).</div>';
   }
 }
 
-/* ===== viết thẳng lên PDF ngay trên web ===== */
-const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
-let pdfLib = null;
-function loadPdfLib(){
-  return pdfLib || (pdfLib = new Promise((ok, fail) => {
-    const t = document.createElement('script'); t.src = PDFJS + 'build/pdf.min.js';
-    t.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'build/pdf.worker.min.js'; ok(window.pdfjsLib); };
-    t.onerror = () => { pdfLib = null; t.remove(); fail(new Error('Không tải được trình đọc PDF')); };
-    document.head.appendChild(t);
-  }));
-}
+/* ===== PDF (phiếu luyện viết): bấm là tải về máy, không viết trên web ===== */
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('#view-student a[href]');
   if(!a || !/\.pdf($|[?#])/i.test(a.getAttribute('href'))) return;
-  e.preventDefault(); openPdfPad(a.href);
+  const u = new URL(a.href);
+  if(u.origin === location.origin) a.setAttribute('download', '');
+  else if(u.pathname.includes('/storage/v1/object/')){ u.searchParams.set('download', ''); a.href = u.href; }
 });
-async function openPdfPad(url){
-  const el = document.createElement('div'); el.className = 'pad';
-  el.innerHTML = '<div class="pad-bar"><button class="btn pri" data-a="pen">✏️ Viết</button><button class="btn" data-a="scroll">✋ Cuộn</button><button class="btn" data-a="undo">↩ Xóa nét vừa viết</button>'
-    + '<a class="btn" target="_blank" rel="noopener">⬇ Tải PDF</a><button class="btn" data-a="done">✓ Luyện xong</button><button class="btn" data-a="close">✕ Đóng</button></div><div class="pad-pages"><p>Đang mở file…</p></div>';
-  el.querySelector('a').href = url;
-  document.body.appendChild(el); document.body.style.overflow = 'hidden';
-  const pages = el.querySelector('.pad-pages'), history = []; let drawn = false;
-  const close = () => { el.remove(); document.body.style.overflow = ''; };
-  const mode = m => { el.classList.toggle('scrolling', m === 'scroll'); el.querySelectorAll('[data-a="pen"],[data-a="scroll"]').forEach(b => b.classList.toggle('pri', b.dataset.a === m)); };
-  el.querySelector('.pad-bar').addEventListener('click', async e => {
-    const a = e.target.dataset.a;
-    if(a === 'pen' || a === 'scroll') mode(a);
-    if(a === 'undo'){ const h = history.pop(); if(h) h[0].getContext('2d').putImageData(h[1], 0, 0); }
-    if(a === 'close' && (!drawn || confirm('Đóng lại? Nét viết sẽ không được lưu.'))) close();
-    if(a === 'done'){
-      if(!drawn){ alert('Em viết vài nét rồi hãy bấm Luyện xong nhé.'); return; }
-      try{ await YY.logPractice({kind:'practice', title:'Luyện viết PDF'}); close(); alert('Giỏi lắm! Em đã luyện xong hôm nay.'); }
-      catch(err){ alert('Chưa ghi được: ' + err.message); }
-    }
-  });
-  try{
-    const lib = await loadPdfLib();
-    const doc = await lib.getDocument({url, cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, isEvalSupported: false}).promise;
-    pages.innerHTML = '';
-    for(let n = 1; n <= doc.numPages && el.isConnected; n++){
-      const page = await doc.getPage(n), base = page.getViewport({scale:1});
-      const vp = page.getViewport({scale: Math.min(1400, Math.max(900, pages.clientWidth * (window.devicePixelRatio || 1))) / base.width});
-      const wrap = document.createElement('div'), bg = document.createElement('canvas'), ink = document.createElement('canvas');
-      wrap.className = 'pad-page'; bg.width = ink.width = vp.width; bg.height = ink.height = vp.height; ink.className = 'pad-ink';
-      wrap.append(bg, ink); pages.appendChild(wrap);
-      await page.render({canvasContext: bg.getContext('2d'), viewport: vp}).promise;
-      const g = ink.getContext('2d'); let on = null;
-      const at = e => { const r = ink.getBoundingClientRect(); return [(e.clientX - r.left) * ink.width / r.width, (e.clientY - r.top) * ink.height / r.height]; };
-      ink.addEventListener('pointerdown', e => {
-        if(on !== null || e.button > 0) return;
-        on = e.pointerId; drawn = true; ink.setPointerCapture(on);
-        history.push([ink, g.getImageData(0, 0, ink.width, ink.height)]); if(history.length > 15) history.shift();
-        g.lineCap = g.lineJoin = 'round'; g.lineWidth = ink.width / 220; g.strokeStyle = '#1d4ed8';
-        const [x, y] = at(e); g.beginPath(); g.moveTo(x, y); g.lineTo(x + .1, y); g.stroke();
-      });
-      ink.addEventListener('pointermove', e => { if(e.pointerId !== on) return; const [x, y] = at(e); g.lineTo(x, y); g.stroke(); });
-      ['pointerup','pointercancel'].forEach(k => ink.addEventListener(k, e => { if(e.pointerId === on) on = null; }));
-    }
-  }catch(e){ pages.innerHTML = '<p>Không mở được file ở đây. Em bấm “Tải PDF” nhé.</p>'; console.warn(e); }
-}
 
 function renderPractice(){
   const sd = calcDayStreak(state.practice);
