@@ -792,6 +792,26 @@
 <body>
 <div class="water" aria-hidden="true"><canvas id="water-cv"></canvas></div>
 
+<style>
+  #st-course h2{font-size:1.35rem}
+  #st-course .cs-view{display:flex;gap:.6rem;margin:.9rem 0}
+  #st-course .cs-view .btn{flex:1;font-size:1.08rem;padding:.8rem}
+  #st-course .cs-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.55rem;width:100%}
+  #st-course .cs-stg{display:block;margin:.4rem 0 .9rem}
+  #st-course .cs-stl{font-size:.95rem;font-weight:800;margin-bottom:.4rem}
+  #st-course .cs-les{display:flex;align-items:center;gap:.65rem;text-align:left;padding:.7rem .8rem;border:2px solid #d5e6ea;border-radius:14px;background:#fff;color:#1d3642;cursor:pointer;font:inherit}
+  #st-course .cs-les b{flex:none;width:2.2rem;height:2.2rem;border-radius:10px;background:#e3f4f5;color:#0e7490;display:grid;place-items:center}
+  #st-course .cs-les span{flex:1;font-size:1.08rem;font-weight:600;line-height:1.4}
+  #st-course .cs-les em{flex:none;font-style:normal;font-size:.72rem;font-weight:800;color:#b45309;background:#fef3c7;border-radius:999px;padding:.15rem .5rem}
+  #st-course .cs-les.on{border-color:#0e7490;background:#e8f7f8}
+  #st-course .cs-it{padding:.85rem 1rem;font-size:1.05rem}
+  #st-course .cs-sl{font-size:1rem;font-weight:800}
+  #st-course .kd-box{margin-bottom:.9rem}
+  #st-course .kd-box .cs-it{display:flex;align-items:center;gap:.7rem;margin-top:.55rem;border:1px solid #d5e6ea;border-radius:12px}
+  #st-course .kd-box .cs-t{flex:1}
+  #st-course .kd-none{margin-top:.6rem}
+</style>
+
 <!-- ===================== ĐĂNG NHẬP ===================== -->
 <section id="view-login" class="hidden">
   <div class="login-box">
@@ -1142,6 +1162,8 @@
         <option value="homework">📚 Bài tập về nhà (giao nhanh)</option></select></div>
     </div>
     <div class="row" style="margin-top:.6rem">
+      <div><label>Dạng bài (chọn để tự đặt tên)</label><select id="cr-f-kind"><option value="">— Chọn —</option>
+        <option>Bài giảng</option><option>Từ vựng</option><option>Ngữ pháp</option><option>Luyện viết</option><option>Luyện nghe</option><option>Luyện đọc</option><option>Đề ôn tập</option><option>Đề kiểm tra</option><option>Bài tập về nhà</option></select></div>
       <div><label>Tên hiển thị</label><input id="cr-f-title" placeholder="Từ vựng &amp; bài khóa" required></div>
       <div><label>Đường dẫn (file hoặc link)</label><input id="cr-f-url" placeholder="hsk1/bai7.html hoặc https://…" required></div>
     </div>
@@ -6087,7 +6109,17 @@ function renderTasks(rows){
 }
 /* ===== KHÓA HỌC của em: bài đã dạy → bài giảng / luyện tập / kiểm tra / bài tập về nhà ===== */
 const stCs = { course: null, sel: {} };
-function stCsPick(n){ stCs.sel[stCs.course] = n; renderStCourse(); }
+function stCsPick(n){ stCs.sel[stCs.course] = n; renderStCourse(); document.querySelector('#st-course .cs-det')?.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+function stCsView(v){ stCs.view = v; renderStCourse(); }
+/* Kho đề: tài liệu loại Luyện tập của các bài đã học, chia theo đuôi file */
+function stKhoDe(mats, N, tests, itRow){
+  const list = mats.filter(m => m.type === 'practice' && (+m.lesson || 0) <= N).sort((a, b) => (+a.lesson || 0) - (+b.lesson || 0));
+  const isPdf = m => /\.pdf($|[?#])/i.test(m.url || '');
+  const item = (m, btn) => `<div class="cs-it"><span class="cs-ic">${isPdf(m) ? '📄' : '✏️'}</span><div class="cs-t">${+m.lesson && !/Bài\s*\d/i.test(m.title) ? 'Bài ' + String(+m.lesson).padStart(2, '0') + ' · ' : ''}${esc(m.title)}</div><a class="btn pri" href="${esc(m.url)}"${isPdf(m) ? ' target="_blank" rel="noopener"' : ''}>${btn}</a></div>`;
+  const box = (title, sub, arr, btn, extra = '') => `<div class="card kd-box"><h2>${title}</h2><div class="muted">${sub}</div>${(extra + arr.map(m => item(m, btn)).join('')) || '<div class="muted kd-none">Chưa có đề nào.</div>'}</div>`;
+  return box('✏️ Làm trực tiếp', 'Bấm vào là làm ngay trên máy', list.filter(m => !isPdf(m)), 'Làm ngay', tests.map(itRow).join(''))
+       + box('📄 File PDF', 'Mở ra để xem, tải hoặc in', list.filter(isPdf), 'Mở PDF');
+}
 function renderStCourse(){
   const box = $('#st-course'); if(!box) return;
   const cls = (state.myClasses || []).filter(c => c.course), cur = {};
@@ -6124,12 +6156,16 @@ function renderStCourse(){
     + `<div class="cs-sub"><span>📍 Bài ${N}${path ? '/' + path.total : ''}</span>${done.length ? `<span>📝 ${done.length} bài kiểm tra · TB ${avg}%</span>` : ''}${need ? `<span style="color:var(--yellow)">● ${need} bài cần làm</span>` : ''}</div></div>`;
   if(!N){ box.innerHTML = h + '<div class="card muted" style="margin-top:.8rem">Khóa chưa bắt đầu.</div>'; return; }
 
+  h += `<div class="cs-view">${[['les','📘 Bài học'],['kho','🗂️ Kho đề']].map(([v, t]) => `<button type="button" class="btn${(stCs.view || 'les') === v ? ' pri' : ''}" onclick="stCsView('${v}')">${t}</button>`).join('')}</div>`;
+  const head = h;
+
   // lựa chọn bài: mặc định là bài đang học
   let S = stCs.sel[c] !== undefined ? stCs.sel[c] : N;
   if(S > N || (S === 0 && !cntOf(0))) S = N;
 
   // 1) lộ trình: mỗi chặng một hàng, mỗi bài một ô số
-  const pill = (n) => `<button type="button" class="cs-pill${n === N ? ' now' : ''}${n === S ? ' on' : ''}${cntOf(n) ? '' : ' empty'}" onclick="stCsPick(${n})" title="Bài ${n}${nameOf(n) ? ' · ' + esc(nameOf(n)) : ''}">${n || '⋯'}${needOf(n) ? '<i class="cs-dot"></i>' : ''}</button>`;
+  const pill = (n) => `<button type="button" class="cs-les${n === N ? ' now' : ''}${n === S ? ' on' : ''}" onclick="stCsPick(${n})"><b>${n || '⋯'}</b><span class="zh">${esc(n ? nameOf(n) || 'Bài ' + n : 'Ôn tập chung')}</span>${n === N ? '<em>đang học</em>' : ''}</button>`;
+  const oldPill = (n) => `<button type="button" title="Bài ${n}${nameOf(n) ? ' · ' + esc(nameOf(n)) : ''}">${n || '⋯'}${needOf(n) ? '<i class="cs-dot"></i>' : ''}</button>`;
   const stages = path ? path.stages : [[1, N]];
   let rows = '';
   stages.forEach(([a, z], i) => {
@@ -6150,14 +6186,17 @@ function renderStCourse(){
     else if(r.status === 'needs_redo' && r.attempt < r.max_attempts) btn = `<button class="btn pri" onclick="openQuiz('${r.assignment_id}','${esc(r.content_url)}')">Làm lại</button>`;
     return `<div class="cs-it"><span class="cs-ic">${r.kind === 'test' ? '📝' : '📚'}</span><div class="cs-t">${esc(r.title)}</div>${r.percent != null ? `<b>${r.percent}%</b>` : ''}${chip(r.status)}${btn}</div>`;
   };
+  if(stCs.view === 'kho'){ box.innerHTML = head + stKhoDe(mats, N, Object.values(B).flatMap(x => x.tests), itRow); return; }
   const b = get(S);
   const sec = (label, arr, fn) => arr.length ? `<div class="cs-sec"><div class="cs-sl">${label}</div>${arr.map(fn).join('')}</div>` : '';
-  const body = sec('📖 Bài giảng', b.lec, itLec) + sec('🧩 Luyện tập', b.prac, itPrac) + sec('📝 Bài kiểm tra', b.tests, itRow) + sec('📚 Bài tập về nhà', b.hw, itRow)
+  const body = sec('📖 Bài giảng', b.lec, itLec) + sec('🧩 Luyện tập', b.prac, itPrac) + sec('📚 Bài tập về nhà', b.hw, itRow)
     || '<div class="muted" style="padding:.6rem 0">Chưa có tài liệu.</div>';
   h += `<div class="card cs-det"><div class="cs-dh"><span class="cs-n${S === N ? ' now' : ''}">${S || '⋯'}</span>`
     + `<div class="cs-dt"><div class="cs-nm zh">${S ? esc(nameOf(S)) : 'Ôn tập chung'}</div></div></div>${body}</div>`;
   box.innerHTML = h;
 }
+var OPEN_ST = window.OPEN_ST || ['todo', 'overdue', 'needs_redo'];
+if(!window.isLockedRow) window.isLockedRow = r => !!(r.open_at && new Date(r.open_at) > new Date());
 function setTaskFilter(k){ state.taskFilter = k; renderTasks(state.myRows); }
 function renderTodo(rows){
   const order = {overdue: 0, needs_redo: 1, todo: 2};
@@ -7346,6 +7385,18 @@ function openCourse(code){
 }
 document.querySelectorAll('.nav-i[data-course]').forEach(n => n.addEventListener('click', () => openCourse(n.dataset.course)));
 
+/* --- tự đặt tên: HSK1 · Bài 07 · Luyện viết --- */
+function crAutoTitle(){
+  const kind = $('#cr-f-kind').value; if(!kind) return;
+  const n = +$('#cr-f-lesson').value || 0, eid = $('#cr-f-id').value;
+  const base = state.course + ' · ' + (n ? 'Bài ' + String(n).padStart(2, '0') : 'Ôn tập chung') + ' · ' + kind;
+  const used = new Set(matsOf().filter(x => x.id !== eid).map(x => x.title));
+  let t = base; for(let i = 2; used.has(t); i++) t = base + ' ' + i;
+  $('#cr-f-title').value = t;
+}
+$('#cr-f-kind').addEventListener('change', crAutoTitle);
+$('#cr-f-lesson').addEventListener('change', crAutoTitle);
+
 /* --- hộp thoại thêm / sửa --- */
 function crOpenForm(id, pre){
   const m = id ? matsOf().find(x => x.id === id) : null;
@@ -7355,6 +7406,7 @@ function crOpenForm(id, pre){
   $('#cr-f-lesson').value = String(m ? m.lesson : (pre && pre.lesson != null ? pre.lesson : (sel || 0)));
   $('#cr-f-type').value = m ? m.type : ((pre && pre.type) || 'lecture');
   $('#cr-f-title').value = m ? m.title : '';
+  $('#cr-f-kind').value = '';
   $('#cr-f-url').value = m ? m.url : '';
   $('#cr-m-sub').textContent = m ? 'Lưu thay đổi' : 'Thêm vào bài';
   $('#cr-keep-w').classList.toggle('hidden', !!m);
@@ -7403,7 +7455,7 @@ $('#cr-form').addEventListener('submit', async (ev) => {
   }
   crUI.sel[state.course] = lesson; crUI.scroll = true;
   if(!eid && $('#cr-f-keep').checked){
-    $('#cr-f-title').value = ''; $('#cr-f-url').value = ''; $('#cr-f-title').focus();
+    $('#cr-f-title').value = ''; $('#cr-f-url').value = ''; crAutoTitle(); $('#cr-f-title').focus();
     crToast('Đã thêm vào Bài ' + (lesson || '—') + ' — nhập tiếp');
     renderCourse();
   }else{
@@ -7439,7 +7491,7 @@ function matAct(id){
   if(t.act === 'open'){ window.open(m.url, '_blank'); return; }
   go('assign'); asSub('new');                     // Giao: điền sẵn form giao bài
   $('#as-kind').value = t.kind;
-  $('#as-title').value = `${m.course} · ${m.lesson ? 'Bài ' + m.lesson + ' · ' : ''}${m.title}`;
+  $('#as-title').value = m.title.startsWith(m.course + ' · ') ? m.title : `${m.course} · ${m.lesson ? 'Bài ' + m.lesson + ' · ' : ''}${m.title}`;
   $('#as-lesson').value = m.lesson ? 'Bài ' + m.lesson : '';
   $('#as-url').value = m.url;
   $('#as-msg').style.color = 'var(--muted)'; $('#as-msg').textContent = 'Đã điền sẵn. Chọn lớp/học sinh và hạn nộp.';
