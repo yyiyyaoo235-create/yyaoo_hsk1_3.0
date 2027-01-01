@@ -807,6 +807,26 @@ html .lb-table tbody tr:nth-child(even):not(.me){background:#fdf6f8}
 h1,h2,h3{text-shadow:0 0 6px #fff,0 0 12px #fff}
 .lb-table th,#view-login h1,#view-login h2,#view-login h3{text-shadow:none}
 @media (max-width:800px){:has(>.side){align-content:start}}
+/* làm dịu nền, tăng độ rõ chữ */
+body:has(#view-login.hidden)::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(255,250,250,.82);pointer-events:none}
+:root{--muted:#6b5564}
+.muted{color:#5f4a59}
+.card,.stat,#st-practice .pl-row{background:rgba(255,253,252,.96)}
+.side{background:rgba(255,250,251,.95)!important}
+#st-board>p.muted,#tc-board>p.muted{background:rgba(255,253,252,.95);border-radius:8px;padding:.5rem .8rem}
+.lb-box{max-width:680px;margin:0 auto;background:#fffdfc;border:1px solid #efd3dc;border-radius:16px;padding:1rem}
+.lb-tabs{display:flex;gap:.5rem;margin-bottom:.8rem}
+.lb-tabs button{border:1px solid #e8c6d2;background:#fff;color:#6d3450;border-radius:99px;padding:.4rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+.lb-tabs button.on{background:#a94f6c;border-color:#a94f6c;color:#fff}
+.lb-box details{margin-top:.7rem;font-size:.9rem;color:#5f4a59}
+.lb-box summary{cursor:pointer}
+.lb-box details p{margin:.4rem 0 0;line-height:1.7}
+html .lb-box .lb-table th,html .lb-box .lb-table td{border-width:0 0 1px}
+html .lb-box .lb-table th{background:none;border-bottom-width:2px}
+html .lb-box .lb-table tbody tr:nth-child(even):not(.me){background:none}
+.kv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.6rem;margin-top:.8rem}
+.kv-grid a{text-align:center;text-decoration:none}
+.cs-view{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -5573,15 +5593,26 @@ async function loadBoard(sel){
     if(sel === '#st-board' && new URLSearchParams(location.search).has('xemthu')) rows = rows.filter(r => (state.myClasses || []).some(c => c.course === r.course));
     const medal = ['🥇','🥈','🥉'];
     const num = v => v == null ? '—' : (+v).toLocaleString('vi-VN');
-    box.innerHTML = '<p class="muted"><b>Điểm xếp hạng</b> = tổng điểm cao nhất của từng bài ÷ số bài phải làm. Bài quá hạn chưa làm tính 0 điểm; bài còn hạn hoặc chờ chấm chưa tính.</p>' + ([...new Set(rows.map(r => r.course))].map(c => {
+    const courses = [...new Set(rows.map(r => r.course))];
+    const draw = c => {
+      box.dataset.course = c;
+      const list = rows.filter(r => r.course === c);
       let rank = 0, last = null;
-      const body = rows.filter(r => r.course === c).map((r, i) => {
-        const has = r.score != null, key = [r.score, r.avg_done, r.done].join('|');
+      const body = list.filter(r => r.score != null).map((r, i) => {
+        const key = [r.score, r.avg_done, r.done].join('|');
         if(key !== last){ rank = i + 1; last = key; }
-        return `<tr class="${r.is_me ? 'me' : ''}${has && rank <= 3 ? ' top' + rank : ''}"><td class="lb-rk">${has ? medal[rank - 1] || rank : '—'}</td><td class="lb-name">${esc(r.full_name)}${r.is_me ? ' (em)' : ''}</td><td>${r.done}/${r.due}</td><td>${num(r.avg_done)}</td><td class="lb-score">${num(r.score)}</td></tr>`;
+        return `<tr class="${r.is_me ? 'me' : ''}"><td class="lb-rk">${medal[rank - 1] || rank}</td><td class="lb-name">${esc(r.full_name)}${r.is_me ? ' (em)' : ''}</td><td>${r.done}/${r.due}</td><td class="lb-score">${num(r.score)}</td></tr>`;
       }).join('');
-      return `<div class="card lb-card"><h2>${esc(c)}</h2><div class="lb-wrap"><table class="lb-table"><thead><tr><th>Hạng</th><th class="lb-name">Học sinh</th><th>Đã làm</th><th>TB bài đã làm</th><th>Điểm xếp hạng</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
-    }).join('') || '<div class="card muted">Chưa có học sinh hoặc bài kiểm tra nào.</div>');
+      const none = list.filter(r => r.score == null);
+      box.innerHTML = `<div class="lb-box">
+        ${courses.length > 1 ? `<div class="lb-tabs">${courses.map((x, i) => `<button type="button" data-i="${i}" class="${x === c ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>` : `<h2>${esc(c)}</h2>`}
+        ${body ? `<table class="lb-table"><thead><tr><th>Hạng</th><th class="lb-name">Học sinh</th><th>Đã làm</th><th>Điểm</th></tr></thead><tbody>${body}</tbody></table>` : '<p class="muted">Khóa này chưa có điểm bài kiểm tra.</p>'}
+        ${none.length ? `<details><summary>Chưa có điểm (${none.length})</summary><p>${none.map(r => esc(r.full_name)).join(' · ')}</p></details>` : ''}
+        <details><summary>Cách tính điểm</summary><p>Tính mọi bài cô giao và bài tự làm: tổng điểm cao nhất của từng bài ÷ số bài phải làm. Bài quá hạn chưa làm tính 0 điểm; bài còn hạn hoặc chờ chấm chưa tính.</p></details></div>`;
+      box.querySelectorAll('.lb-tabs button').forEach(t => t.onclick = () => draw(courses[+t.dataset.i]));
+    };
+    if(courses.length) draw(courses.includes(box.dataset.course) ? box.dataset.course : courses[0]);
+    else box.innerHTML = '<div class="card muted">Chưa có học sinh hoặc bài kiểm tra nào.</div>';
   }catch(e){
     console.warn('Xếp hạng:', e);
     box.innerHTML = '<div class="card muted">Bảng xếp hạng chưa sẵn sàng (cần chạy xep-hang-kiem-tra.sql trên Supabase).</div>';
@@ -6261,14 +6292,35 @@ function renderTasks(rows){
 const stCs = { course: null, sel: {} };
 function stCsPick(n){ stCs.sel[stCs.course] = n; renderStCourse(); document.querySelector('#st-course .cs-det')?.scrollIntoView({behavior:'smooth', block:'nearest'}); }
 function stCsView(v){ stCs.view = v; renderStCourse(); }
-/* Kho đề: tài liệu loại Luyện tập của các bài đã học, chia theo đuôi file */
-function stKhoDe(mats, N, tests, itRow){
-  const list = mats.filter(m => m.type === 'practice' && (+m.lesson || 0) <= N).sort((a, b) => (+a.lesson || 0) - (+b.lesson || 0));
-  const isPdf = m => /\.pdf($|[?#])/i.test(m.url || '');
-  const item = (m, btn) => `<div class="cs-it"><span class="cs-ic">${isPdf(m) ? '📄' : '✏️'}</span><div class="cs-t">${+m.lesson && !/Bài\s*\d/i.test(shortTitle(m.title)) ? 'Bài ' + String(+m.lesson).padStart(2, '0') + ' · ' : ''}${esc(shortTitle(m.title))}</div><a class="btn pri" href="${esc(m.url)}"${isPdf(m) ? ' target="_blank" rel="noopener"' : ''}>${btn}</a></div>`;
-  const box = (title, sub, arr, btn, extra = '') => `<div class="card kd-box"><h2>${title}</h2><div class="muted">${sub}</div>${(extra + arr.map(m => item(m, btn)).join('')) || '<div class="muted kd-none">Chưa có đề nào.</div>'}</div>`;
-  return box('✏️ Làm trực tiếp', 'Bấm vào là làm ngay trên máy', list.filter(m => !isPdf(m)), 'Làm ngay', tests.map(itRow).join(''))
-       + box('📄 File PDF', 'Mở ra để xem, tải hoặc in', list.filter(isPdf), 'Mở PDF');
+/* Kho chung: hiện sẵn mọi bài, không khóa theo tiến độ */
+const isPdfMat = m => /\.pdf($|[?#])/i.test(m.url || '');
+const isWriteMat = m => /luyện\s*viết|tập viết|字帖/i.test(m.title || '') || (m.type === 'practice' && isPdfMat(m) && !/đề|kiểm tra|ôn tập/i.test(m.title || ''));
+const byLesson = (a, b) => (+a.lesson || 0) - (+b.lesson || 0);
+const kdBox = (title, sub, html) => `<div class="card kd-box"><h2>${title}</h2><div class="muted">${sub}</div>${html || '<div class="muted kd-none">Chưa có tài liệu.</div>'}</div>`;
+const kdItem = m => { const n = +m.lesson, t = shortTitle(m.title);
+  return `<div class="cs-it"><span class="cs-ic">${isPdfMat(m) ? '📄' : '✏️'}</span><div class="cs-t">${n && !/Bài\s*\d/i.test(t) ? 'Bài ' + String(n).padStart(2, '0') + ' · ' : ''}${esc(t)}</div><a class="btn pri" href="${esc(m.url)}"${isPdfMat(m) ? '' : ` onclick="stSelf(event,'${m.id}')"`}>${isPdfMat(m) ? 'Tải PDF' : 'Làm ngay'}</a></div>`; };
+/* Bài tự làm trong kho: tạo lượt làm của riêng học sinh để ghi điểm */
+const isSelfRow = r => /^Tự luyện · /.test(r.title || '');
+async function stSelf(e, id){
+  e.preventDefault();
+  const m = (state.stMats || []).find(x => String(x.id) === id); if(!m) return;
+  if(state.me && state.me.id === 'xemthu'){ location.href = m.url; return; }
+  const {data, error} = await YY.sb.rpc('start_self_test', {p_material: id});
+  if(error || !data){ console.warn(error); alert('Chưa ghi được điểm cho bài này, em báo cô nhé.'); return; }
+  openQuiz(data, m.url);
+}
+function stKhoDe(mats, tests, itRow){
+  const given = new Set((state.myRows || []).filter(r => !isSelfRow(r)).map(r => r.content_url));
+  const de = mats.filter(m => m.type === 'test' && !given.has(m.url)).sort(byLesson);
+  const lt = mats.filter(m => m.type === 'practice' && !isWriteMat(m)).sort(byLesson);
+  return (tests.length ? kdBox('📌 Bài cô giao', 'Có hạn nộp', tests.map(itRow).join('')) : '')
+       + kdBox('📝 Đề kiểm tra', 'Tự làm cũng được tính điểm xếp hạng', de.map(kdItem).join(''))
+       + kdBox('🧩 Luyện tập', 'Làm trên máy hoặc tải đề về', lt.map(kdItem).join(''));
+}
+function stKhoViet(mats){
+  const list = mats.filter(isWriteMat).sort(byLesson);
+  return kdBox('✍️ Kho luyện viết', 'Bấm vào bài để tải về rồi luyện viết', list.length && `<div class="kv-grid">${list.map(m =>
+    `<a class="btn" href="${esc(m.url)}" title="${esc(m.title)}">${+m.lesson ? 'Bài ' + String(+m.lesson).padStart(2, '0') : esc(shortTitle(m.title))}</a>`).join('')}</div>`);
 }
 function renderStCourse(){
   const box = $('#st-course'); if(!box) return;
@@ -6296,7 +6348,7 @@ function renderStCourse(){
   });
   const get = (n) => B[n] || {lec: [], prac: [], tests: [], hw: []};
   const cntOf = (n) => { const b = get(n); return b.lec.length + b.prac.length + b.tests.length + b.hw.length; };
-  const needOf = (n) => { const b = get(n); return b.tests.concat(b.hw).some(r => OPEN_ST.includes(r.status) && !isLockedRow(r)); };
+  const needOf = (n) => { const b = get(n); return b.hw.some(r => OPEN_ST.includes(r.status) && !isLockedRow(r)); };
   const done = Object.values(B).flatMap(b => b.tests).filter(r => r.percent != null);
   const avg = done.length ? Math.round(done.reduce((t, r) => t + +r.percent, 0) / done.length) : null;
   const need = (state.myRows || []).filter(r => OPEN_ST.includes(r.status) && !isLockedRow(r) && Object.values(B).some(b => b.tests.includes(r) || b.hw.includes(r))).length;
@@ -6304,9 +6356,8 @@ function renderStCourse(){
   let h = `<div class="card"><div class="cs-top"><h2>${esc(c)}</h2>${chips}</div>`
     + (path ? `<div class="cs-bar"><i style="width:${Math.min(100, Math.round(N / path.total * 100))}%"></i></div>` : '')
     + `<div class="cs-sub"><span>📍 Bài ${N}${path ? '/' + path.total : ''}</span>${done.length ? `<span>📝 ${done.length} bài kiểm tra · TB ${avg}%</span>` : ''}${need ? `<span style="color:var(--yellow)">● ${need} bài cần làm</span>` : ''}</div></div>`;
-  if(!N){ box.innerHTML = h + '<div class="card muted" style="margin-top:.8rem">Khóa chưa bắt đầu.</div>'; return; }
 
-  h += `<div class="cs-view">${[['les','📘 Bài học'],['kho','🗂️ Kho đề']].map(([v, t]) => `<button type="button" class="btn${(stCs.view || 'les') === v ? ' pri' : ''}" onclick="stCsView('${v}')">${t}</button>`).join('')}</div>`;
+  h += `<div class="cs-view">${[['les','📘 Bài học'],['kho','🗂️ Kho đề'],['viet','✍️ Kho luyện viết']].map(([v, t]) => `<button type="button" class="btn${(stCs.view || 'les') === v ? ' pri' : ''}" onclick="stCsView('${v}')">${t}</button>`).join('')}</div>`;
   const head = h;
 
   // lựa chọn bài: mặc định là bài đang học
@@ -6336,10 +6387,12 @@ function renderStCourse(){
     else if(r.status === 'needs_redo' && r.attempt < r.max_attempts) btn = `<button class="btn pri" onclick="openQuiz('${r.assignment_id}','${esc(r.content_url)}')">Làm lại</button>`;
     return `<div class="cs-it"><span class="cs-ic">${r.kind === 'test' ? '📝' : '📚'}</span><div class="cs-t">${esc(r.title)}</div>${r.percent != null ? `<b>${r.percent}%</b>` : ''}${chip(r.status)}${btn}</div>`;
   };
-  if(stCs.view === 'kho'){ box.innerHTML = head + stKhoDe(mats, N, Object.values(B).flatMap(x => x.tests), itRow); return; }
+  if(stCs.view === 'kho'){ box.innerHTML = head + stKhoDe(mats, Object.values(B).flatMap(x => x.tests).filter(r => !isSelfRow(r)), itRow); return; }
+  if(stCs.view === 'viet'){ box.innerHTML = head + stKhoViet(mats); return; }
+  if(!N){ box.innerHTML = head + '<div class="card muted">Khóa chưa bắt đầu.</div>'; return; }
   const b = get(S);
   const sec = (label, arr, fn) => arr.length ? `<div class="cs-sec"><div class="cs-sl">${label}</div>${arr.map(fn).join('')}</div>` : '';
-  const body = sec('📖 Bài giảng', b.lec, itLec) + sec('🧩 Luyện tập', b.prac, itPrac) + sec('📚 Bài tập về nhà', b.hw, itRow)
+  const body = sec('📖 Bài giảng', b.lec, itLec) + sec('📚 Bài tập về nhà', b.hw, itRow)
     || '<div class="muted" style="padding:.6rem 0">Chưa có tài liệu.</div>';
   h += `<div class="card cs-det"><div class="cs-dh"><span class="cs-n${S === N ? ' now' : ''}">${S || '⋯'}</span>`
     + `<div class="cs-dt"><div class="cs-nm zh">${S ? esc(nameOf(S)) : 'Ôn tập chung'}</div></div></div>${body}</div>`;
