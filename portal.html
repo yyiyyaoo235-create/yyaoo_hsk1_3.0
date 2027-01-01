@@ -793,6 +793,12 @@
 <div class="water" aria-hidden="true"><canvas id="water-cv"></canvas></div>
 
 <style>
+  #st-practice.prac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr));gap:.5rem}
+  #st-practice .pl-course{grid-column:1/-1;font-weight:800;font-size:1.1rem;margin-top:.4rem}
+  #st-practice .pl-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;background:rgba(255,255,255,.95);border:1px solid #d5e6ea;border-radius:12px;padding:.5rem .7rem}
+  #st-practice .pl-row>b{flex:none;width:2.2rem;height:2.2rem;border-radius:10px;background:#e3f4f5;color:#0e7490;display:grid;place-items:center}
+  #st-practice .pl-row>span{flex:1 1 9rem;font-size:1.05rem;font-weight:600}
+  #st-practice .pl-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-left:auto}
   #st-course h2{font-size:1.35rem}
   #st-course .cs-view{display:flex;gap:.6rem;margin:.9rem 0}
   #st-course .cs-view .btn{flex:1;font-size:1.08rem;padding:.8rem}
@@ -5499,14 +5505,34 @@ function calcDayStreak(list){
   else if(diff === 2 && !used[mkey(last + 1)]){ used[mkey(last + 1)] = true; cur = run; }   // băng bù cho hôm qua
   return {cur, best, days: days.length, usedThis: !!used[mkey(today)], todayDone: diff <= 0};
 }
+/* tên gọn để học sinh nhìn (không đổi dữ liệu trong kho) */
+function shortTitle(t){
+  const x = String(t || '').normalize('NFC');
+  if(/luy[eệ]n[ _.-]*vi[eế]t/i.test(x)) return 'Luyện viết';
+  if(/(^|[ _])(on|ôn)[ _-]*(tap|tập)/i.test(x)) return 'Ôn tập';
+  return x.replace(/\.(html?|pdf)$/i, '').replace(/_+/g, ' ').trim();
+}
+/* mỗi bài một dòng, chỉ lớp em và các bài đã học tới */
+function pracList(){
+  const now = {}; myCourseLevels().forEach(o => now[o.course] = o.n);
+  const mats = (state.stMats || []).filter(m => m.type === 'practice'
+    && (!Object.keys(now).length || (m.course in now && (+m.lesson || 0) <= now[m.course])));
+  return [...new Set(mats.map(m => m.course))].sort().map(c => {
+    const names = new Map(((COURSES[c] || {}).lessons || []));
+    const nums = [...new Set(mats.filter(m => m.course === c).map(m => +m.lesson || 0))].sort((a, b) => b - a);
+    return `<div class="pl-course">${esc(c)}</div>` + nums.map(n => {
+      const btns = mats.filter(m => m.course === c && (+m.lesson || 0) === n)
+        .map(m => `<a class="btn pri" href="${esc(m.url)}">${esc(shortTitle(m.title))}</a>`).join('');
+      return `<div class="pl-row"><b>${n || '⋯'}</b><span class="zh">${esc(n ? names.get(n) || 'Bài ' + n : 'Ôn tập chung')}</span><div class="pl-btns">${btns}</div></div>`;
+    }).join('');
+  }).join('');
+}
 function renderPractice(){
   const sd = calcDayStreak(state.practice);
   const chipEl = $('#st-prac-n');
   chipEl.textContent = sd.todayDone ? '✓ Hôm nay đã luyện' : 'Hôm nay chưa luyện';
   chipEl.className = 'chip ' + (sd.todayDone ? 'c-green' : 'c-yellow');
-  $('#st-practice').innerHTML = PRACTICE.length
-    ? PRACTICE.map(p => `<div class="prac-card"><div style="flex:1"><span class="chip c-pink">${esc(p.level)}</span><div class="a-title">${esc(p.title)}</div></div><a class="btn pri" href="${esc(p.url)}">Luyện</a></div>`).join('')
-    : '<div class="muted">Chưa có bài luyện tập.</div>';
+  $('#st-practice').innerHTML = pracList() || '<div class="muted">Chưa có bài luyện tập.</div>';
   const cl = (state.myClasses || []).filter(c => c.course);
   const info = $('#st-prac-class');
   if(info) info.innerHTML = cl.map(c => `<span class="chip c-pink" style="margin:.1rem .3rem .1rem 0">👥 ${esc(c.name)} · ${esc(c.course)} · tới Bài ${c.current_lesson || 0}</span>`).join('');
@@ -6168,7 +6194,7 @@ function stCsView(v){ stCs.view = v; renderStCourse(); }
 function stKhoDe(mats, N, tests, itRow){
   const list = mats.filter(m => m.type === 'practice' && (+m.lesson || 0) <= N).sort((a, b) => (+a.lesson || 0) - (+b.lesson || 0));
   const isPdf = m => /\.pdf($|[?#])/i.test(m.url || '');
-  const item = (m, btn) => `<div class="cs-it"><span class="cs-ic">${isPdf(m) ? '📄' : '✏️'}</span><div class="cs-t">${+m.lesson && !/Bài\s*\d/i.test(m.title) ? 'Bài ' + String(+m.lesson).padStart(2, '0') + ' · ' : ''}${esc(m.title)}</div><a class="btn pri" href="${esc(m.url)}"${isPdf(m) ? ' target="_blank" rel="noopener"' : ''}>${btn}</a></div>`;
+  const item = (m, btn) => `<div class="cs-it"><span class="cs-ic">${isPdf(m) ? '📄' : '✏️'}</span><div class="cs-t">${+m.lesson && !/Bài\s*\d/i.test(shortTitle(m.title)) ? 'Bài ' + String(+m.lesson).padStart(2, '0') + ' · ' : ''}${esc(shortTitle(m.title))}</div><a class="btn pri" href="${esc(m.url)}"${isPdf(m) ? ' target="_blank" rel="noopener"' : ''}>${btn}</a></div>`;
   const box = (title, sub, arr, btn, extra = '') => `<div class="card kd-box"><h2>${title}</h2><div class="muted">${sub}</div>${(extra + arr.map(m => item(m, btn)).join('')) || '<div class="muted kd-none">Chưa có đề nào.</div>'}</div>`;
   return box('✏️ Làm trực tiếp', 'Bấm vào là làm ngay trên máy', list.filter(m => !isPdf(m)), 'Làm ngay', tests.map(itRow).join(''))
        + box('📄 File PDF', 'Mở ra để xem, tải hoặc in', list.filter(isPdf), 'Mở PDF');
@@ -6231,7 +6257,7 @@ function renderStCourse(){
 
   // 2) chi tiết đúng một bài đang chọn
   const itLec = (m) => `<div class="cs-it"><span class="cs-ic">📖</span><div class="cs-t">${esc(m.title)}</div><a class="btn pri" href="${esc(m.url)}" target="_blank" rel="noopener">Xem lại</a></div>`;
-  const itPrac = (m) => `<div class="cs-it"><span class="cs-ic">🧩</span><div class="cs-t">${esc(m.title)}</div><a class="btn" href="${esc(m.url)}">Luyện</a></div>`;
+  const itPrac = (m) => `<div class="cs-it"><span class="cs-ic">🧩</span><div class="cs-t">${esc(shortTitle(m.title))}</div><a class="btn" href="${esc(m.url)}">Luyện</a></div>`;
   const itRow = (r) => {
     let btn = '';
     if(isLockedRow(r)) btn = `<button class="btn" disabled>🔒 ${fmt(r.open_at)}</button>`;
