@@ -6192,6 +6192,7 @@ async function _reloadStudentCore(){
     YY.getMyStyle().catch(() => null), YY.listMyItems().catch(() => []), YY.listMaterials().catch(() => []), YY.listMyClasses().catch(() => []), archivedAssignIds()]);
   state.goals = await (YY.listMyGoals ? YY.listMyGoals().catch(() => []) : Promise.resolve([]));
   state.lessonDates = await (YY.listMyLessonDates ? YY.listMyLessonDates().catch(() => []) : Promise.resolve([]));
+  state.selfRows = rows1.filter(r => isSelfRow(r) && !arch.has(r.assignment_id));
   const rows = rows1.filter(r => !arch.has(r.assignment_id) && !(isSelfRow(r) && ['todo','overdue','needs_redo'].includes(r.status)));
   state.myClasses = myClasses;
   try{
@@ -6311,8 +6312,8 @@ const isPdfMat = m => /\.pdf($|[?#])/i.test(m.url || '');
 const isWriteMat = m => /luyện\s*viết|tập viết|字帖/i.test(m.title || '') || (m.type === 'practice' && isPdfMat(m) && !/đề|kiểm tra|ôn tập/i.test(m.title || ''));
 const byLesson = (a, b) => (+a.lesson || 0) - (+b.lesson || 0);
 const kdBox = (title, sub, html) => `<div class="card kd-box"><h2>${title}</h2><div class="muted">${sub}</div>${html || '<div class="muted kd-none">Chưa có tài liệu.</div>'}</div>`;
-const kdItem = m => { const n = +m.lesson, t = shortTitle(m.title);
-  return `<div class="cs-it"><span class="cs-ic">${isPdfMat(m) ? '📄' : '✏️'}</span><div class="cs-t">${n && !/Bài\s*\d/i.test(t) ? 'Bài ' + String(n).padStart(2, '0') + ' · ' : ''}${esc(t)}</div><a class="btn pri" href="${esc(m.url)}"${isPdfMat(m) ? '' : ` onclick="stSelf(event,'${m.id}')"`}>${isPdfMat(m) ? 'Tải PDF' : 'Làm ngay'}</a></div>`; };
+const kdItem = m => { const n = +m.lesson, t = shortTitle(m.title), old = (state.selfRows || []).find(r => r.content_url === m.url && r.percent != null);
+  return `<div class="cs-it"><span class="cs-ic">${isPdfMat(m) ? '📄' : '✏️'}</span><div class="cs-t">${n && !/Bài\s*\d/i.test(t) ? 'Bài ' + String(n).padStart(2, '0') + ' · ' : ''}${esc(t)}</div>${old ? `<b>${old.percent}%</b>` : ''}<a class="btn pri" href="${esc(m.url)}"${isPdfMat(m) ? '' : ` onclick="stSelf(event,'${m.id}')"`}>${isPdfMat(m) ? 'Tải PDF' : old ? 'Làm lại' : 'Làm ngay'}</a></div>`; };
 /* Bài tự làm trong kho: tạo lượt làm của riêng học sinh để ghi điểm */
 const isSelfRow = r => /^Tự luyện · /.test(r.title || '');
 async function stSelf(e, id){
