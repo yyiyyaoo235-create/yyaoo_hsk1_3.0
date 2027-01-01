@@ -799,9 +799,17 @@
   #st-practice .pl-row>b{flex:none;width:2.2rem;height:2.2rem;border-radius:10px;background:#e3f4f5;color:#0e7490;display:grid;place-items:center}
   #st-practice .pl-row>span{flex:1 1 9rem;font-size:1.05rem;font-weight:600}
   #st-practice .pl-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-left:auto}
-  .lb-row{display:flex;align-items:center;gap:.8rem;padding:.55rem .7rem;border-top:1px solid #e3eef1;font-size:1.05rem}
-  .lb-row b{width:2.2rem;text-align:center} .lb-row span{flex:1} .lb-row em{font-style:normal;font-weight:800;color:#0e7490}
-  .lb-row.me{background:#fef3c7;border-radius:10px}
+  .lb-card{margin-bottom:.9rem}
+.lb-wrap{overflow-x:auto}
+.lb-table{width:100%;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums}
+.lb-table th,.lb-table td{border:1px solid #cfe3e7;padding:.6rem .7rem;text-align:center}
+.lb-table th{background:#0e7490;color:#fff;font-size:.9rem}
+.lb-table .lb-name{text-align:left}
+.lb-table .lb-rk{width:3.5rem;font-weight:800;font-size:1.1rem}
+.lb-table .lb-score{font-weight:800;color:#0e7490}
+.lb-table tbody tr:nth-child(even){background:#f3fafb}
+.lb-table tbody tr.me{background:#fef3c7}
+@media (max-width:600px){.lb-table{font-size:.85rem}.lb-table th,.lb-table td{padding:.45rem .3rem;font-size:.8rem}}
   #st-course h2{font-size:1.35rem}
   #st-course .cs-view{display:flex;gap:.6rem;margin:.9rem 0}
   #st-course .cs-view .btn{flex:1;font-size:1.08rem;padding:.8rem}
@@ -5544,14 +5552,16 @@ async function loadBoard(sel){
     let rows = data || [];
     if(sel === '#st-board' && new URLSearchParams(location.search).has('xemthu')) rows = rows.filter(r => (state.myClasses || []).some(c => c.course === r.course));
     const medal = ['🥇','🥈','🥉'];
-    box.innerHTML = '<p class="muted">Xếp theo tổng điểm bài kiểm tra (mỗi bài lấy lần làm cao nhất, tối đa 100 điểm).</p>' + ([...new Set(rows.map(r => r.course))].map(c => {
+    const num = v => v == null ? '—' : (+v).toLocaleString('vi-VN');
+    box.innerHTML = '<p class="muted"><b>Điểm xếp hạng</b> = tổng điểm cao nhất của từng bài ÷ số bài phải làm. Bài quá hạn chưa làm tính 0 điểm; bài còn hạn hoặc chờ chấm chưa tính.</p>' + ([...new Set(rows.map(r => r.course))].map(c => {
       let rank = 0, last = null;
-      return `<div class="card" style="margin-bottom:.9rem"><h2>${esc(c)}</h2>` + rows.filter(r => r.course === c).map((r, i) => {
-        const key = r.points + '|' + r.avg_percent;
+      const body = rows.filter(r => r.course === c).map((r, i) => {
+        const has = r.score != null, key = [r.score, r.avg_done, r.done].join('|');
         if(key !== last){ rank = i + 1; last = key; }
-        return `<div class="lb-row${r.is_me ? ' me' : ''}"><b>${medal[rank - 1] || rank}</b><span>${esc(r.full_name)}${r.is_me ? ' (em)' : ''}</span><em>${+r.points} điểm · ${r.tests} bài · TB ${+r.avg_percent}%</em></div>`;
-      }).join('') + '</div>';
-    }).join('') || '<div class="card muted">Chưa có bài kiểm tra nào được chấm.</div>');
+        return `<tr class="${r.is_me ? 'me' : ''}${has && rank <= 3 ? ' top' + rank : ''}"><td class="lb-rk">${has ? medal[rank - 1] || rank : '—'}</td><td class="lb-name">${esc(r.full_name)}${r.is_me ? ' (em)' : ''}</td><td>${r.done}/${r.due}</td><td>${num(r.avg_done)}</td><td class="lb-score">${num(r.score)}</td></tr>`;
+      }).join('');
+      return `<div class="card lb-card"><h2>${esc(c)}</h2><div class="lb-wrap"><table class="lb-table"><thead><tr><th>Hạng</th><th class="lb-name">Học sinh</th><th>Đã làm</th><th>TB bài đã làm</th><th>Điểm xếp hạng</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+    }).join('') || '<div class="card muted">Chưa có học sinh hoặc bài kiểm tra nào.</div>');
   }catch(e){
     console.warn('Xếp hạng:', e);
     box.innerHTML = '<div class="card muted">Bảng xếp hạng chưa sẵn sàng (cần chạy xep-hang-kiem-tra.sql trên Supabase).</div>';
