@@ -960,6 +960,7 @@
     <button class="nav-i" data-tab="hocphi" data-tip="Học phí"><span class="ico">💰</span><span class="lbl">Học phí</span></button>
     <button class="nav-i" data-tab="baocao" data-tip="Báo cáo"><span class="ico">📈</span><span class="lbl">Báo cáo</span></button>
     <button class="nav-i" data-tab="caidat" data-tip="Cài đặt"><span class="ico">⚙️</span><span class="lbl">Cài đặt</span></button>
+    <button class="nav-i" id="pv-open" type="button" data-tip="Xem như học sinh"><span class="ico">👀</span><span class="lbl">Xem như học sinh</span></button>
     <div class="side-h">KHOÁ HỌC</div>
     <div class="nav-i course" data-course="HSK1" data-tip="HSK1"><span class="ico g">📗</span><span class="lbl">HSK1</span></div>
     <div class="nav-i course" data-course="HSK4" data-tip="HSK4"><span class="ico g">📕</span><span class="lbl">HSK4</span></div>
@@ -5898,6 +5899,40 @@ function showStickerPop(list){
 
 function show(id){ ['login','student','teacher'].forEach(v => $('#view-'+v).classList.toggle('hidden', v !== id)); }
 
+/* ---------------- xem như học sinh (chỉ giáo viên, không ghi gì lên Supabase) ---------------- */
+document.getElementById('pv-open').addEventListener('click', () => window.open(location.pathname + '?xemthu=' + (state.course || 'HSK1'), '_blank'));
+async function startPreview(){
+  const q = new URLSearchParams(location.search);
+  const course = q.get('xemthu') === 'HSK4' ? 'HSK4' : 'HSK1';
+  const classes = await YY.listClasses().catch(() => []);
+  const cur = Math.max(0, ...classes.filter(c => c.course === course && !c.archived).map(c => +c.current_lesson || 0));
+  const N = +q.get('bai') || cur || 1;
+  // chặn mọi thao tác ghi; phần đọc dùng dữ liệu của học sinh mẫu, tài liệu lấy thật từ kho
+  Object.keys(YY).forEach(k => { if(typeof YY[k] === 'function' && !/^(list|get)/.test(k)) YY[k] = async () => null; });
+  const none = async () => [];
+  ['listMyPractice','listMyAwards','listMyItems','listMyGoals','listMyLessonDates','listMyLessons','listMyPlanned'].forEach(k => YY[k] = none);
+  YY.getMyStyle = async () => null;
+  YY.listMyClasses = async () => [{id:'xemthu', name:'Lớp xem thử', course, current_lesson:N, kind:'group'}];
+  YY.listMyAssignments = async () => [{assignment_id:'xemthu', title:course + ' · Bài ' + String(N).padStart(2, '0') + ' · Đề kiểm tra (mẫu)', lesson:String(N), kind:'test', status:'todo', percent:null, due_at:null, open_at:null, attempt:0, max_attempts:1, content_url:'', submitted_at:null}];
+  window.openQuiz = () => alert('Đây là bài mẫu trong chế độ xem thử.');
+  window.changeMyPw = () => alert('Chế độ xem thử: không đổi mật khẩu.');
+  window.doLogout = () => { location.href = location.pathname; };   // về trang giáo viên, không đăng xuất
+  state.me = {id:'xemthu', full_name:'Học sinh xem thử', role:'student', active:true};
+  state.skipProfile = true; state.stTab = 'course';
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;right:12px;bottom:80px;z-index:9999;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:.5rem .7rem;font-weight:700;color:#713f12';
+  bar.innerHTML = '👀 Xem thử <select id="pv-c" style="width:auto;margin:0"><option>HSK1</option><option>HSK4</option></select><select id="pv-n" style="width:auto;margin:0">'
+    + Array.from({length:COURSE_PATH[course].total}, (_, i) => `<option value="${i + 1}">Bài ${i + 1}</option>`).join('')
+    + '</select><button type="button" class="btn" id="pv-x">Thoát</button>';
+  document.body.appendChild(bar);
+  const pc = bar.querySelector('#pv-c'), pn = bar.querySelector('#pv-n');
+  pc.value = course; pn.value = N;
+  pc.onchange = () => location.search = '?xemthu=' + pc.value;
+  pn.onchange = () => location.search = '?xemthu=' + course + '&bai=' + pn.value;
+  bar.querySelector('#pv-x').onclick = () => { location.href = location.pathname; };
+  show('student'); await reloadStudent();
+}
+
 /* ---------------- khởi động ---------------- */
 async function boot(){
   try{
@@ -5908,6 +5943,7 @@ async function boot(){
       await YY.logout(); show('login');
       $('#login-err').textContent = 'Tài khoản này đã ngừng học. Hãy liên hệ cô nếu cần học lại.'; return;
     }
+    if(me.role === 'teacher' && new URLSearchParams(location.search).has('xemthu')){ await startPreview(); return; }
     if(me.role === 'teacher'){ show('teacher'); await reloadTeacher(); }
     else { show('student'); await reloadStudent(); }
   }catch(e){ show('login'); $('#login-err').textContent = (navigator.onLine === false ? 'Bạn đang mất mạng. ' : 'Lỗi kết nối: ' + (e && e.message ? e.message + '. ' : '')) + 'Kiểm tra mạng rồi tải lại trang (F5).'; }
