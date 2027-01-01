@@ -787,6 +787,19 @@
   .nt-ct{font-size:.82rem}
   .nt-item textarea{width:100%;box-sizing:border-box}
   @media(max-width:720px){.cls-detail .fs-row{grid-template-columns:1fr auto}.cls-detail .fs-note{grid-column:1/-1;grid-row:2}}
+  .fs-sub{font-size:.8rem;color:var(--muted);margin-top:.1rem}
+  .cls-detail .fs-cmt{background:transparent;border-left-width:2px}
+  .cls-detail .fs-cmt:hover{background:var(--pink-soft)}
+  .fs-cmt-d.stale{color:#8A5A00}
+  .as-grp{display:grid;grid-template-columns:5rem 1fr;gap:.6rem;padding:.55rem 0;border-top:1px solid var(--line)}
+  .as-grp>b{padding-top:.15rem}
+  .as-grp>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.5rem 1rem;align-items:start}
+  .as-cls label{display:flex;align-items:center;gap:.45rem;margin:0;font-weight:600}
+  .as-cls input{width:auto}
+  .as-cls details{margin:.25rem 0 0 1.6rem}
+  .as-cls summary{cursor:pointer;font-size:.82rem;color:var(--muted)}
+  .as-cls details .checks{flex-direction:column;gap:.3rem;margin-top:.35rem}
+  @media(max-width:720px){.as-grp{grid-template-columns:1fr}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <style id="theme-cophong">
@@ -1141,8 +1154,9 @@ html .lb-box .lb-table tbody tr:nth-child(even):not(.me){background:none}
             <div><label>Lượt nghe mỗi audio</label><input id="as-listen" type="number" min="1" value="3"></div>
           </div>
         </details>
-        <label>Giao cho lớp</label><div class="checks" id="as-classes"></div>
-        <label>Hoặc giao riêng cho học sinh</label><div class="checks" id="as-students"></div>
+        <label>Giao cho ai?</label>
+        <div class="muted" style="margin-bottom:.4rem">Tích tên lớp để giao cả lớp. Với lớp nhóm, mở "Chọn từng em" nếu chỉ giao riêng.</div>
+        <div id="as-who"></div>
         <div class="err" id="as-msg"></div>
         <button class="btn pri" type="submit">Giao bài</button>
       </form>
@@ -5606,13 +5620,13 @@ async function loadBoard(sel){
       const none = list.filter(r => r.score == null);
       box.innerHTML = `<div class="lb-box">
         ${courses.length > 1 ? `<div class="lb-tabs">${courses.map((x, i) => `<button type="button" data-i="${i}" class="${x === c ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>` : `<h2>${esc(c)}</h2>`}
-        ${body ? `<table class="lb-table"><thead><tr><th>Hạng</th><th class="lb-name">Học sinh</th><th>Đã làm</th><th>Điểm</th></tr></thead><tbody>${body}</tbody></table>` : '<p class="muted">Khóa này chưa có điểm bài kiểm tra.</p>'}
+        ${body ? `<table class="lb-table"><thead><tr><th>Hạng</th><th class="lb-name">Học sinh</th><th>Đã làm</th><th>Điểm</th></tr></thead><tbody>${body}</tbody></table>` : '<p class="muted">Khóa này chưa có điểm.</p>'}
         ${none.length ? `<details><summary>Chưa có điểm (${none.length})</summary><p>${none.map(r => esc(r.full_name)).join(' · ')}</p></details>` : ''}
         <details><summary>Cách tính điểm</summary><p>Tính mọi bài cô giao và bài tự làm: tổng điểm cao nhất của từng bài ÷ số bài phải làm. Bài quá hạn chưa làm tính 0 điểm; bài còn hạn hoặc chờ chấm chưa tính.</p></details></div>`;
       box.querySelectorAll('.lb-tabs button').forEach(t => t.onclick = () => draw(courses[+t.dataset.i]));
     };
     if(courses.length) draw(courses.includes(box.dataset.course) ? box.dataset.course : courses[0]);
-    else box.innerHTML = '<div class="card muted">Chưa có học sinh hoặc bài kiểm tra nào.</div>';
+    else box.innerHTML = '<div class="card muted">Chưa có học sinh hoặc bài làm nào.</div>';
   }catch(e){
     console.warn('Xếp hạng:', e);
     box.innerHTML = '<div class="card muted">Bảng xếp hạng chưa sẵn sàng (cần chạy xep-hang-kiem-tra.sql trên Supabase).</div>';
@@ -7872,16 +7886,40 @@ function asAdvSum(){
 ['as-max','as-pass','as-listen'].forEach(id => $('#' + id).addEventListener('input', asAdvSum));
 asAdvSum();
 function renderAssignForm(){
-  $('#as-classes').innerHTML = state.classes.map(c =>
-    `<label><input type="checkbox" name="cls" value="${c.id}"> ${clsPill(c, true)}</label>`).join('') || '<span class="muted">Chưa có lớp</span>';
-  $('#as-students').innerHTML = state.students.filter(s => s.active !== false).map(s =>
-    `<label><input type="checkbox" name="stu" value="${s.id}"> <span class="zh">${esc(s.full_name)}</span> (${esc(s.code)})</label>`).join('') || '<span class="muted">Chưa có học sinh</span>';
+  const picked = new Set([...document.querySelectorAll('#as-who input:checked')].map(i => i.name + ':' + i.value));
+  const on = (n, v) => picked.has(n + ':' + v) ? ' checked' : '';
+  const active = new Map(state.students.filter(s => s.active !== false).map(s => [s.id, s]));
+  const inClass = new Set(), groups = {};
+  const stu = s => `<label><input type="checkbox" name="stu" value="${s.id}"${on('stu', s.id)}> <span class="zh">${esc(s.full_name)}</span></label>`;
+  state.classes.forEach(c => {
+    const mem = (c.class_members || []).map(m => active.get(m.student_id)).filter(Boolean);
+    mem.forEach(s => inClass.add(s.id));
+    (groups[c.course || 'Khác'] = groups[c.course || 'Khác'] || []).push(
+      `<div class="as-cls"><label><input type="checkbox" name="cls" value="${c.id}"${on('cls', c.id)}> ${clsPill(c, true)}</label>`
+      + (mem.length > 1 ? `<details${mem.some(s => picked.has('stu:' + s.id)) ? ' open' : ''}><summary>Chọn từng em (${mem.length})</summary><div class="checks">${mem.map(stu).join('')}</div></details>` : '')
+      + '</div>');
+  });
+  const rest = [...active.values()].filter(s => !inClass.has(s.id));
+  const row = (title, html) => `<div class="as-grp"><b>${esc(title)}</b><div>${html}</div></div>`;
+  $('#as-who').innerHTML = (Object.keys(groups).sort().map(k => row(k, groups[k].join(''))).join('')
+    + (rest.length ? row('Chưa có lớp', rest.map(s => `<div class="as-cls">${stu(s)}</div>`).join('')) : ''))
+    || '<span class="muted">Chưa có lớp hoặc học sinh</span>';
+  asSyncWho();
 }
+/* đã tích cả lớp thì khóa ô từng em để không giao trùng */
+function asSyncWho(){
+  document.querySelectorAll('#as-who .as-cls').forEach(box => {
+    const c = box.querySelector('input[name=cls]'); if(!c) return;
+    box.querySelectorAll('input[name=stu]').forEach(i => { i.disabled = c.checked; if(c.checked) i.checked = false; });
+  });
+}
+$('#as-who').addEventListener('change', asSyncWho);
+$('#assign-form').addEventListener('reset', () => setTimeout(asSyncWho));
 $('#assign-form').addEventListener('submit', async (ev) => {
   ev.preventDefault(); const msg = $('#as-msg'); msg.textContent = '';
   const targets = [
     ...[...document.querySelectorAll('input[name=cls]:checked')].map(i => ({class_id:i.value})),
-    ...[...document.querySelectorAll('input[name=stu]:checked')].map(i => ({student_id:i.value}))
+    ...[...new Set([...document.querySelectorAll('input[name=stu]:checked')].map(i => i.value))].map(id => ({student_id:id}))
   ];
   if(!targets.length){ msg.textContent = 'Hãy chọn ít nhất 1 lớp hoặc 1 học sinh'; return; }
   const iso = (v) => v ? new Date(v).toISOString() : null;
@@ -8208,15 +8246,14 @@ const FEE = (() => {
   function stRow(cls, s, profById){
     const a = att30(cls, s);
     const off = !!s.leftAt;
-    const acct = s.portalId ? `<span class="chip c-green" title="Tài khoản portal">${esc(s.portalCode || 'có TK')}</span>` : '';
     const ci = cmtInfo(cls.id, s.id);
     const lp = latest(s);
     const cmt = ci.last
-      ? `<button type="button" class="fs-cmt" onclick="FEE.openNotes('${cls.id}','${s.id}')" title="Xem tất cả nhận xét"><span class="fs-cmt-d">${fmtD(ci.last.ses.date)}${ci.since ? ' · ' + ci.since + ' buổi trước' : ''}</span><span class="fs-cmt-t">${esc(ci.last.a.comment)}</span></button>`
+      ? `<button type="button" class="fs-cmt" onclick="FEE.openNotes('${cls.id}','${s.id}')" title="Xem tất cả nhận xét"><span class="fs-cmt-d${(!off && ci.stale) ? ' stale' : ''}">${(!off && ci.stale) ? '✍ Cần nhận xét mới · ' : ''}${fmtD(ci.last.ses.date)}${ci.since ? ' · ' + ci.since + ' buổi trước' : ''}</span><span class="fs-cmt-t">${esc(ci.last.a.comment)}</span></button>`
       : `<button type="button" class="fs-cmt empty" onclick="FEE.openNotes('${cls.id}','${s.id}')">${ci.l.length ? 'Chưa có nhận xét · bấm để viết' : 'Chưa học buổi nào'}</button>`;
     return `<div class="fs-row${off ? ' off' : ''}">
-      <div class="fs-name"><span class="zh">${esc(s.name)}</span> ${acct}${off ? ' <span class="chip c-gray">đã nghỉ</span>' : ''}${(!off && lp === 0) ? ' <span class="chip c-yellow" title="Mở Hồ sơ & giá buổi để nhập giá">chưa nhập giá</span>' : ''}
-        <div class="muted" title="30 ngày gần nhất">✓ ${a.yes} · ✗ ${a.no}${(!off && ci.stale) ? ' <span class="chip c-yellow" title="3 buổi gần nhất chưa có nhận xét">cần nhận xét</span>' : ''}</div></div>
+      <div class="fs-name"><span class="zh">${esc(s.name)}</span>${off ? ' <span class="chip c-gray">đã nghỉ</span>' : ''}${(!off && lp === 0) ? ' <span class="chip c-yellow" title="Mở Hồ sơ & giá buổi để nhập giá">chưa nhập giá</span>' : ''}
+        <div class="fs-sub" title="Điểm danh 30 ngày gần nhất">${s.portalId ? esc(s.portalCode || 'có TK') + ' · ' : ''}có mặt ${a.yes}${a.no ? ' · vắng ' + a.no : ''}</div></div>
       <div class="fs-note">${cmt}</div>
       <div class="fs-act"><details class="mnu"><summary class="btn" title="Thao tác với em">⋯</summary><div class="mnu-list">
         <button type="button" onclick="FEE.openNotes('${cls.id}','${s.id}')">💬 Nhận xét các buổi</button>
