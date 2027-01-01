@@ -8042,6 +8042,7 @@ const FEE = (() => {
     const off = !!s.leftAt;
     const acct = s.portalId ? `<span class="chip c-green" title="Tài khoản portal">${esc(s.portalCode || 'có TK')}</span>` : '';
     const ci = cmtInfo(cls.id, s.id);
+    const lp = latest(s);
     const cmt = ci.last
       ? `<button type="button" class="fs-cmt" onclick="FEE.openNotes('${cls.id}','${s.id}')" title="Xem tất cả nhận xét"><span class="fs-cmt-d">${fmtD(ci.last.ses.date)}${ci.since ? ' · ' + ci.since + ' buổi trước' : ''}</span><span class="fs-cmt-t">${esc(ci.last.a.comment)}</span></button>`
       : `<button type="button" class="fs-cmt empty" onclick="FEE.openNotes('${cls.id}','${s.id}')">${ci.l.length ? 'Chưa có nhận xét · bấm để viết' : 'Chưa học buổi nào'}</button>`;
