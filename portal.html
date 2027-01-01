@@ -8362,6 +8362,23 @@ const FEE = (() => {
   }
 
   /* ---- Sửa tự động: đưa em có trong lớp portal nhưng thiếu trong sổ vào sổ (giá 0, nhập sau ở Hồ sơ) ---- */
+  // tên để so khớp: bỏ dấu, khoảng trắng, hoa/thường ("Chị Hiền" = "CHIHIEN")
+  const nameKey = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // members: [{pid, cid, name, label}] chưa liên kết → chia thành: nối với dòng có sẵn / tạo mới / để cô tự xem
+  function planLinks(members, ledger, enrolled){
+    const link = [], create = [], unsure = [], used = new Map();
+    const free = ledger.filter(s => !s.profile_id);
+    for(const m of members){
+      if(used.has(m.pid)) continue;
+      const same = free.filter(s => nameKey(s.name) === nameKey(m.name));
+      const inClass = free.filter(s => enrolled.has(m.cid + '|' + s.id));
+      const hit = same.filter(s => enrolled.has(m.cid + '|' + s.id));
+      if(hit.length === 1 && !hit[0].left_at && ![...used.values()].includes(hit[0].id)){ used.set(m.pid, hit[0].id); link.push({...m, st:hit[0]}); }
+      else if(same.length || inClass.length) unsure.push(m);
+      else create.push(m);
+    }
+    return {link, create, unsure};
+  }
   async function syncFix(btn){
     btn.disabled = true; btn.textContent = 'Đang sửa…';
     const added = [], had = [], left = [], failed = [];
@@ -8375,8 +8392,29 @@ const FEE = (() => {
       const byProfile = new Map();
       (stu.data || []).forEach(s => { if(s.profile_id) byProfile.set(s.profile_id, s); });
       const enrolled = new Set((enr.data || []).map(e => e.class_id + '|' + e.ledger_student_id));
+      // bước 1: nối tài khoản với dòng đã có trong sổ (giữ nguyên học phí, lịch sử), hỏi trước khi làm
+      const pending = [];
+      for(const c of state.classes) for(const m of (c.class_members || [])){
+        if(byProfile.has(m.student_id)) continue;
+        const p = (state.students || []).find(x => x.id === m.student_id);
+        const name = (p && p.full_name) || (m.profiles && m.profiles.full_name) || m.student_id;
+        pending.push({pid:m.student_id, cid:c.id, name, label:name + ' (' + c.name + ')'});
+      }
+      const plan = planLinks(pending, stu.data || [], enrolled);
+      const list = a => a.map(x => '  - ' + x).join('\n') || '  (không có)';
+      if(!confirm('Nối với tên đã có trong sổ:\n' + list(plan.link.map(x => x.label + ' → ' + x.st.name))
+        + '\n\nThêm mới (học phí 0đ):\n' + list(plan.create.map(x => x.label))
+        + '\n\nChưa làm gì, vì tên không khớp rõ:\n' + list(plan.unsure.map(x => x.label))
+        + '\n\nĐồng ý thực hiện?')){ btn.disabled = false; btn.textContent = 'Sửa tự động'; return; }
+      for(const x of plan.link){
+        const up = await YY.sb.from('ledger_students').update({ profile_id: x.pid }).eq('id', x.st.id);
+        if(up.error){ failed.push(x.label + ': ' + up.error.message); plan.unsure.push(x); continue; }
+        x.st.profile_id = x.pid; byProfile.set(x.pid, x.st);
+      }
+      const skip = new Set(plan.unsure.map(x => x.pid));
       for(const c of state.classes){
         for(const m of (c.class_members || [])){
+          if(skip.has(m.student_id)) continue;
           const p = (state.students || []).find(x => x.id === m.student_id);
           const name = (p && p.full_name) || (m.profiles && m.profiles.full_name) || m.student_id;
           const label = name + ' (' + c.name + ')';
@@ -8404,6 +8442,8 @@ const FEE = (() => {
       }
       await refresh();
       const lines = [];
+      if(plan.link.length) lines.push('Đã nối với tên có sẵn: ' + plan.link.length);
+      if(plan.unsure.length) lines.push('Còn cần xem lại: ' + plan.unsure.map(x => x.label).join(', '));
       lines.push('Đã thêm vào sổ: ' + added.length + (added.length ? '\n  - ' + added.join('\n  - ') : ''));
       if(had.length) lines.push('Đã có sẵn trong sổ (không cần làm gì): ' + had.length);
       if(left.length) lines.push('Bỏ qua vì trong sổ đang ghi "đã nghỉ": ' + left.length + '\n  - ' + left.join('\n  - ') + '\n  → Muốn cho học lại thì bật "Hiện cả em đã nghỉ" rồi bấm Học lại.');
