@@ -5592,7 +5592,7 @@ function pracList(){
     const nums = [...new Set(mats.filter(m => m.course === c).map(m => +m.lesson || 0))].sort((a, b) => b - a);
     return `<div class="pl-course">${esc(c)}</div>` + nums.map(n => {
       const btns = mats.filter(m => m.course === c && (+m.lesson || 0) === n)
-        .map(m => `<a class="btn pri" href="${esc(m.url)}">${esc(shortTitle(m.title))}</a>`).join('');
+        .map(m => `<a class="btn pri" href="${esc(m.url)}"${isPdfMat(m) ? '' : ` onclick="stSelf(event,'${m.id}')"`}>${esc(shortTitle(m.title))}</a>`).join('');
       return `<div class="pl-row"><b>${n || '⋯'}</b><span class="zh">${esc(n ? names.get(n) || 'Bài ' + n : 'Ôn tập chung')}</span><div class="pl-btns">${btns}</div></div>`;
     }).join('');
   }).join('');
@@ -6192,7 +6192,7 @@ async function _reloadStudentCore(){
     YY.getMyStyle().catch(() => null), YY.listMyItems().catch(() => []), YY.listMaterials().catch(() => []), YY.listMyClasses().catch(() => []), archivedAssignIds()]);
   state.goals = await (YY.listMyGoals ? YY.listMyGoals().catch(() => []) : Promise.resolve([]));
   state.lessonDates = await (YY.listMyLessonDates ? YY.listMyLessonDates().catch(() => []) : Promise.resolve([]));
-  const rows = rows1.filter(r => !arch.has(r.assignment_id));
+  const rows = rows1.filter(r => !arch.has(r.assignment_id) && !(isSelfRow(r) && ['todo','overdue','needs_redo'].includes(r.status)));
   state.myClasses = myClasses;
   try{
     [state.myLessons, state.myPlanned] = await Promise.all([YY.listMyLessons ? YY.listMyLessons() : [], YY.listMyPlanned ? YY.listMyPlanned() : []]);
@@ -6320,7 +6320,7 @@ async function stSelf(e, id){
   const m = (state.stMats || []).find(x => String(x.id) === id); if(!m) return;
   if(state.me && state.me.id === 'xemthu'){ location.href = m.url; return; }
   const {data, error} = await YY.sb.rpc('start_self_test', {p_material: id});
-  if(error || !data){ console.warn(error); alert('Chưa ghi được điểm cho bài này, em báo cô nhé.'); return; }
+  if(error || !data){ console.warn(error); alert('Chưa ghi được điểm cho bài này, em báo cô nhé. Em vẫn luyện được bình thường.'); location.href = m.url; return; }
   openQuiz(data, m.url);
 }
 function stKhoDe(mats, tests, itRow){
@@ -7208,7 +7208,7 @@ async function _reloadTeacherCore(opts){
     YY.listMyGoals ? YY.listMyGoals().catch(() => []) : []]);
   const arch = await archivedAssignIds();
   const gone = new Set(students.filter(p => p.active === false).map(p => p.id));
-  const rows = rows0.filter(r => !arch.has(r.assignment_id) && !gone.has(r.student_id));   // bài lưu trữ và em đã nghỉ không tính vào thống kê
+  const rows = rows0.filter(r => !arch.has(r.assignment_id) && !gone.has(r.student_id) && !(isSelfRow(r) && ['todo','overdue','needs_redo'].includes(r.status)));   // bài lưu trữ và em đã nghỉ không tính vào thống kê
   const classes = classes0.filter(c => !c.archived);
   Object.assign(state, { rows, students, classes, classesAll: classes0, practiceAll, awardsAll, mats, goalsShared, lessonLogAll, tGoals });
   const cnt = (s) => rows.filter(r => r.status === s).length;
@@ -7745,7 +7745,7 @@ async function loadAssigned(){
     if(q.error) throw q.error;
     const sub = await YY.sb.from('submissions').select('assignment_id, student_id');
     if(sub.error) throw sub.error;
-    state.assigned = q.data || [];
+    state.assigned = (q.data || []).filter(a => !isSelfRow(a));
     state.subsBy = {};
     (sub.data || []).forEach(x => { (state.subsBy[x.assignment_id] = state.subsBy[x.assignment_id] || new Set()).add(x.student_id); });
     renderAssigned();
